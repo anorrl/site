@@ -1,4 +1,4 @@
--- anorrrlll gameserver scriper
+-- anorrrlll gameserver script
 -- ok so the reason why it sooo bogged down is because this script is only EVER used for studio.
 -- yeah no where else.
 
@@ -12,7 +12,6 @@ pcall(function() settings().Network.UsePhysicsPacketCache = true end)
 pcall(function() settings()["Task Scheduler"].PriorityMethod = Enum.PriorityMethod.AccumulatedError end)
 settings().Network.PhysicsSend = Enum.PhysicsSendMethod.TopNErrors
 settings().Network.ExperimentalPhysicsEnabled = true
-settings().Network.WaitingForCharacterLogRate = 100
 pcall(function() settings().Diagnostics:LegacyScriptMode() end)
 
 local scriptContext = game:GetService('ScriptContext')

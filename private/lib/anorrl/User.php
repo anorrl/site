@@ -1488,6 +1488,9 @@
 			if(!$this->isInAGame())
 				return null;
 
+			if($this->isBanned() && !$this->isInAGame())
+				return null;
+
 			$rows = Database::singleton()->run(
 				"SELECT `id`,`serverid` FROM `active_players` WHERE `playerid` = :playerid AND `teamcreate` = :teamcreate", 
 				[

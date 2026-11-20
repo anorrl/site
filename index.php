@@ -166,6 +166,10 @@
 		return array_reduce($needles, fn($a, $n) => $a || str_starts_with($haystack, $n), false);
 	}
 
+	function die_json(array $result) {
+		die(json_encode($result));
+	}
+
 	if(!file_exists(get_path_file("PrivateKey.pem")))
 		throw new Exception("Please provide a PrivateKey.pem file! You cannot sign scripts without this!");
 

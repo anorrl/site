@@ -43,6 +43,18 @@
 			return null;
 		}
 
+		public static function Exists(string $id, bool $teamcreate = false): bool {
+			$row = Database::singleton()->run(
+				"SELECT `id` FROM `active_servers` WHERE `id` = :id AND `teamcreate` = :teamcreate",
+				[
+					":id" => $id,
+					":teamcreate" => $teamcreate
+				]
+			)->fetchObject();
+
+			return !is_null($row);
+		}
+
 		public static function GetFromJobID(string $jobid): self|null {
 			$row = Database::singleton()->run(
 				"SELECT * FROM `active_servers` WHERE `jobid` = :jobid",

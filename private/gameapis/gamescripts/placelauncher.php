@@ -8,7 +8,6 @@
 	
 	set_content_type(ARLTYPEJSON);
 
-
 	function errorOut(int $status = 0, string|null $sessionID = null, bool $teamcreate = false) {
 		http_response_code(503);
 		if($sessionID) {
@@ -104,24 +103,24 @@
 	if(isset($_GET['request'])) {
 		if(
 			(isset($_GET['placeId']) || isset($_GET['serverId'])) &&
-			isset($_GET['isTeleport']) &&
 			$_GET['request'] == "RequestGame"
 		) {
+			$is_teleport = $_GET['isTeleport'] ?? false;
+			$is_teleport = is_string($is_teleport) ? $is_teleport == "true" : false;
 			$session = null;
 			$server = null;
 						
 			$user = SESSION ? SESSION->user : null;
 
-			if(!$user) {
+			if(!$user || $user && $user->isBanned())
 				errorOut(1);
-			}
 				
 			if(isset($_GET['placeId'])) {
 				$place = Place::FromID(intval($_GET['placeId']));
 
-				if(!$place) {
+				if(!$place)
 					errorOut(1);
-				}
+				
 				if($user->isInAGame()) {
 					$active_server = $user->getActiveGame();
 					if($active_server)
@@ -169,15 +168,16 @@
 				
 
 		}
-		if($_GET['request'] == "CloudEdit" && isset($_GET['placeId'])) {
+		elseif($_GET['request'] == "CloudEdit" && isset($_GET['placeId'])) {
 
-			$domain = CONFIG->domain;
-			$scheme = CONFIG->prefer_https ? "https" : "http";
+			$domain   = CONFIG->domain;
+			$scheme   = CONFIG->prefer_https ? "https" : "http";
+			$base_url = "$scheme://$domain/";
 			
 			$place = Place::FromID(intval($_GET['placeId']));
 			$user = SESSION ? SESSION->user : null;
 
-			if(!$place || !$user)
+			if(!$place || !$user || $place && $place->creator->isBanned() || $user && $user->isBanned())
 				errorOut(1);
 
 			if($user->isInAGame(true)) {
@@ -193,7 +193,6 @@
 				$server = startServer($place, true);
 			} else {
 				$server = $place->getAnActiveServer($user, true);
-
 				if(!$server)
 					$server = startServer($place, true);
 			}
@@ -215,13 +214,10 @@
 						"SuperSafeChat" => false,
 						"CharacterAppearance" => $user->getCharacterFetchURL(),
 						"ClientTicket" => $session->getTicket(),
-						"GameId" =>"00000000-0000-0000-0000-000000000000",
+						"GameId" => $server->jobid,
 						"PlaceId" => $place->id,
-						"MeasurementUrl" => "",
-						"WaitingForCharacterGuid" => "16be1dd8-5462-4ca5-a997-0725d997708b",
-						"BaseUrl" => "$scheme://$domain/",
+						"BaseUrl" => $base_url,
 						"ChatStyle" => "ClassicAndBubble",
-						"VendorId" => 0,
 						"CreatorId" => $place->creator->id,
 						"AccountAge" => $user->getAccountAge(),
 						"SessionId" => base64_encode($user->security_key),
@@ -238,7 +234,6 @@
 					error_log("Session was null");
 				if(!$server)
 					error_log("Server was null");
-				//error_log("Session or Server was null");
 			}
 		}
 	}
