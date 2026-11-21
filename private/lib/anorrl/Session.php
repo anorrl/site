@@ -122,7 +122,7 @@
 		 * @param mixed $password
 		 * @return string|array
 		 */
-		public static function login(string $username, string $password): string|array {
+		public static function login(string $username, string $password): array {
 			$errors = [];
 
 			$pass_username = trim($username);

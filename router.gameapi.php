@@ -75,6 +75,7 @@
 	route('GET|POST', '/game/validate-machine', '/private/templates/responses/success.json');
 	route('GET|POST', '/mac-address/validate-machine', '/private/templates/responses/success.json');
 	
+	route("POST",     "/login/v1", "/private/api/login.php");
 	route('GET',      '/Login/Negotiate.ashx', '/private/gameapis/authentication/negotiate.php');
 	route('GET',      '/Login/RequestAuth.ashx', '/private/gameapis/authentication/requestauth.php');
 	route('GET',      '/login/RequestAuth.ashx', '/private/gameapis/authentication/requestauth.php');

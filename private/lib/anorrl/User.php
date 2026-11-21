@@ -1766,6 +1766,26 @@
 
 		}
 
+		function updatePassword(string $password) {
+			$processed_new_password = trim($password);
+
+			if(strcmp($processed_new_password, $this->name) == 0) {
+				return ["success" => true];
+			}
+
+			$hashedpass = password_hash($processed_new_password, PASSWORD_ARGON2ID);
+
+			Database::singleton()->run(
+				"UPDATE `users` SET `password`= :name WHERE `id` = :id",
+				[
+					":pass" => $hashedpass,
+					":id" => $this->id
+				]
+			);
+
+			return ["success" => true];
+		}
+
 		function getWipeouts(): int {
 			return 0;
 		}

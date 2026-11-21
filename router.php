@@ -57,12 +57,6 @@
 		$file = "/private/api/$path.php";
 
 		$router->map($method, "/api/$path", function(...$params) use ($path, $file) {
-			/*if(SESSION || (str_starts_with($path, "gameserver") && !str_ends_with($path,"/get"))) {
-				
-			} else {
-				exit_http(401);
-			}*/
-
 			foreach ($params as $key => $value) {
 				$$key = $value;
 			}

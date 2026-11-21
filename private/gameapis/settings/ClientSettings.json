@@ -110,6 +110,7 @@
 	"FFlagWebkitLocalStorageEnabled": "True",
 	"FFlagWindowsInferredCrashReporting": "True",
 	
+	"DFFlagEnableDiscordRPC": "True",
 	"DFFlagAccessoriesAndAttachments": "True",
 	"DFFlagAllowHideHudShortcut": "True",
 	"DFFlagAnimationAllowProdUrls": "True",
