@@ -9,7 +9,7 @@
 	if($universe && $user && $universe->isOwner($user)) {
 		$badges = [];
 
-		foreach($universe->getBadges() as $badge) {
+		foreach($universe->getBadges(true) as $badge) {
 			$badges[] = [
 				"BadgeId" => $badge->id,
 				"Name" => $badge->name,

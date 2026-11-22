@@ -1,5 +1,6 @@
 <?php 	
 	use anorrl\Asset;
+	use anorrl\Badge;
 	use anorrl\Page;
 	use anorrl\Universe;
 	use anorrl\utilities\AssetTypeUtils;
@@ -19,6 +20,9 @@
 	if($asset->type == AssetType::PLACE) {
 		redirect("/develop/places/$id/configure");
 	}
+
+	if($asset->type == AssetType::BADGE)
+		$asset = Badge::FromID($id);
 
 	if(!$asset->isOwner($user))
 		redirect("/develop/creations");
@@ -107,6 +111,15 @@
 		display: block;
 		margin: 5px auto;
 	}
+
+	.fields > span {
+		display: block;
+		margin-top: 5px;
+		font-size: 11px;
+		font-weight: bold;
+		letter-spacing: 2px;
+		font-style: italic;
+	}
 </style>
 <h2 class="page-title">.editing: <?= $asset->name ?></h2>
 <div style="display: flex; align-items: flex-start; gap: 10px;">
@@ -149,7 +162,28 @@
 							<span>description</span>
 							<textarea class="box input" name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:635px; max-width: 635px; height:60px"><?= $asset->description ?></textarea>
 						</div>
-
+						<div class="fields">
+							<span>toggles</span>
+						
+							<div class="box " style="padding: 10px; border-color: var(--button-border-color);width: 625px;margin-top:0px">
+							
+								<?php if($asset->type != AssetType::BADGE): ?>
+								<div class="fields.checkbox" style="padding: 5px">
+									<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->public): ?>checked<?php endif ?>>
+									<span>public</span>
+								</div>
+								<div class="fields.checkbox" style="padding: 5px; padding-top: 0px;">
+									<input type="checkbox" name="ANORRL$EditItem$CommentsBox" <?php if($asset->comments_enabled): ?>checked<?php endif ?>>
+									<span>comments</span>
+								</div>
+								<?php else: ?>
+								<div class="fields.checkbox">
+									<span>secret</span>
+									<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->secret): ?>checked<?php endif ?>>
+								</div>
+								<?php endif ?>
+							</div>
+						</div>
 					</div>
 
 					<input class="button" type="submit" value="update" style="margin-top:5px;">

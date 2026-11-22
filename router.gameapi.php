@@ -114,7 +114,6 @@
 	route('GET',      '/universes/get-info', '/private/gameapis/universes/get-info.php');
 	route('GET',      '/universes/validate-place-join', '/private/gameapis/universes/validate-place-join.php');
 	route('GET',      '/universes/[i:universeId]/get-places', '/private/gameapis/universes/get-universe-places.php');
-	route('GET',      '/universes/[i:universeId]/game-start-info', '/private/gameapis/universes/game-start-info.php');
 	route('POST',     '/universes/[i:universeId]/removeplace',     '/private/gameapis/universes/removeplace.php');
 	route('POST',     '/universes/[i:universeId]/setrootplace',    '/private/gameapis/universes/setrootplace.php');
 	route('POST',     '/universes/[i:universeId]/removebadge',    '/private/gameapis/universes/removebadge.php');

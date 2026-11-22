@@ -43,8 +43,9 @@
 			<b>Seems like $place_creator_name hasn't put anything here...</b>
 			EOT;
 		} else {
-			$place_description = str_replace(PHP_EOL, "<br>", $place_description);
+			$place_description = str_replace(PHP_EOL, "<br>", $place_description);	
 		}
+		$place_badges = $universe->getBadges();
 	} else {
 
 		$new_asset = Asset::FromID($id);
@@ -68,7 +69,7 @@
 		$place_short_name = trim(substr($place->name, 0, 35)). "...";
 	}
 
-	$page = new Page(htmlspecialchars($place->name, ENT_QUOTES), "anorrl_asset");
+	$page = new Page($place->name, "anorrl_asset");
 	$page->addStylesheet("/css/comments.css");
 	$page->addScript("/js/comments.js");
 	$page->addScript("/js/ratings.js");
@@ -388,6 +389,57 @@
 		text-align: center;
 		color: var(--special-pink);
 	}
+
+	.box.badge {
+		border-color: var(--lighter-border-color);
+		width:100%;
+		margin-bottom: 10px;
+	}
+
+	.box.badge .img-container {
+		border: 1px solid var(--lighter-border-color);
+		position: relative;
+		height: 150px;
+		width: 150px;
+	}
+
+	.box.badge #owner {
+		position: absolute;
+		left: 0px;
+		bottom: 0px;
+		padding: 2px 4px;
+		border: 1px solid var(--border-color);
+		border-left: none;
+		border-bottom: none;
+		background: linear-gradient(0deg,#935d17 0%, #ffa634 100%);
+		pointer-events: none;
+	}
+
+	.box.badge td {
+		vertical-align: top;
+	}
+
+	.box.badge #name {
+		font-family: 'Fira mono';
+		font-size: 15px;
+		letter-spacing: 2px;
+	}
+
+	.box.badge .stat * {
+		display: block;
+		margin: 5px;
+		color: var(--special-pink);
+	}
+
+	.box.badge .stat b {
+		font-family: 'Fira mono';
+		letter-spacing: 2px;
+	}
+
+	.box.badge .stat span {
+		font-family: monospace;
+		font-style: italic;
+	}
 </style>
 <div class="box" id="buttons">
 	<a class="button" href="#info" data-tab="info">info</a>
@@ -442,10 +494,68 @@
 	<div class="box" data-tab="badges">
 		<h3 style="margin: 5px;">.badges</h3>
 		<hr>
-		<?php if(count($universe->getBadges()) > 0): ?>
-			<?php // foreach loop them and make em buyable ?>
+		<?php if(count($place_badges) > 0): ?>
+			<div style="padding: 5px;">
+			<?php foreach($place_badges as $badge): 
+				$badge_description = $badge->description;
+				if(strlen(trim($badge_description)) == 0)
+					$badge_description = "<b>Seems like $place_creator_name hasn't put anything here...</b>";
+				else
+					$badge_description = str_replace(PHP_EOL, "<br>", $badge_description);	
+			?>
+				<table class="box badge">
+					<tr>
+						<td width="150">
+							<div class="img-container">
+								<a href="<?= $badge->getURL() ?>">
+									<img src="<?= $badge->getThumbsUrl() ?>" width="150">
+								</a>
+
+								<?php if(ARLAUTH && SESSION->user->owns($badge)): ?>
+								<div id="owner">You own this!</div>
+								<?php endif ?>
+								
+							</div>
+						</td>
+						<td style="padding: 5px;">
+							<div style="min-height: 75px;">
+								<div id="name"><?= $badge->name ?></div>
+								<div style="margin: 5px 10px; line-height: 1.5em; font-family: monospace; font-size: 12px; color: var(--special-pink)"><?= $badge_description ?></div>
+							</div>
+							<hr>
+							<table style="width: 100%;text-align: center;table-layout: fixed;">
+								<td class="stat">
+									<b>Rarity</b>
+									<span><?= $badge->getRarityLabel() ?></span>
+								</td>
+								<td class="stat">
+									<b>Won Yesterday</b>
+									<span><?= $badge->getWonYesterdayTimes() ?></span>
+								</td>
+								<td class="stat">
+									<b>Won Ever</b>
+									<span><?= $badge->getWonEverTimes() ?></span>
+								</td>
+							</table>
+						</td>
+					</tr>
+				</table>
+			<?php endforeach ?>
+			<?php if($universe->hasSecretBadges()): ?>
+				<div class="box" style="margin-top: 5px;padding: 10px;text-align: center;font-size: 13px;font-family: monospace;color: var(--special-pink);border-color: var(--lighter-border-color);font-style: italic;letter-spacing: 1px;">
+					There maybe some secrets in this game! ;)
+				</div>
+			<?php endif ?>
+			</div>
 		<?php else: ?>
-			<div class="nothing">This place has no badges!</div>
+			
+			<div class="nothing">
+				This place has no badges!
+				<?php if($universe->hasSecretBadges()): ?>
+					<div style="font-size: 12px;color: #9179A2;font-style: italic;margin-top:2px;">but may have some secrets ;)</div>
+				<?php endif ?>
+			</div>
+			
 		<?php endif ?>
 	</div>
 	<div class="box" data-tab="servers">

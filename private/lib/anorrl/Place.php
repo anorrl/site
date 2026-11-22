@@ -153,6 +153,13 @@
 			)->rowCount();
 		}
 
+		function getUniqueVisitCount() {
+			return Database::singleton()->run(
+				'SELECT DISTINCT `player` FROM `visits` WHERE `place` = :id',
+				[":id" => $this->id]
+			)->rowCount();
+		}
+
 		function getURL() {
 			return "/games/{$this->id}/{$this->getURLTitle()}";
 		}

@@ -1,5 +1,6 @@
 <?php
 	use anorrl\Asset;
+	use anorrl\enums\AssetType;
 	use anorrl\utilities\Utilities;
 
 	set_content_type(ARLTYPEJSON);
@@ -27,6 +28,8 @@
 	$name = Utilities::StripUnicode($_POST['ANORRL$EditItem$Name']);
 	$description = Utilities::StripUnicode($_POST['ANORRL$EditItem$Description']);
 	$public = isset($_POST['ANORRL$EditItem$PublicBox']);
+	if($asset->type == AssetType::BADGE)
+		$public = !$public;
 	$comments_enabled = isset($_POST['ANORRL$EditItem$CommentsBox']);
 
 	$result = $asset->update([

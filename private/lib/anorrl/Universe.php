@@ -123,29 +123,34 @@
 			return $products;
 		}
 
-		function getBadges(int $page = -1, int $count = -1): array {
+		function hasSecretBadges() {
+			$sql = "SELECT `id` FROM `assets` WHERE `universe` = :id AND `type` = :badgetype AND `public` = 0 LIMIT 1";
+			$params = [
+				":id" => $this->id,
+				":badgetype" => AssetType::BADGE,
+			];
+
+			return Database::singleton()->run($sql, $params)->rowCount() != 0;
+		}
+
+		function getBadges(bool $secrets = false, int $page = -1, int $count = -1): array {
+			$sql = "SELECT `id` FROM `assets` WHERE `universe` = :id AND `type` = :badgetype";
+			$params = [
+				":id" => $this->id,
+				":badgetype" => AssetType::BADGE,
+			];
+
+			if(!$secrets)
+				$sql = "$sql AND `public` = 1";
+
 			if($page > 0 && $count > 0) {
-				$rows = Database::singleton()->run(
-					"SELECT `id` FROM `assets` WHERE `universe` = :id AND `type` = :badgetype LIMIT :page, :count",
-					[
-						":id" => $this->id,
-						":badgetype" => AssetType::BADGE,
-						":page" => (($page-1)*$count),
-						":count" => $count
-					]
-				)->fetchAll(\PDO::FETCH_OBJ);
-			} else {
-				$rows = Database::singleton()->run(
-					"SELECT `id` FROM `assets` WHERE `universe` = :id AND `type` = :badgetype",
-					[
-						":id" => $this->id,
-						":badgetype" => AssetType::BADGE
-					]
-				)->fetchAll(\PDO::FETCH_OBJ);
+				$sql = "$sql LIMIT :page, :count";
+				$params[":page"] = (($page-1)*$count);
+				$params[":count"] = $count;
 			}
 
+			$rows = Database::singleton()->run($sql, $params)->fetchAll(\PDO::FETCH_OBJ);
 			$badges = [];
-
 			foreach($rows as $row) {
 				$badge = Badge::FromID($row->id);
 
@@ -318,6 +323,18 @@
 
 		function toggleActive() {
 			$this->setActive(!$this->active);
+		}
+
+		function getAllUniqueVisits() {
+			$places = $this->getAllPlaces();
+
+			$count = 0;
+
+			foreach($places as $place) {
+				$count += $place->getUniqueVisitCount();
+			}
+
+			return $count;
 		}
 	}
 ?>

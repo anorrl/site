@@ -76,6 +76,7 @@
 				AssetType::PLACE => false,
 				AssetType::IMAGE => false,
 				AssetType::LUA => false,
+				AssetType::BADGE => false,
 				default => true,
 			};
 		}

@@ -1152,6 +1152,9 @@
 		function owns(Asset|int $asset): bool {
 			$assetid = $asset;
 			if($asset instanceof Asset) {
+				// maybe im not so sure
+				if($this->id == $asset->creator->id)
+					return true;
 				$assetid = $asset->id;
 			}
 

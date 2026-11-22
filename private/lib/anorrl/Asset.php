@@ -402,6 +402,17 @@
 			);
 		}
 
+		function getSalesCount(int $length = -1, string|null $period = null) {
+			$db = Database::singleton();
+
+			$sql = "SELECT `userid` FROM `transactions` WHERE `userid` != `assetcreator` AND `asset` = :id";
+
+			if($length > 0 && $period != null)
+				$sql = "$sql AND `date` >= DATE_SUB(CURRENT_DATE, INTERVAL $length $period)";
+
+			return $db->run($sql, [ ":id" => $this->id ])->rowCount();
+		}
+
 		function getRelatedAssets() {
 			$rows = Database::singleton()->run(
 				"SELECT `id` FROM `assets` WHERE `relatedid` = :assetid",
