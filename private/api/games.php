@@ -10,7 +10,6 @@
 	Place::UpdateAllPlaces();
 
 	if(!isset($_GET['placeid'])) {
-		$original = false;
 		$filter = CatalogFilter::MostPopular->ordinal();
 		$page = 1;
 		$query = "";
@@ -27,17 +26,11 @@
 			$query = $_GET['q'];
 		}
 
-		if(isset($_GET['o'])) {
-			$original = boolval($_GET['o']);
-		}
-
 		if($page < 1) {
 			redirect("/api/games?q=$query&p=1");
 		}
 
 		$catalog_filter = CatalogFilter::index($filter);
-
-		$_SESSION['ANORRL$Games$OriginalOnly'] = $original;
 
 		$retrievedassets = AssetUtils::GetFiltered($catalog_filter, AssetType::PLACE, $query, $page, 9);
 
@@ -57,7 +50,6 @@
 						"favouritescount" => $asset->favourites_count,
 						"activeplayers" => $asset->current_playing_count,
 						"visits" => $asset->visit_count,
-						"original" => Universe::IsOriginal($asset->universe),
 						"thumbnail" => $asset->getThumbsUrl(189, 106)
 					];
 				}
@@ -84,10 +76,8 @@
 		if($total_pages < $page && $total_pages != $page && $page != 1) {
 			redirect("/api/games?q=$query&p=1");
 		}
-		unset($_SESSION['ANORRL$Games$OriginalOnly']);
 		echo (json_encode(["games" => $assets, "page" => $page, "total_pages" => $total_pages]));
 	} else {
-		unset($_SESSION['ANORRL$Games$OriginalOnly']);
 		$placeid = intval($_GET['placeid']);
 
 		$place = Place::FromID($placeid);

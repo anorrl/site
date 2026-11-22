@@ -102,16 +102,16 @@
 				$this->playerlisticon = null;
 		}
 
-		function setValue(string $name, bool|int $value) {
+		function setValue(string $name, bool|int|string $value) {
 			$stmt_value = null;
 
 			if(is_bool($value))
 				$stmt_value = $value ? 1 : 0; 
 			elseif(is_string($value))
-				$stmt_value = trim($stmt_value);
+				$stmt_value = trim($value);
 			elseif(is_int($value))
 				$stmt_value = $value;
-
+			
 			try {
 				Database::singleton()->run(
 					"UPDATE `users_settings` SET `$name` = :value WHERE `userid` = :id;",
@@ -170,13 +170,8 @@
 					return false;
 				}
 
-				Database::singleton()->run(
-					"UPDATE `users` SET `css` = :css WHERE `id` = :id;",
-					[
-						":id" => $this->user,
-						":css" => $data
-					]
-				);
+				$this->setValue("css", $data);
+				$this->css = $data;
 
 				return true;
 			}

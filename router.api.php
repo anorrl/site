@@ -2,21 +2,23 @@
 	// Apis!
 	route_api("GET",      "background");
 	route_api("GET",      "catalog");
-	route_api("GET",      "feeds");
 	route_api("GET",      "games");
 	route_api("GET",      "logout");
 	route_api("POST",     "purchase");
-	route_api("GET",      "stuff");
+
 	route_api("POST",     "ticketer");
 	route_api("GET|POST", "user");
 	route_api("GET",      "vandals");
-	route_api("GET|POST", "character");
 	route_api("GET",      "gameservers/get");
-	route_api("POST",     "home");
 	route_api("POST",     "messagebox");
-
-	route("GET", "/api/creations",  "/private/api/creations.php");
-
+	
+	route_api("GET",      "my/feeds");
+	route_api("GET",      "my/stuff");
+	route_api("GET|POST", "my/character");
+	route_api("POST",     "my/home");
+	route_api("GET",      "my/creations");
+	route_api("POST",     "my/account");
+	
 	route("GET", "/thumbnail/avatar/[*:hash]/mtl",           "/private/api/thumbnail/avatar/getters/mtl.php", false);
 	route("GET", "/thumbnail/avatar/[*:hash]/obj",           "/private/api/thumbnail/avatar/getters/obj.php", false);
 	route("GET", "/thumbnail/avatar/[*:hash]/img/[*:image]", "/private/api/thumbnail/avatar/getters/img.php", false);
@@ -66,5 +68,7 @@
 	route("POST", "/develop/[i:id]/configure/place",      "/private/api/develop/configure/place.php");
 	route("POST", "/develop/[i:id]/configure/pricing",    "/private/api/develop/configure/pricing.php");
 	route("POST", "/develop/[i:id]/configure/publish",    "/private/api/develop/configure/publish.php");
-	route("POST", "/develop/[i:id]/configure/audio",      "/private/api/develop/configure/audio.php");
+	route("POST", "/develop/[i:id]/configure/audio",      "/private/api/develop/configure/audio.php");#
+
+	route("POST", "/develop/publish/game",      "/private/api/develop/publish/game.php");
 ?>

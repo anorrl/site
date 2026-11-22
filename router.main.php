@@ -30,15 +30,20 @@
 	route('GET',      '/develop/', '/private/views/develop/index.php', false);
 
 	// replace with creations
-	route('GET|POST', '/develop/create/[*:type]', '/private/views/develop/create.php');
-	route('GET',      '/develop/create/', '/private/views/develop/create.php');
-	route('GET',      '/develop/create',  '/private/views/develop/create.php');
+	route('GET|POST', '/develop/create_old/[*:type]', '/private/views/develop/create_old.php');
+	route('GET',      '/develop/create_old/', '/private/views/develop/create_old.php');
+	route('GET',      '/develop/create_old',  '/private/views/develop/create_old.php');
+
+	route('GET|POST', '/develop/create/game', '/private/views/develop/create/game.php');
+	route_redirect('GET', '/develop/create/', '/develop/creations');
+	route_redirect('GET', '/develop/create', '/develop/creations');
 	
 	route('GET',      '/develop/creations/[*:type]',  '/private/views/develop/creations.php');
 	route('GET',      '/develop/creations/',  '/private/views/develop/creations.php');
 	route('GET',      '/develop/creations',  '/private/views/develop/creations.php');
 
 	route('GET|POST', '/develop/[i:id]/configure', '/private/views/develop/configure.php');
+	route('GET|POST', '/develop/places/[i:id]/configure', '/private/views/develop/places/configure.php');
 
 	route('GET',      '/mobile/inbox', '/private/views/mobile/inbox.php');
 	route('GET',      '/mobile/home', '/private/views/mobile/home.php');

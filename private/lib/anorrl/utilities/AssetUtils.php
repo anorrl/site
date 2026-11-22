@@ -101,7 +101,7 @@
 
 			$base_sql_query = "SELECT `id` FROM `assets` WHERE `name` LIKE :query AND $sql_types $query_filter";
 			if($type == AssetType::PLACE) {
-				$base_sql_query = "SELECT places.id FROM `universes`, `places`, `assets` WHERE assets.id = places.id AND universes.starting_place = assets.id AND `name` LIKE :query AND `type` = :type $query_filter ".($_SESSION['ANORRL$Games$OriginalOnly'] ? " AND `original` = 1 " : "");
+				$base_sql_query = "SELECT places.id FROM `universes`, `places`, `assets` WHERE assets.id = places.id AND universes.starting_place = assets.id AND `name` LIKE :query AND `type` = :type $query_filter ";
 			}
 			
 			$sql_filter = $filter->getSQL();

@@ -1,14 +1,10 @@
 <?php 	
 	use anorrl\Asset;
-	use anorrl\enums\GearType;
 	use anorrl\Page;
-	use anorrl\Place;
 	use anorrl\Universe;
 	use anorrl\utilities\AssetTypeUtils;
 	use anorrl\enums\AssetType;
-	use anorrl\enums\ChatOption;
-	use anorrl\enums\Genre;
-
+	
 	$user = SESSION->user;
 
 	if(!isset($id))
@@ -21,8 +17,7 @@
 		redirect("/my/creations");
 
 	if($asset->type == AssetType::PLACE) {
-		$asset = Place::FromID($id);
-		$universe = Universe::FromID($asset->universe);
+		redirect("/develop/places/$id/configure");
 	}
 
 	if(!$asset->isOwner($user))
@@ -75,21 +70,13 @@
 				$(this).find("img").remove();
 			});
 			
-			if(type != "universe") {
-				window.location.hash = type;
-				$(this).attr("selected", "");
-				$(this).find("span").prepend('<img src="/public/images/icons/selection.png">');
-			}
-
-			if(type == "universe") {
-				var universe = $(this).data("uid");
-				// universes are different stuff i dont want to fuck with and they have their OWN options sooo
-				// yeah
-				window.location.href = "/develop/universes/"+universe+"/configure";
-			} else {
-				$("[data-tabname]").css("display", "none")
-				$("[data-tabname=\""+type+"\"]").css("display", "block");
-			}
+			window.location.hash = type;
+			$(this).attr("selected", "");
+			$(this).find("span").prepend('<img src="/public/images/icons/selection.png">');
+			
+			$("[data-tabname]").css("display", "none")
+			$("[data-tabname=\""+type+"\"]").css("display", "block");
+		
 		})
 	})
 
@@ -113,7 +100,12 @@
 	}
 
 	input[type="file"] {
-		font-size: 12px;
+		*font-size: 12px;
+	}
+
+	[data-tabname="thumbnail"] form * {
+		display: block;
+		margin: 5px auto;
 	}
 </style>
 <h2 class="page-title">.editing: <?= $asset->name ?></h2>
@@ -127,12 +119,6 @@
 				<?php if($sellable): ?>
 					<li data-category="currency" class="button"><span>.currency</span></li>
 				<?php endif ?>
-				<?php if($asset instanceof Place): ?>
-					<li data-category="place" class="button"><span>.place_settings</span></li>
-					<?php if($asset->isStartingPlace()): ?>
-						<li data-category="universe" title="configure the WHOLE game (external)" data-uid="<?= $asset->universe ?>" class="button"><span>-> .universe_settings</span></li>
-					<?php endif ?>
-				<?php endif ?>
 				<?php if($asset->type == AssetType::AUDIO):?>
 					<li data-category="metadata" class="button"><span>.metadata</span></li>
 				<?php endif ?>
@@ -143,9 +129,9 @@
 			<hr>
 			<a href="<?= $asset->getURL() ?>" style="text-align: center;display: block;font-size: 14px;font-family: 'Fira Mono';margin-top: 15px;margin-bottom: 8px;">.go_back</a>
 		</div>
-		<div class="box" style="margin-top:5px">
+		<!--<div class="box" style="margin-top:5px">
 			<img src="/public/images/randoms/jermafwoomp.png" width="100%">
-		</div>
+		</div>-->
 	</div>
 	<div style="flex: 1; min-width:720px;width:720px;max-width:720px;">
 		<div data-tabname="basic" >
@@ -153,33 +139,19 @@
 				<h3 id="filter-name">.basic_settings</h3>
 				<hr>
 				<form data-action="/develop/<?= $asset->id ?>/configure/settings">
-					<div style="padding: 5px;">
+					
+					<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
 						<div class="fields">
 							<span>name</span>
-							<input class="box input" name="ANORRL$EditItem$Name" type="text" placeholder="whats a cool name" minlength="2" maxlength="110" value="<?= $asset->name ?>" style="width:662px">
+							<input class="box input" name="ANORRL$EditItem$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:635px" value="<?= $asset->name ?>">
 						</div>
 						<div class="fields">
 							<span>description</span>
-							<textarea class="box input" name="ANORRL$EditItem$Description" style="width:662px; max-width: 662px; height:60px"><?= $asset->description ?></textarea>
+							<textarea class="box input" name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:635px; max-width: 635px; height:60px"><?= $asset->description ?></textarea>
 						</div>
+
 					</div>
-					<?php if($asset->type != AssetType::BADGE): ?>
-					<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
-						<div class="fields" style="padding: 5px">
-							<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->public): ?>checked<?php endif ?>>
-							<span>public</span>
-						</div>
-						<div class="fields" style="padding: 5px; padding-top: 0px;">
-							<input type="checkbox" name="ANORRL$EditItem$CommentsBox" <?php if($asset->comments_enabled): ?>checked<?php endif ?>>
-							<span>comments</span>
-						</div>
-					</div>
-					<?php else: ?>
-					<div class="fields">
-						<span>secret</span>
-						<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->secret): ?>checked<?php endif ?>>
-					</div>
-					<?php endif ?>
+
 					<input class="button" type="submit" value="update" style="margin-top:5px;">
 				</form>
 			</div>
@@ -203,52 +175,6 @@
 			</div>
 		</div>
 		<?php endif ?>
-		<?php if($asset instanceof Place): ?>
-		<div data-tabname="place">
-			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.place_settings</h3>
-				<hr>
-				<form data-action="/develop/<?= $asset->id ?>/configure/place">
-					<div class="box" style="padding: 10px; border-color: var(--button-border-color);">
-						
-						<div>server_size</div>
-						<input type="number" class="box input" name="ANORRL$EditPlace$ServerSize" value="<?= $asset->server_size ?>">
-						
-						<div>genre</div>
-						<select class="box input" name="ANORRL$EditPlace$Genre">
-							<?php foreach(Genre::values() as $genre): ?>
-							<option value="<?= $genre->ordinal() ?>"><?= $genre->label() ?></option>
-							<?php endforeach ?>
-						</select>
-						
-						<div>allowed_gear_types</div>
-						<select class="box input" name="ANORRL$EditPlace$GearType">
-							<?php foreach(GearType::values() as $gear): ?>
-							<option value="<?= $gear->ordinal() ?>"><?= $gear->label() ?></option>
-							<?php endforeach ?>
-						</select>
-
-						<div>chat_type</div>
-						<select class="box input" name="ANORRL$EditPlace$ChatOption">
-							<?php foreach(ChatOption::values() as $chattype): ?>
-							<option value="<?= $chattype->ordinal() ?>"><?= $chattype->label() ?></option>
-							<?php endforeach ?>
-						</select>
-
-						<div class="fields" style="margin: 10px 0px;">
-							<input type="checkbox" name="ANORRL$EditPlace$Copylocked" <?php if($asset->copylocked): ?>checked<?php endif ?>>
-							<span>copylocked</span>
-						</div>
-
-						<div>thumbnail (<a href="javascript:ANORRL.Configure.RemoveThumbnail()">remove</a>)</div>
-						<input type="file" name="ANORRL$EditPlace$ThumbnailFile" accept="image/*">
-					</div>
-					<input class="button" type="submit" value="update" style="margin-top:5px;">
-				</form>
-			</div>
-		</div>
-		<?php endif ?>
-		
 		<?php if($asset->type == AssetType::AUDIO): ?>
 		<div data-tabname="metadata">
 			<div class="box" style="padding: 15px;">

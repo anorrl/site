@@ -7,12 +7,12 @@
 	if(!isset($id))
 		die();
 
-	$get_user = User::FromID(intval($id));
+	$user = User::FromID(intval($id));
 
-	if($get_user == null || ($user && $user->isBanned()))
+	if($user == null || ($user && $user->isBanned()))
 		die();
 
-	$settings = $get_user->getSettings();
+	$settings = $user->getSettings();
 	
 	if(Utilities::IsValidCSS($settings->css) || isset($_GET['force']))
 		die($settings->css);

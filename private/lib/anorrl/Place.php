@@ -6,6 +6,7 @@
 	use anorrl\Database;
 	use anorrl\GameServer;
 	use anorrl\Universe;
+	use anorrl\enums\Access;
 	use anorrl\enums\AssetType;
 	use anorrl\enums\ANORRLBadge;
 	use anorrl\enums\ChatOption;
@@ -18,6 +19,7 @@
 
 	class Place extends Asset {
 		public int  $server_size;
+		public Access $access;
 		public int  $visit_count;
 		public int  $current_playing_count;
 		public bool $copylocked;
@@ -118,6 +120,8 @@
 			$this->genre = Genre::index($rowdata->genre);
 			$this->chat_option = ChatOption::index($rowdata->chat_option);
 			$this->gears_allowed = GearType::index($rowdata->gears_allowed);
+			$this->access = Access::index($rowdata->access);
+			$this->public = $this->access == Access::EVERYONE;
 		}
 
 		function isStartingPlace() {
@@ -257,6 +261,7 @@
 				"gears_allowed" => "GearType",
 				"genre" 		=> "Genre",
 				"chat_option"	=> "ChatOption",
+				"access"		=> "Access",
 			];
 
 			$parsed_settings = [
@@ -280,15 +285,8 @@
 			if(isset($parsed_settings['serversize'])) {
 				$server_size = $parsed_settings['serversize'];
 
-				if($server_size < 1)
-					$server_size = 1;
-
-				$global_user_count = UserUtils::GetUserCount();
-				if($global_user_count > 80) {
-					$global_user_count = 80;
-				}
-				if($server_size > $global_user_count)
-					$server_size = $global_user_count;
+				if($server_size <= 0 || $server_size > 100)
+					$server_size = 10;
 
 				$parsed_settings['serversize'] = $server_size;
 			}

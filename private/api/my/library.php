@@ -1,4 +1,6 @@
 <?php
+	// content library for developers...
+
 	set_content_type(ARLTYPEJSON);
 
 	use anorrl\utilities\AssetUtils;

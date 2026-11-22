@@ -5,6 +5,7 @@
 	use anorrl\Database;
 	use anorrl\User;
 	use anorrl\Universe;
+	use anorrl\enums\Access;
 	use anorrl\enums\AssetType;
 	use anorrl\enums\ChatOption;
 	use anorrl\enums\Genre;
@@ -393,28 +394,34 @@
 		public static function CreatePlace(
 			string $name,
 			string $description,
-			bool $public,
+			Access $access,
 			bool $comments_enabled,
-			int $server_size = 12,
+			int $server_size = 10,
 			bool $copylocked = true,
 			GearType $gears_enabled = GearType::NONE,
 			Genre $genre = Genre::ALL,
 			ChatOption $chat = ChatOption::BOTH,
+			bool $upload_place = false,
 			User|null $user = null
 		): array {
-			$result = self::UploadAsset(null, AssetType::PLACE, $name, $description, $public, false, $comments_enabled, $user);
+			$result = self::UploadAsset(
+				$upload_place ? file_get_contents(get_path_sitefile("private/templates/assets/baseplate.arl")) : null, 
+				AssetType::PLACE, $name, $description, $access == Access::EVERYONE, false, $comments_enabled, $user);
 
 			if($result['success']) {
 				$db = Database::singleton();
 
 				try {
 					$db->run(
-						"INSERT INTO `places`(`id`, `copylocked`, `serversize`, `gears_allowed`) VALUES (:id, :copylocked, :serversize, :gears);",
+						"INSERT INTO `places`(`id`, `copylocked`, `serversize`, `gears_allowed`, `chat_option`, `genre`, `access`) VALUES (:id, :copylocked, :serversize, :gears, :chatopt, :genre, :access);",
 						[
 							":id" => $result['id'],
 							":copylocked" => $copylocked,
 							":serversize" => $server_size,
 							":gears" => $gears_enabled,
+							":chatopt" => $chat,
+							":genre" => $genre,
+							":access" => $access
 						]
 					);
 				} catch(\PDOException $e) {

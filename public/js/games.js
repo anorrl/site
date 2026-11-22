@@ -70,9 +70,7 @@ ANORRL.Games = {
 		$("#filter-name").html(spanFilter.html());
 		spanFilter.prepend('<img src="/public/images/icons/selection.png">');
 
-		var original = 1; //$("#ANORRL_Games_OriginalGamesInput").is(":checked") ? 1 : 0;
-
-		$.get("/api/games", {f: filter, q: query, p : page, o: original}, function(data) {
+		$.get("/api/games", {f: filter, q: query, p : page}, function(data) {
 
 			var games = data['games'];
 			ANORRL.Games.CurrentPage = data['page'];
@@ -112,10 +110,7 @@ ANORRL.Games = {
 						});
 					}
 
-					/*if(asset['original'] && !original) {
-						template.find("#OriginalArea").css("display", "block");
-					}
-					
+					/*
 					template.find("#FavouritesArea > span").html(asset['favouritescount']);
 
 					template.data("placeid", asset['id']);*/

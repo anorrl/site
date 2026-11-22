@@ -178,7 +178,7 @@
 			}
 
 			if($page < 1) {
-				redirect("/api/character?r=getwardrobe&c=$type&p=1");
+				redirect("/api/my/character?r=getwardrobe&c=$type&p=1");
 			}
 
 			// REWRITE.
@@ -199,7 +199,7 @@
 				}
 
 				if($total_pages < $page) {
-					redirect("/api/character?r=getwardrobe&c=$type&p=1");
+					redirect("/api/my/character?r=getwardrobe&c=$type&p=1");
 				}
 
 				$assets = $user->getOwnedAssets(AssetType::index($type), "", false, true, $wearing_array, $page, 8);

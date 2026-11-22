@@ -1745,7 +1745,7 @@
 
 			$calculated_time = round($calculated_time);
 
-			if($difference < $day) {
+			if($difference < $day && !$this->admin) {
 				return ["success" => false, "reason" => "You need to wait $calculated_time $label before updating again."];
 			}
 
@@ -1776,7 +1776,7 @@
 			$hashedpass = password_hash($processed_new_password, PASSWORD_ARGON2ID);
 
 			Database::singleton()->run(
-				"UPDATE `users` SET `password`= :name WHERE `id` = :id",
+				"UPDATE `users` SET `password`= :pass WHERE `id` = :id",
 				[
 					":pass" => $hashedpass,
 					":id" => $this->id

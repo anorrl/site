@@ -14,7 +14,7 @@
 		}
 
 		if($page < 1) {
-			redirect("/api/feeds?p=1");
+			redirect("/api/my/feeds?p=1");
 		}
 
 		$statuses = Status::GetLatestFeedsPaged($page, 5);

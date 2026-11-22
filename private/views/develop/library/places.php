@@ -27,7 +27,7 @@
 	.game #thumbnail {
 		width: 140px;
 		height: 80px;
-		object-fit: contain;
+		*object-fit: contain;
 	}
 
 	.game:hover {

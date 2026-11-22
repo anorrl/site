@@ -5,6 +5,7 @@
 	use anorrl\Place;
 	use anorrl\User;
 	use anorrl\Database;
+	use anorrl\enums\Access;
 	use anorrl\enums\AssetType;
 	use Exception;
 
@@ -13,20 +14,18 @@
 		public int $id;
 		public Place $starting_place;
 		public User $creator;
-		public bool $original;
+		public Access $access;
 		public bool $teamcreate;
 		public bool $active;
 		
 
-		public static function Create(Place $place, bool $public = true, bool $original = true): self|null {
+		public static function Create(Place $place): self|null {
 			if($place->universe == -1) {
 				Database::singleton()->run(
-					"INSERT INTO `universes`(`starting_place`, `creator`, `public`, `original`) VALUES (:placeid, :creator, :public, :original)",
+					"INSERT INTO `universes`(`starting_place`, `creator`) VALUES (:placeid, :creator)",
 					[
 						":placeid" => $place->id,
 						":creator" => $place->creator->id,
-						":public" => $public,
-						":original" => $original
 					]
 				);
 
@@ -66,23 +65,11 @@
 			return $row ? new self($row) : null;
 		}
 
-		public static function IsOriginal(int $id): bool {
-			$row = Database::singleton()->run(
-				"SELECT `original` FROM `universes` WHERE `id` = :id",
-				[ ":id" => $id ]
-			)->fetchObject();
-
-			if(!$row)
-				throw new Exception("Universe failed to load.");
-
-			return boolval($row->original);
-		}
-
 		private function __construct($data) {
 			$this->id = $data->id;
 			$this->starting_place = Place::FromID($data->starting_place);
+			$this->access = $this->starting_place->access;
 			$this->creator = User::FromID($data->creator);
-			$this->original = $data->original;
 			$this->teamcreate = $data->teamcreate;
 			$this->active = boolval($data->active);
 		}
@@ -302,17 +289,6 @@
 				return false;
 
 			return $this->isOwner($user) || $this->teamcreate && $this->isCloudEditor($user);
-		}
-
-		function update(bool $public, bool $original) {
-			Database::singleton()->run(
-				"UPDATE `universes` SET `public` = :public, `original` = :original WHERE `id` = :universe",
-				[
-					":public" => $public,
-					":original" => $original,
-					":universe" => $this->id,
-				]
-			);
 		}
 
 		function setStartingPlace(Place $place): bool {

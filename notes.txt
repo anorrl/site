@@ -1,0 +1,17 @@
+					<?php if($asset->type != AssetType::BADGE && $asset->type != AssetType::PLACE): ?>
+					<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
+						<div class="fields" style="padding: 5px">
+							<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->public): ?>checked<?php endif ?>>
+							<span>public</span>
+						</div>
+						<div class="fields" style="padding: 5px; padding-top: 0px;">
+							<input type="checkbox" name="ANORRL$EditItem$CommentsBox" <?php if($asset->comments_enabled): ?>checked<?php endif ?>>
+							<span>comments</span>
+						</div>
+					</div>
+					<?php elseif($asset->type == AssetType::BADGE): ?>
+					<div class="fields">
+						<span>secret</span>
+						<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->secret): ?>checked<?php endif ?>>
+					</div>
+					<?php endif ?>

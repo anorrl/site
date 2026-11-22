@@ -36,7 +36,7 @@
 		}
 
 		if($page < 1) {
-			redirect("/api/stuff?c=$type&p=1");
+			redirect("/api/my/stuff?c=$type&p=1");
 		}
 
 		$showcreatoronly = false;
@@ -48,7 +48,7 @@
 		$total_pages = floor($user->getOwnedAssetsCount(AssetType::index($type), $query, $showcreatoronly, $is_auth)/$limit)+1;
 
 		if($total_pages < $page) {
-			redirect("/api/stuff?c=$type&p=1&q=$query&l=$limit".($showcreatoronly ? "&showcreatoronly" : ""));
+			redirect("/api/my/stuff?c=$type&p=1&q=$query&l=$limit".($showcreatoronly ? "&showcreatoronly" : ""));
 		}
 
 		$assets = $user->getOwnedAssets(AssetType::index($type), $query, $showcreatoronly, $is_auth, [], $page, $limit);

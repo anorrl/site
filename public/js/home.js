@@ -32,7 +32,7 @@ ANORRL.Home = {
 		var backPager = pagercontainer.find("#back-pager");
 		var nextPager = pagercontainer.find("#next-pager");
 
-		$.get("/api/feeds", {p : page}, function(data) {
+		$.get("/api/my/feeds", {p : page}, function(data) {
 
 			var statuses = data['feed'];
 
@@ -132,7 +132,7 @@ ANORRL.Home = {
 
 		ANORRL.Home.ShowResultMessage();
 
-		$.post("/api/home", {'ANORRL$Home$Status$Text': $("#feeds-post-container").find("textarea").val()}, function(data) {
+		$.post("/api/my/home", {'ANORRL$Home$Status$Text': $("#feeds-post-container").find("textarea").val()}, function(data) {
 			ANORRL.Home.GrabFeed();
 			
 			if(data['success']) {

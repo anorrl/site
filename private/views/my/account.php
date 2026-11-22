@@ -4,73 +4,14 @@
 	$user = SESSION->user;
 	$settings = SESSION->settings;
 
-	// todo: move this to api and javascript it
-
-	if(isset($_POST['ANORRL$Update$Profile$BGM']) &&
-	   isset($_POST['ANORRL$Update$Profile$BGM$Submit'])) {
-		
-		$settings->setBackgroundMusic(intval(trim($_POST['ANORRL$Update$Profile$BGM'])));
-
-		redirect("/my/account");
-	}
-	
-	if(isset($_POST['ANORRL$Update$Profile$PLIcon']) &&
-	   isset($_POST['ANORRL$Update$Profile$PLIcon$Submit'])) {
-		
-		$settings->setPlayerListIcon(intval(trim($_POST['ANORRL$Update$Profile$PLIcon'])));
-
-		redirect("/my/account");
-	}
-
-	if(isset($_POST['ANORRL$Update$Profile$CSS']) &&
-	   isset($_POST['ANORRL$Update$Profile$CSS$Submit'])) {
-		
-		$result = $settings->setCSS(trim($_POST['ANORRL$Update$Profile$CSS']));
-
-		if(!$result) {
-			$_SESSION['ANORRL$Update$ProfileError'] = true;
-			$_SESSION['ANORRL$Update$ProfileResult'] = "That was invalid css!";
-			redirect("/my/account");
-		} else {
-			redirect($user->getURL());
-		}
-	}
-
-	if(isset($_POST['action']) && $_POST['action'] == 'ANORRL$Update$Profile$resetProfilePicture') {
-		$user->resetProfilePicture();
-	}
-	
-	if(isset($_POST['ANORRL$Update$Settings$Submit']) && isset($_POST['ANORRL$Update$Settings$Username'])) {
-		$headshots = isset($_POST['ANORRL$Update$Settings$HeadshotsEnabled']);
-		$nightbg = isset($_POST['ANORRL$Update$Settings$NightBGEnabled']);
-		$profile_music = isset($_POST['ANORRL$Update$Settings$ProfileMusicEnabled']);
-
-		$settings->setHeadshotsEnabled($headshots);
-		$settings->setNightBGEnabled($nightbg);
-		$settings->setProfileMusicEnabled($profile_music);
-
-		$result = $user->updateUsername($_POST['ANORRL$Update$Settings$Username']);
-		if(!$result['success']) {
-			$_SESSION['ANORRL$Update$ProfileError'] = true;
-			$_SESSION['ANORRL$Update$ProfileResult'] = $result['reason'];
-		}
-
-		redirect("/my/account");
-	}
-
 	$bgm = $settings->background_music;
 	$plicon = $settings->playerlisticon;
 
 	$page = new Page("Profile", "my/profile");
+	$page->addScript("/js/configure.js");
+	$page->addValue("action", "/api/my/account");
 	$page->loadHeader();
 ?>
-<script>
-	function RemovePicture() {
-		$.post("", {"action": "ANORRL$Update$Profile$resetProfilePicture"}, function() {
-			window.location.reload();
-		})
-	}
-</script>
 <style>
 	h3 {
 		margin-bottom:0px;
@@ -82,13 +23,10 @@
 		margin-top:   8px;
 	}
 </style>
-<?php if(isset($_SESSION['ANORRL$Update$ProfileError']) && $_SESSION['ANORRL$Update$ProfileError']): ?>
-<div class="ErrorTime" style="margin: 5px; border: 2px solid black;">Error: <?= $_SESSION['ANORRL$Update$ProfileResult'] ?></div>
-<?php endif ?>
 <div style="display: flex;gap: 10px;justify-content: center;">
 	<div style="width:350px; text-align: center" >
 		<h3>.settings</h3>
-		<div class="box" style="padding: 10px;">
+		<form class="box" style="padding: 10px;">
 			<table class="box input" width="200" style="text-align: left; margin: 0 auto;">
 				<tr title="Night time!">
 					<td>Night Background</td>
@@ -111,25 +49,36 @@
 			</table>
 			<hr>
 			<div style="margin-top: 5px;">
-				<input class="button" type="submit" value="update" name="ANORRL$Update$Settings$Submit">
+				<input class="button" type="submit" value="update">
 			</div>
-		</div>
-		<h3>.change_your_name</h3>
-		<div class="box"  style="padding: 10px;">
-			<input class="box input" name="ANORRL$Update$Settings$Username" style="text-align: center;width: 182px;" minlength="3" maxlength="20" value="<?= $user->name ?>">
-			<input class="button" type="submit" value="change">
-		</div>
+		</form>
+		
 	</div>
 	<div style="width: 350px; text-align: center">
 		<h3>.profile_css</h3>
-		<div class="box">
+		<form class="box">
 			<textarea style="width: 300px;height: 150px;resize: vertical;overflow: scroll;" class="box input" name="ANORRL$Update$Profile$CSS" placeholder="remember: this will apply to the whole site and on your profile for other users."><?= $settings->css; ?></textarea>
 			<hr>
-			<input class="button" type="submit" value="style!" name="ANORRL$Update$Profile$CSS$Submit">
-		</div>
+			<input class="button" type="submit" value="style!">
+		</form>
 	</div>
 </div>
-<hr>
+<div style="display: flex;gap: 10px;justify-content: center;">
+	<div style="width: 350px; text-align: center">
+		<h3>.change_your_name</h3>
+		<form class="box"  style="padding: 10px;">
+			<input class="box input" name="ANORRL$Update$Settings$Username" style="text-align: center;width: 182px;" minlength="3" maxlength="20" value="<?= $user->name ?>">
+			<input class="button" type="submit" value="change">
+		</form>
+	</div>
+	<div style="width: 350px; text-align: center">
+		<h3>.change_your_password</h3>
+		<form class="box"  style="padding: 10px;">
+			<input class="box input" type="password" name="ANORRL$Update$Settings$Password" style="text-align: center;width: 182px;" minlength="7">
+			<input class="button" type="submit" value="change">
+		</form>
+	</div>
+</div>
 <div style="display: flex;gap: 10px;justify-content: center;">
 	<div style="width: 350px; text-align: center">
 		<h3>.profile_music</h3>
@@ -148,10 +97,10 @@
 			</a>
 		</div>
 		<?php endif ?>
-		<div class="box" style="padding: 10px;margin-top: 5px;">
+		<form class="box" style="padding: 10px;margin-top: 5px;">
 			<input name="ANORRL$Update$Profile$BGM" style="text-align: center" class="box input" value="<?= $bgm ? $bgm->id : "" ?>">
-			<input class="button" type="submit" value="update" name="ANORRL$Update$Profile$BGM$Submit">
-		</div>
+			<input class="button" type="submit" value="update">
+		</form>
 	</div>
 
 	<div style="width: 350px; text-align: center">
@@ -171,14 +120,10 @@
 			</a>
 		</div>
 		<?php endif ?>
-		<div class="box" style="padding: 10px;margin-top: 5px;">
+		<form class="box" style="padding: 10px;margin-top: 5px;">
 			<input name="ANORRL$Update$Profile$BGM" style="text-align: center" class="box input" value="<?= $plicon ? $plicon->id : "" ?>">
-			<input class="button" type="submit" value="update" name="ANORRL$Update$Profile$BGM$Submit">
-		</div>
+			<input class="button" type="submit" value="update">
+		</form>
 	</div>
 </div>
-
-<?php
-	$page->loadFooter();
-	unset($_SESSION['ANORRL$Update$ProfileError']);
-?>
+<?php $page->loadFooter(); ?>

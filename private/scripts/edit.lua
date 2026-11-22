@@ -1,6 +1,6 @@
 local success, err = pcall(function()
     message.Text = "Loading Place. Please wait..." 
-    coroutine.yield() 
+    --coroutine.yield() 
     game:Load("arlassetid://{placeid}") 
     visit:SetUploadUrl("{uploadurl}")
 end)

@@ -3,9 +3,10 @@ if(typeof(ANORRL) == "undefined") {
 }
 
 ANORRL.MessageBox = {
-	Show: function(type, reason) {
+	Show: function(type, reason, callback = function(){}) {
 		$.post("/api/messagebox", {'ANORRL$MessageBox$Type': type, 'ANORRL$MessageBox$Contents': reason}, function(data) {
 			$(data).modal({showClose: false});
+			$("[rel='modal:close']").on("click", callback);
 			if(data != "") {
 				if(type == 2) {
 					new Audio("/public/sounds/windows/stop.wav").play();
@@ -13,7 +14,7 @@ ANORRL.MessageBox = {
 				else {
 					new Audio("/public/sounds/windows/ding.wav").play();
 				}
-			}
+			}	
 			$("input[type='file']").val("");
 		});
 	},

@@ -108,7 +108,7 @@ ANORRL.Creations  = {
 		var backPager = pagercontainer.find("#back-pager");
 		var nextPager = pagercontainer.find("#next-pager");
 
-		$.get("/api/creations", {c: category, p : page, q: query, l: this.CurrentLimit}, function(data) {
+		$.get("/api/my/creations", {c: category, p : page, q: query, l: this.CurrentLimit}, function(data) {
 			
 			var assets = data['assets'];
 			ANORRL.Creations.CurrentPage = data['page'];

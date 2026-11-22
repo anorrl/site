@@ -27,7 +27,7 @@
 	.game #thumbnail {
 		width: 140px;
 		height: 80px;
-		object-fit: contain;
+		*object-fit: contain;
 	}
 
 	.game:hover {
@@ -145,7 +145,7 @@
 				<h2>.games <input class="box input" id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
 			</td>
 			<td style="text-align: right;">
-				<input type="submit" class="button" value="create a game">
+				<input type="submit" class="button" value="create a game" createbtn>
 			</td>
 		</table>
 		
@@ -155,7 +155,7 @@
 	</div>
 </div>
 <script>
-	$("input[type]").click(function() {
+	$("input[createbtn]").click(function() {
 		window.location.href="/develop/create/game";
 	})
 </script>

@@ -242,6 +242,8 @@
 						return is_a($value, "anorrl\\enums\\Genre");
 					case "GearType":
 						return is_a($value, "anorrl\\enums\\GearType");
+					case "Access":
+						return is_a($value, "anorrl\\enums\\Access");
 				}
 			}
 			

@@ -28,6 +28,7 @@
 				8  => GearType::BUILDING_TOOLS,
 				9  => GearType::PERSONAL_TRANSPORT,
 				10 => GearType::NONE,
+				default => GearType::NONE
 			};
 		}
 

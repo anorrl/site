@@ -27,7 +27,7 @@
 		}
 
 		if($page < 1) {
-			redirect("/api/stuff?c=$type&p=1");
+			redirect("/api/my/creations?c=$type&p=1");
 		}
 
 		$total_pages = floor($user->getOwnedAssetsCount(AssetType::index($type), $query, true)/$limit)+1;
@@ -36,7 +36,7 @@
 			$total_pages = 1;
 
 		if($total_pages < $page) {
-			redirect("/api/creations?c=$type&p=1&q=$query&l=$limit");
+			redirect("/api/my/creations?c=$type&p=1&q=$query&l=$limit");
 		}
 
 		$reset_mafacking_actives = false;
