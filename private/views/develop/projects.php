@@ -63,7 +63,7 @@
 	$splash = new FileSplasher("didyouknow")->getRandomSplash();
 
 	$page = new PageOld($universe ? $universe->starting_place->name : "ANORRL Studio", "ide/projects");
-	$page->addStylesheet("/css/new/my/places.css?v=1");
+	$page->addStylesheet("/css/new/my/places.css");
 	$page->loadBasicHeader();
 ?>
 <script src="qrc:/qtwebchannel/qwebchannel.js"></script>

@@ -3,7 +3,6 @@
 
 	enum TransactionType {
 		case CONES;
-		case LIGHTS;
 		case FREE;
 
 		public static function index(int $ordinal): TransactionType {

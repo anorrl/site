@@ -110,6 +110,7 @@ a:hover, a[selected] {
 }
 
 .Place img {
+	width: 228px;
 	height: 128px;
 	border: 2px solid black;
 }

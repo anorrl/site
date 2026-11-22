@@ -10,6 +10,9 @@
 
 	$user = SESSION->user;
 
+	if(!$user->canCreateGames())
+		die("You can't create anymore games! You hit the limit of 10!");
+
 	$username = str_ends_with($user->name, "s") ? "{$user->name}'" : "{$user->name}'s";
 	$game_count = $user->getOwnedAssetsCount(AssetType::GAME, "", true, true) + 1;
 	$page->loadHeader();

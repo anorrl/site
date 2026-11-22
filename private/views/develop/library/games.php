@@ -1,3 +1,6 @@
+<?php
+	use anorrl\enums\AssetType;
+?>
 <style>
 	.game {
 		user-select: none;
@@ -145,17 +148,19 @@
 				<h2>.games <input class="box input" id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
 			</td>
 			<td style="text-align: right;">
-				<input type="submit" class="button" value="create a game" createbtn>
+				<span style="display: block;margin-top: -15px;font-size: 10px;">(<?= 10 - $user->getOwnedAssetsCount(AssetType::GAME, "", true) ?>/10 left)</span>
+				<input type="submit" class="button" value="create a game" createbtn <?php if(!$user->canCreateGames()): ?>disabled<?php endif ?>>
 			</td>
 		</table>
-		
 		<hr>
 		<?php generate_statuses() ?>
 		<div data-loadtype="98" data-limit="10"></div>
 	</div>
 </div>
+<?php if($user->canCreateGames()): ?>
 <script>
 	$("input[createbtn]").click(function() {
 		window.location.href="/develop/create/game";
 	})
 </script>
+<?php endif ?>

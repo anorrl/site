@@ -1793,5 +1793,9 @@
 		function getKnockouts(): int {
 			return 0;
 		}
+
+		function canCreateGames() : bool {
+			return $this->getOwnedAssetsCount(AssetType::GAME, '', true, true) < 10;
+		}
 	}
 ?>
