@@ -423,6 +423,9 @@
 		font-family: 'Fira mono';
 		font-size: 15px;
 		letter-spacing: 2px;
+		width: 760px;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	.box.badge .stat * {
@@ -519,7 +522,7 @@
 						</td>
 						<td style="padding: 5px;">
 							<div style="min-height: 75px;">
-								<div id="name"><?= $badge->name ?></div>
+								<div id="name" title="<?= $badge->name ?>"><?= $badge->name ?></div>
 								<div style="margin: 5px 10px; line-height: 1.5em; font-family: monospace; font-size: 12px; color: var(--special-pink)"><?= $badge_description ?></div>
 							</div>
 							<hr>

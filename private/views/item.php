@@ -217,6 +217,14 @@
 		height: 100%;
 		object-fit: cover;
 	}
+
+	#asset-name {
+		background: none;
+		border: none;
+		max-width: 625px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 </style>
 
 <h2 class="page-title">.<?= strtolower($asset->type->label()) ?></h2>
@@ -251,7 +259,7 @@
 
 	<div style="flex: 1; text-align: center; margin: 10px; position: relative;">
 		<div style="display: flex; flex-direction: column;">
-			<h2 id="asset-name" style="background: none; border: none; "><?= $asset->name ?></h2>
+			<h2 id="asset-name" title="<?= $asset->name ?>"><?= $asset->name ?></h2>
 			<div style="font-size: 14px; font-style: italic; margin-bottom: 15px;">created by <a href="<?= $asset->creator->getURL() ?>"><?= $asset_creator_name ?></a></div>
 		</div>
 		<hr>
