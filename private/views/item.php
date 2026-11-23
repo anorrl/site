@@ -209,7 +209,6 @@
 
 	#asset-name-container:hover .hidden {
 		display: block;
-		
 	}
 
 	.thumbnail-holder img {

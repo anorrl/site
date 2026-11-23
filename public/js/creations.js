@@ -45,6 +45,7 @@ ANORRL.Creations  = {
 	HandleWindowClick: function() {
 		$(".cog").removeAttr("active");
 		$(".cog-dropdown ul").css("display", "none");
+		$(".cog").parent().parent().css("z-index", "");
 	},
 	HandleCogClick: function(event) {
 		event.stopPropagation();

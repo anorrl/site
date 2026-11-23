@@ -35,6 +35,7 @@
 	route('GET',      '/develop/create_old',  '/private/views/develop/create_old.php');
 
 	route('GET|POST', '/develop/create/game', '/private/views/develop/create/game.php');
+	route('GET|POST', '/develop/create/decal', '/private/views/develop/create/decal.php');
 	route_redirect('GET', '/develop/create/', '/develop/creations');
 	route_redirect('GET', '/develop/create', '/develop/creations');
 	

@@ -140,7 +140,7 @@
 				<?php endif ?>
 			</ul>
 			<hr>
-			<a href="<?= $asset->getURL() ?>" style="text-align: center;display: block;font-size: 14px;font-family: 'Fira Mono';margin-top: 15px;margin-bottom: 8px;">.go_back</a>
+			<a href="javascript:history.back()" style="text-align: center;display: block;font-size: 14px;font-family: 'Fira Mono';margin-top: 15px;margin-bottom: 8px;">.go_back</a>
 		</div>
 		<!--<div class="box" style="margin-top:5px">
 			<img src="/public/images/randoms/jermafwoomp.png" width="100%">
@@ -152,36 +152,39 @@
 				<h3 id="filter-name">.basic_settings</h3>
 				<hr>
 				<form data-action="/develop/<?= $asset->id ?>/configure/settings">
-					
-					<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
-						<div class="fields">
-							<span>name</span>
-							<input class="box input" name="ANORRL$EditItem$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:635px" value="<?= $asset->name ?>">
+					<div class="box" style="display: flex; margin: 5px; padding: 10px; border-color: var(--button-border-color);">
+						<div style="flex: 1">
+							<div class="fields">
+								<span>name</span>
+								<input class="box input" name="ANORRL$EditItem$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:525px" value="<?= $asset->name ?>">
+							</div>
+							<div class="fields">
+								<span>description</span>
+								<textarea class="box input" name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:525px; max-width: 525px; height:60px"><?= $asset->description ?></textarea>
+							</div>
 						</div>
-						<div class="fields">
-							<span>description</span>
-							<textarea class="box input" name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:635px; max-width: 635px; height:60px"><?= $asset->description ?></textarea>
-						</div>
-						<div class="fields">
-							<span>toggles</span>
-						
-							<div class="box " style="padding: 10px; border-color: var(--button-border-color);width: 625px;margin-top:0px">
-							
-								<?php if($asset->type != AssetType::BADGE): ?>
-								<div class="fields.checkbox" style="padding: 5px">
-									<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->public): ?>checked<?php endif ?>>
-									<span>public</span>
+						<div>
+							<div class="fields">
+								<span>toggles</span>
+							</div>
+							<div class="box" style="display:flex;border-color: var(--button-border-color);height: 108px; padding: 5px;">
+								<div style="margin: auto;">
+									<?php if($asset->type != AssetType::BADGE): ?>
+									<div class="fields.checkbox" style="padding: 5px">
+										<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->public): ?>checked<?php endif ?>>
+										<span>public</span>
+									</div>
+									<div class="fields.checkbox" style="padding: 5px; padding-top: 0px;">
+										<input type="checkbox" name="ANORRL$EditItem$CommentsBox" <?php if($asset->comments_enabled): ?>checked<?php endif ?>>
+										<span>comments</span>
+									</div>
+									<?php else: ?>
+									<div class="fields.checkbox">
+										<span>secret</span>
+										<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->secret): ?>checked<?php endif ?>>
+									</div>
+									<?php endif ?>
 								</div>
-								<div class="fields.checkbox" style="padding: 5px; padding-top: 0px;">
-									<input type="checkbox" name="ANORRL$EditItem$CommentsBox" <?php if($asset->comments_enabled): ?>checked<?php endif ?>>
-									<span>comments</span>
-								</div>
-								<?php else: ?>
-								<div class="fields.checkbox">
-									<span>secret</span>
-									<input type="checkbox" name="ANORRL$EditItem$PublicBox" <?php if($asset->secret): ?>checked<?php endif ?>>
-								</div>
-								<?php endif ?>
 							</div>
 						</div>
 					</div>
