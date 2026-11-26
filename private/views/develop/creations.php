@@ -4,7 +4,7 @@
 	if(!isset($type))
 		redirect("/develop/creations/games");
 
-	if(!file_exists(__DIR__."/library/$type.php"))
+	if(!file_exists(__DIR__."/creations/$type.php"))
 		redirect("/develop/creations/games");
 
 	$user = SESSION->user;
@@ -105,6 +105,9 @@
 	})
 </script>
 <h2 class="page-title">.creations</h2>
+<div class="box" style="margin-bottom: 5px;font-size: 18px;font-family: 'Fira Mono';padding: 10px;">
+	.creations
+</div>
 <div style="display: flex; align-items: flex-start; gap: 10px;">
 	<div class="box" style="flex: 0.35">
 		<h3 id="filters-heading">.categories</h3>
@@ -138,7 +141,7 @@
 			<?php endif ?>
 		</ul>
 	</div>
-	<?php require __DIR__."/library/$type.php" ?>
+	<?php require __DIR__."/creations/$type.php" ?>
 </div>		
 <?php
 	$page->loadFooter();

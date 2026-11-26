@@ -161,9 +161,7 @@
 			<hr>
 			<a href="<?= $place->getURL() ?>" style="text-align: center;display: block;font-size: 14px;font-family: 'Fira Mono';margin-top: 15px;margin-bottom: 8px;">.go_back</a>
 		</div>
-		<!--<div class="box" style="margin-top:5px">
-			<img src="/public/images/randoms/jermafwoomp.png" width="100%">
-		</div>-->
+		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
 	<div style="flex: 1; min-width:720px;width:720px;max-width:720px;">
 		<form data-action="/develop/<?= $place->id ?>/configure/place" data-redirect="page">

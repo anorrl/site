@@ -3,6 +3,7 @@
 	namespace anorrl;
 
 	use anorrl\enums\AssetType;
+	use anorrl\utilities\AssetTypeUtils;
 	use anorrl\utilities\Utilities;
 	use anorrl\utilities\Renderer;
 	use anorrl\User;
@@ -145,7 +146,10 @@
 					"name" => $this->creator->name
 				],
 				"thumbnail" => $this->getThumbsUrl(130),
-				"url" => $this->getURL()
+				"url" => $this->getURL(),
+				"onsale" => $this->onsale,
+				"price" => $this->price,
+				"priced" => $this->price > 0 && $this->onsale
 			];
 		}
 
@@ -767,14 +771,16 @@
 			$sql_where = "WHERE `id` = :id";
 
 			foreach($settings as $key => $value) {
-				if(!Utilities::ParseParameters($base_settings, $key, $value)) {
+				if(!Utilities::ParseParameters($base_settings, $key, $value))
 					continue;
-				}
+				if(($key == "price" || $key == "onsale") && !AssetTypeUtils::IsSellable($this->type))
+					continue;
 
 				$parsed_settings[$key] = $value;
 				
 				$sql_equals .= "`$key` = :$key, ";
 			}
+
 			$sql_equals = trim($sql_equals);
 			if(str_ends_with($sql_equals, ",")) {
 				$sql_equals = substr($sql_equals, 0, strlen($sql_equals)-1);

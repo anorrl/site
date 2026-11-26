@@ -25,13 +25,12 @@
 		public string $security_key;
 		public string $application_id;
 		public bool $admin;
-		public bool $has_pfp_set;
 		public bool $has_banner_set;
 		public string $currentoutfitmd5;
 		public \DateTime $join_date;
 		public \DateTime $last_username_change_date;
 		public \DateTime $last_pfp_change_date;
-		public \DateTime $last_banner_change_date;
+		public UserSettings $settings;
 		
 		/**
 		 * Attempts to grab userdata from given id.<br>
@@ -106,15 +105,13 @@
 			$this->id = $rowdata->id;
 			$this->name = $rowdata->name;
 			$this->blurb = htmlspecialchars(trim($rowdata->blurb));
-			$this->has_pfp_set = boolval($rowdata->has_pfp_set);
-			$this->has_banner_set = boolval($rowdata->has_banner_set);
 			$this->currentoutfitmd5 = $rowdata->currentappearancemd5;
 			$this->join_date = \DateTime::createFromFormat("Y-m-d H:i:s", $rowdata->joindate);
-			$this->last_banner_change_date = \DateTime::createFromFormat("Y-m-d H:i:s", $rowdata->last_banner_time);
 			$this->password = $rowdata->password;
 			$this->security_key = $rowdata->security;
 			$this->admin = boolval($rowdata->admin);
 			$this->application_id = $rowdata->appid;
+			$this->settings = $this->getSettings();
 		}
 
 
@@ -1267,15 +1264,28 @@
 						}
 
 						$image = imagescale(ImageUtils::cropAlign($pre_image, $size, $size), 420, 420);
-						
-						imagepng($image, get_user_profile_path($this->id), 9);
+						ob_clean();
+						ob_start();
+						imagepng($image, null, 9);
+						$data = ob_get_clean();
 
-						if(!$this->has_pfp_set) {
-							Database::singleton()->run(
-								"UPDATE `users` SET `has_pfp_set` = 1 WHERE `id` = :user",
-								[ ":user" => $this->id ]
-							);
+						$hash = md5($data);
+
+						$current_hash = $this->getSettings()->current_profile_hash;
+						if($current_hash != null && $hash != $current_hash) {
+							$is_hash_in_use = Database::singleton()->run(
+								"SELECT `current_profile_hash` FROM `users_settings` WHERE `current_profile_hash` = :hash AND `userid` != :user",
+								[ ":hash" => $current_hash, ":user" => $this->id ]
+							)->rowCount() != 0;
+
+							if(!$is_hash_in_use && file_exists(get_user_profile_path($current_hash))) 
+								unlink(get_user_profile_path($current_hash));
 						}
+
+						
+
+						$this->getSettings()->setCurrentProfileHash($hash);
+						file_put_contents(get_user_profile_path($hash), $data);
 
 						return ["success" => true];
 					}
@@ -1311,24 +1321,29 @@
 						//$size = $width;
 
 						//$image = imagescale(ImageUtils::cropAlign($pre_image, $size, $size), 420, 420);
-						
-						if($width < 970 && $height < 220)
-							imagepng($pre_image, get_user_banner_path($this->id),9);
+						ob_clean();
+						ob_start();
+						if($width < 970 && $height < 220) 
+							imagepng($pre_image, null,9);
 						else
-							imagejpeg($pre_image, get_user_banner_path($this->id));
+							imagejpeg($pre_image, null);
 
-						if(!$this->has_banner_set) {
-							Database::singleton()->run(
-								"UPDATE `users` SET `has_banner_set` = 1, `last_banner_time` = now() WHERE `id` = :user",
-								[ ":user" => $this->id ]
-							);
+						$data = ob_get_clean();
+						$hash = md5($data);
+
+						$current_hash = $this->getSettings()->current_banner_hash;
+						if($current_hash != null && $hash != $current_hash) {
+							$is_hash_in_use = Database::singleton()->run(
+								"SELECT `current_banner_hash` FROM `users_settings` WHERE `current_banner_hash` = :hash AND `userid` != :user",
+								[ ":hash" => $current_hash, ":user" => $this->id ]
+							)->rowCount() != 0;
+
+							if(!$is_hash_in_use && file_exists(get_user_banner_path($current_hash))) 
+								unlink(get_user_banner_path($current_hash));
 						}
-						else {
-							Database::singleton()->run(
-								"UPDATE `users` SET `last_banner_time` = now() WHERE `id` = :user",
-								[ ":user" => $this->id ]
-							);
-						}
+
+						$this->getSettings()->setCurrentBannerHash($hash);
+						file_put_contents(get_user_banner_path($hash), $data);
 
 						return ["success" => true];
 					}
@@ -1347,28 +1362,40 @@
 		}
 
 		function resetProfilePicture() {
-			if($this->has_pfp_set) {
-				if(file_exists(get_user_profile_path($this->id))) {
-					unlink(get_user_profile_path($this->id));
-				}
+			if($this->settings->hashedProfilePictureExists()) {
+				$current_hash = $this->settings->current_profile_hash;
+				if($current_hash == null)
+					return;
 
-				Database::singleton()->run(
-					"UPDATE `users` SET `has_pfp_set` = 0 WHERE `id` = :user",
-					[ ":user" => $this->id ]
-				);
+				$is_hash_in_use = Database::singleton()->run(
+					"SELECT `current_profile_hash` FROM `users_settings` WHERE `current_profile_hash` = :hash AND `userid` != :user",
+					[ ":hash" => $current_hash, ":user" => $this->id ]
+				)->rowCount() != 0;
+
+				if(!$is_hash_in_use) {
+					$this->settings->setCurrentProfileHash();
+					if(file_exists(get_user_profile_path($current_hash)))
+						unlink(get_user_profile_path($current_hash));
+				}
 			}
 		}
 
 		function resetBannerPicture() {
-			if($this->has_banner_set) {
-				if(file_exists(get_user_banner_path($this->id))) {
-					unlink(get_user_banner_path($this->id));
-				}
+			if($this->settings->hashedProfileBannerExists()) {
+				$current_hash = $this->settings->current_banner_hash;
+				if($current_hash == null)
+					return;
 
-				Database::singleton()->run(
-					"UPDATE `users` SET `has_banner_set` = 0 WHERE `id` = :user",
-					[ ":user" => $this->id ]
-				);
+				$is_hash_in_use = Database::singleton()->run(
+					"SELECT `current_banner_hash` FROM `users_settings` WHERE `current_banner_hash` = :hash AND `userid` != :user",
+					[ ":hash" => $current_hash, ":user" => $this->id ]
+				)->rowCount() != 0;
+
+				if(!$is_hash_in_use) {
+					$this->settings->setCurrentBannerHash();
+					if(file_exists(get_user_banner_path($current_hash)))
+						unlink(get_user_banner_path($current_hash));
+				}
 			}
 		}
 
@@ -1377,13 +1404,24 @@
 				$settings = \SESSION->settings;
 			else
 				$settings = UserSettings::Get();
+			
+			$hash = $this->getSettings()->current_profile_hash;
 
-			$type = ($this->has_pfp_set ? 
+			$type = ($hash != null ? 
 					($settings->headshots ? "headshot" : "profile")
 					: "headshot");
-			$path = "/profiles/{$this->id}.png";
+			
+			if(!$this->settings->hashedProfilePictureExists()) {
+				$this->settings->setCurrentProfileHash();
+				$hash = null;
+			}
+			
 			if($type == "headshot" && file_exists(get_path_file("users/renders/headshots/{$this->currentoutfitmd5}")))
 				$path = "/renders/headshots/{$this->currentoutfitmd5}";
+			elseif($hash != null)
+				$path = "/profiles/{$hash}.png";
+			else
+				$path = "/profiles/NULL";
 			
 			if(!file_exists(get_path_file("users{$path}")))
 				return "/public/images/thumbnails/unavailable.jpg";
@@ -1392,37 +1430,33 @@
 		}
 
 		function getThumbsUrlProfile(int $size_x = -1, int $size_y = -1): string {
-
-			if(!file_exists(get_user_profile_path($this->id))) {
+			$hash = $this->getSettings()->current_profile_hash;
+			if($hash == null || ($hash != null && !file_exists(get_user_profile_path($hash)))) {
+				if(!$this->settings->hashedProfilePictureExists())
+					$this->settings->setCurrentProfileHash();
 				$pictures = Utilities::GetFilesArray("public/images/profile_pictures/");
 					
 				$rand_pic = 1+rand(0, count($pictures) - 1);
 				
-				"/public/images/profile_pictures/pfp_$rand_pic.png";
+				return "/public/images/profile_pictures/pfp_$rand_pic.png";
 			}
 			
-			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/profiles/{$this->id}.png";
+			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/profiles/{$hash}.png";
 		}
 
 		function getThumbsUrlBanner(): string {
+			$hash = $this->getSettings()->current_banner_hash;
+			if($hash == null || !$this->settings->hashedProfileBannerExists()) {
+				if(!$this->settings->hashedProfileBannerExists())
+					$this->settings->setCurrentBannerHash();
 
-			if(!file_exists(get_user_banner_path($this->id)))
-				return "/api/background?t=".md5($this->name);
+				return "/api/background?t=".md5($this->name.strval(time()));
+			}
 			
-			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/banners/{$this->id}?t=".$this->last_banner_change_date->getTimestamp();
+			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/banners/{$hash}";
 		}
 
 		function getThumbsUrlAvatar(int $size_x = -1, int $size_y = -1): string {
-
-			/*$size_params = "";
-			if($size_x > 0 && $size_y <= 0)
-				$size_params = "&sxy=$size_x";
-		 	
-			else if($size_x > 0 && $size_y > 0)
-				$size_params = "&sx=$size_x&sy=$size_y";
-
-			return "/thumbs/$service?id={$this->id}{$size_params}";*/
-
 			if(!file_exists(get_user_render_path($this->currentoutfitmd5, ARLRENDER)))
 				return "/public/images/thumbnails/unavailable.jpg";
 

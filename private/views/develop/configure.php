@@ -129,9 +129,6 @@
 			<hr>
 			<ul class="special">
 				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic_settings</span></li>
-				<?php if($sellable): ?>
-					<li data-category="currency" class="button"><span>.currency</span></li>
-				<?php endif ?>
 				<?php if($asset->type == AssetType::AUDIO):?>
 					<li data-category="metadata" class="button"><span>.metadata</span></li>
 				<?php endif ?>
@@ -142,9 +139,7 @@
 			<hr>
 			<a href="javascript:history.back()" style="text-align: center;display: block;font-size: 14px;font-family: 'Fira Mono';margin-top: 15px;margin-bottom: 8px;">.go_back</a>
 		</div>
-		<!--<div class="box" style="margin-top:5px">
-			<img src="/public/images/randoms/jermafwoomp.png" width="100%">
-		</div>-->
+		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
 	<div style="flex: 1; min-width:720px;width:720px;max-width:720px;">
 		<div data-tabname="basic" >
@@ -162,7 +157,12 @@
 								<span>description</span>
 								<textarea class="box input" name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:525px; max-width: 525px; height:60px"><?= $asset->description ?></textarea>
 							</div>
+							<div class="fields">
+								<div>price</div>
+								<input type="number" class="box input" name="ANORRL$EditItem$Price" min="0" max="99999" value="<?= $asset->price ?>">
+							</div>
 						</div>
+
 						<div>
 							<div class="fields">
 								<span>toggles</span>
@@ -178,6 +178,13 @@
 										<input type="checkbox" name="ANORRL$EditItem$CommentsBox" <?php if($asset->comments_enabled): ?>checked<?php endif ?>>
 										<span>comments</span>
 									</div>
+									<?php if($sellable): ?>
+									<div class="fields.checkbox" style="padding: 5px; padding-top: 0px;">
+										<input type="checkbox" name="ANORRL$EditItem$OnSaleBox" <?php if($asset->onsale): ?>checked<?php endif ?>>
+										<span>on sale</span>
+									</div>
+									
+									<?php endif ?>
 									<?php else: ?>
 									<div class="fields.checkbox">
 										<span>secret</span>
@@ -193,25 +200,6 @@
 				</form>
 			</div>
 		</div>
-		<?php if($sellable): ?>
-		<div data-tabname="currency">
-			<div class="box" style="padding: 15px;">
-				<h4 id="filter-name">.pricing</h4>
-				<hr>
-				<form data-action="/develop/<?= $asset->id ?>/configure/pricing">
-					<div>price</div>
-					<input type="number" class="box input" name="ANORRL$EditItem$Price" value="<?= $asset->price ?>">
-					
-					<div class="fields" style="margin: 10px 0px;">
-						<input type="checkbox" name="ANORRL$EditItem$OnSale" <?php if($asset->onsale): ?>checked<?php endif ?>>
-						<span>on sale</span>
-					</div>
-					
-					<input class="button" type="submit" value="update" style="margin-top:5px;">
-				</form>
-			</div>
-		</div>
-		<?php endif ?>
 		<?php if($asset->type == AssetType::AUDIO): ?>
 		<div data-tabname="metadata">
 			<div class="box" style="padding: 15px;">

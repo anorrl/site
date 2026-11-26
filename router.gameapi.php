@@ -64,6 +64,7 @@
 	route('GET',      '/Setting/QuietGet/ClientSettings/', '/private/gameapis/settings/ClientSettings.json');
 
 	route('GET',      '/Setting/QuietGet/ACCService'.CONFIG->arbiter->key.'/', '/private/gameapis/settings/ACCService.json');
+	route('GET',      '/Setting/QuietGet/ACCSettings'.CONFIG->arbiter->key.'/', '/private/gameapis/settings/ACCService.json');
 	route('GET',      '/Setting/QuietGet/WindowsBootstrapperSettings/', '/private/gameapis/settings/Bootstrapper.json');
 	route('GET',      '/Setting/QuietGet/WindowsStudioBootstrapperSettings/', '/private/gameapis/settings/Bootstrapper.json');
 

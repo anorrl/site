@@ -55,6 +55,7 @@
 	route("POST", "/users/remove/banner",    "/private/api/users/remove/banner.php");
 	route("POST", "/users/update/bio",       "/private/api/users/update/bio.php");
 	
+	route("POST", "/asset/[i:id]/toggle-sale", "/private/api/asset/toggle-sale.php");
 	route("POST", "/universes/[i:id]/setactive", "/private/api/universes/setactive.php");
 	route("POST", "/universes/[i:id]/shutdown", "/private/api/universes/shutdown.php");
 	route("POST", "/place/[i:id]/shutdown",     "/private/api/gameservers/shutdown.php");

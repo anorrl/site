@@ -11,6 +11,9 @@
 	if($this->internal_name != "anorrl_asset")
 		unset($_SESSION['ANORRL$Asset$ID']);
 
+	if(ARLAUTH)
+		$this->addValue("nightbg",SESSION->settings->nightbg);
+
 	$this->addValue("authenticated", ARLAUTH);
 ?>
 <!DOCTYPE html>
@@ -111,5 +114,5 @@
 			</div>
 		</div>
 		</div>
-		<div id="body" style="<?php if(!SESSION): ?>margin-top:72px;<?php else: ?>margin-top: 95px;<?php endif ?> min-height: calc(100vh - 260px); position: relative">
+		<div id="body" style="<?php if(!SESSION): ?>margin-top:72px;<?php else: ?>margin-top: 93px;<?php endif ?> min-height: calc(100vh - 260px); position: relative">
 			<div id="container">

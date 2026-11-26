@@ -224,10 +224,37 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
+
+	[modal] {
+		margin-top: 27px !important;
+		padding: 10px;
+		text-align: center;
+		display: none;
+	}
+
+	[modal] a[rel] {
+		text-transform: none;
+		text-decoration: none;
+	}
 </style>
+<script>
+	$(function() {
+		$("a[href='open-modal']").click(function() {
+			$("#image-modal").modal();
+		});
+
+		$("a[href='open-modal']").removeAttr("href");
+	})
+</script>
+<div id="image-modal" class="box" modal>
+	<h2>viewing <?= $asset->name ?>!</h2>
+	<a href="<?= $asset->getThumbsUrl()?>" target="__blank"><img data-src="<?= $asset->getThumbsUrl()?>" width="506" height="506" style="object-fit: contain"></a>
+	<div style="margin-top: 5px;">
+		<button class="button" rel="modal:close">close</button>
+	</div>
+</div>
 
 <h2 class="page-title">.<?= strtolower($asset->type->label()) ?></h2>
-
 <div class="box" style="display: flex; padding: 10px; position: relative;">
 	<div style="flex: 1">
 		<div style="text-align: center;">
@@ -236,7 +263,9 @@
 				<button id="thumbnail-switcher" data-3d></button>
 				<span class="thumbnail-span" data-3d-url="/thumbnail/get?asset=<?= $asset->id ?>" style="width:300px;height:300px"></span>
 				<?php endif ?>
-				<img data-src="<?= $asset->getThumbsUrl() ?>" width="240">
+				<a href="open-modal" style="cursor: pointer">
+					<img src="<?= $asset->getThumbsUrl() ?>" width="240">
+				</a>
 			</div>
 			<table id="controls" style="width: auto">
 			<tr>

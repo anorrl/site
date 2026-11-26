@@ -30,7 +30,7 @@
 		$user->resetProfilePicture();
         die_json(["success" => true]);
 	}
-	elseif(isset($_POST['ANORRL$Update$Settings$Submit'])) {
+	elseif(isset($_POST['ANORRL$Update$Settings$Toggles'])) {
 		$headshots_enabled     = isset($_POST['ANORRL$Update$Settings$HeadshotsEnabled']);
 		$nightbg_enabled       = isset($_POST['ANORRL$Update$Settings$NightBGEnabled']);
 		$profile_music_enabled = isset($_POST['ANORRL$Update$Settings$ProfileMusicEnabled']);

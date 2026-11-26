@@ -7,7 +7,7 @@
 	$bgm = $settings->background_music;
 	$plicon = $settings->playerlisticon;
 
-	$page = new Page("Profile", "my/profile");
+	$page = new Page("Account", "my/profile");
 	$page->addScript("/js/configure.js");
 	$page->addValue("action", "/api/my/account");
 	$page->loadHeader();
@@ -28,7 +28,7 @@
 		<h3>.settings</h3>
 		<form class="box" style="padding: 10px;">
 			<table class="box input" width="200" style="text-align: left; margin: 0 auto;">
-				<tr title="Night time!">
+				<tr title="Night time! (created by Sukaira)">
 					<td>Night Background</td>
 					<td style="text-align: center">
 						<input name="ANORRL$Update$Settings$NightBGEnabled" type="checkbox" <?php if($settings->nightbg): ?>checked<?php endif ?>>
@@ -51,13 +51,14 @@
 			<div style="margin-top: 5px;">
 				<input class="button" type="submit" value="update">
 			</div>
+			<input type="hidden" name="ANORRL$Update$Settings$Toggles">
 		</form>
 		
 	</div>
 	<div style="width: 350px; text-align: center">
 		<h3>.profile_css</h3>
 		<form class="box">
-			<textarea style="width: 300px;height: 150px;resize: vertical;overflow: scroll;" class="box input" name="ANORRL$Update$Profile$CSS" placeholder="remember: this will apply to the whole site and on your profile for other users."><?= $settings->css; ?></textarea>
+			<textarea style="max-width: 300px; height: 150px; resize: vertical; overflow: scroll visible; width: 300px; overflow-wrap: normal; white-space: pre;" class="box input" name="ANORRL$Update$Profile$CSS" placeholder="remember: this will apply to the whole site and on your profile for other users."><?= $settings->css; ?></textarea>
 			<hr>
 			<input class="button" type="submit" value="style!">
 		</form>

@@ -227,7 +227,35 @@
 		display: block;
 		
 	}
+
+	[modal] {
+		margin-top: 27px !important;
+		padding: 10px;
+		text-align: center;
+		display: none;
+	}
+
+	[modal] a[rel] {
+		text-transform: none;
+		text-decoration: none;
+	}
 </style>
+<script>
+	$(function() {
+		$("a[href='open-modal']").click(function() {
+			$("#image-modal").modal();
+		});
+
+		$("a[href='open-modal']").removeAttr("href");
+	})
+</script>
+<div id="image-modal" class="box" modal>
+	<h2>viewing <?= $place->name ?>!</h2>
+	<a href="<?= $place->getThumbsUrl()?>" target="__blank"><img data-src="<?= $place->getThumbsUrl()?>" width="900" height="506" style="object-fit: contain"></a>
+	<div style="margin-top: 5px;">
+		<button class="button" rel="modal:close">close</button>
+	</div>
+</div>
 
 <h2 class="page-title">.place</h2>
 <?php if(!$is_starting_place): ?>
@@ -239,7 +267,7 @@
 <div class="box" style="display: flex; padding: 10px; position: relative;">
 	<div style="flex: 1">
 		<div class="image-container">
-			<a href="<?= $place_thumbnail ?>" target="__blank">
+			<a href="open-modal" style="cursor: pointer">
 				<img src="<?= $place_thumbnail ?>">
 			</a>
 		</div>

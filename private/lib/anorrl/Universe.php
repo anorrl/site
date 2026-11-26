@@ -1,6 +1,7 @@
 <?php
 	namespace anorrl;
 
+	use anorrl\Asset;
 	use anorrl\Alias;
 	use anorrl\Place;
 	use anorrl\User;
@@ -323,6 +324,11 @@
 
 		function toggleActive() {
 			$this->setActive(!$this->active);
+
+			// just to make sure
+			$this->starting_place->update([
+				"public" => $this->starting_place->access == Access::EVERYONE && $this->active 
+			]);
 		}
 
 		function getAllUniqueVisits() {

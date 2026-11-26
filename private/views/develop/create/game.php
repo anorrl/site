@@ -132,9 +132,7 @@
 				<li data-category="advanced"  class="button" selected><span><img src="/public/images/icons/selection.png"> .advanced_settings</span></li>
 			</ul>
 		</div>
-		<!--<div class="box" style="margin-top:5px">
-			<img src="/public/images/randoms/jermafwoomp.png" width="100%">
-		</div>-->
+		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
 	<form style="flex: 1; min-width:720px;width:720px;max-width:720px;" method="POST" enctype="multipart/form-data">
 		<div data-tabname="basic" >

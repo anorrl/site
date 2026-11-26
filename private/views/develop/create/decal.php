@@ -154,9 +154,7 @@
 				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic_settings</span></li>
 			</ul>
 		</div>
-		<!--<div class="box" style="margin-top:5px">
-			<img src="/public/images/randoms/jermafwoomp.png" width="100%">
-		</div>-->
+		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
 	<form style="flex: 1; min-width:720px;width:720px;max-width:720px;" method="POST" enctype="multipart/form-data">
 		<div data-tabname="basic" >
@@ -194,7 +192,7 @@
 				</div>
 				<div class="box" id="image-preview">
 					<h3 style="margin-bottom: 5px;margin-top: 8px;">.pick_an_image!</h3>
-					<img src="/public/images/thumbnails/unavailable.png" id="decal-thumbnail">
+					<img src="/public/images/thumbnails/unavailable-320.jpg" id="decal-thumbnail">
 					<input type="file" name="ANORRL$PublishDecal$File" value="pick image" accept="image/*">
 				</div>
 			</div>

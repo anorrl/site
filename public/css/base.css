@@ -265,12 +265,18 @@ input[type="checkbox"] {
 	font-weight: bold;
 }
 
+body[data-nightbg="true"] #body {
+	background-image: url("/public/images/bkg_night.png?v=1");
+}
+
 #body {
 	background: url("/public/images/bkg.png?v=1") top center repeat-x #32043f;
 	min-height: calc(100vh - 200px); /* testing */
 	animation: bgScroll 50s linear infinite;
 	margin-top: 56px;
 }
+
+
 
 #body #container {
 	width: 970px;

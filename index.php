@@ -128,12 +128,12 @@
 		return get_path_sitefile("../{$path}");
 	}
 
-	function get_user_profile_path(int $id) {
-		return get_path_file("users/profiles/{$id}.png");
+	function get_user_profile_path(string $hash) {
+		return get_path_file("users/profiles/{$hash}.png");
 	}
 
-	function get_user_banner_path(int $id) {
-		return get_path_file("users/banners/{$id}");
+	function get_user_banner_path(string $hash) {
+		return get_path_file("users/banners/{$hash}");
 	}
 
 	function get_user_render_path(string $md5, int $type) {

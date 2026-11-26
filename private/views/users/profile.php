@@ -83,7 +83,7 @@
 	$bio = MarkdownExtra::defaultTransform($user->blurb);
 
 	$page = new Page($owner ? "Your Profile" : "{$user->name}'s Profile", $owner ? "user_profile" : "anorrl_profile");
-	if($user->has_pfp_set)
+	if($user->settings->hashedProfilePictureExists())
 		$page->setIcon($user->getThumbsUrlProfile());
 	$page->addScript("/wimpy/wimpy.js");
 	$page->addStylesheet("/css/cropper.min.css");
@@ -91,9 +91,10 @@
 	$page->addScript("/js/core/jquery-cropper.min.js");
 	$page->addScript("/js/core/jquery-modal.js");
 	$page->addScript("/js/user.js");
+	$page->addScript("/js/comments.js");
 	$page->addStylesheet("/css/comments.css");
 	$page->addStylesheet("/css/profile.css");
-	$page->addScript("/js/comments.js");
+	
 	
 	$page->load3DScripts();
 

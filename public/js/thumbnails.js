@@ -65,12 +65,12 @@ $(function() {
 				ANORRL.Thumbnails.Load3D();
 			}
 		})
-	} else {
+	} /*else {
 		if($(".thumbnail-holder").length != 0) {
 			$(".thumbnail-holder").children().each(function() {
 				if($(this).tagName() != "img")
 					$(this).remove();
 			})
 		}
-	}
+	}*/
 });

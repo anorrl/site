@@ -28,16 +28,33 @@
 	$name = Utilities::StripUnicode($_POST['ANORRL$EditItem$Name']);
 	$description = Utilities::StripUnicode($_POST['ANORRL$EditItem$Description']);
 	$public = isset($_POST['ANORRL$EditItem$PublicBox']);
+	$on_sale = $asset->onsale;
 	if($asset->type == AssetType::BADGE)
 		$public = !$public;
 	$comments_enabled = isset($_POST['ANORRL$EditItem$CommentsBox']);
 
-	$result = $asset->update([
+	$settings = [
 		"name" => $name,
 		"description" => $description,
 		"public" => $public,
-		"comments_enabled" => $comments_enabled
-	]);
+		"comments_enabled" => $comments_enabled,
+		
+	];
+
+	if(isset($_POST['ANORRL$EditItem$Price'])) {
+		$settings["onsale"] = isset($_POST['ANORRL$EditItem$OnSaleBox']);
+		
+		$price = intval($_POST['ANORRL$EditItem$Price']);
+		if($price < 0)
+			die_json(["success" => false, "reason" => "Can't have a negative price!!!!"]);
+
+		if($price > 99999)
+			die_json(["success" => false, "reason" => "Can't be higher than $99999!!!!"]);
+
+		$settings['price'] = $price;
+	}
+
+	$result = $asset->update($settings);
 
 	die(json_encode(["success" => $result]));
 ?>

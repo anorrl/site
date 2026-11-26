@@ -98,10 +98,10 @@ $(function(){
 			$("#crop-modal").modal();
 			$('#cropper-img').attr('src', e.target.result).width(500);
 			$('#cropper-img').cropper({
-				aspectRatio: type == "banner" ? 97 / 22 : 1/1,
 				viewMode: 1
 			});
 			$('#cropper-img').data("cropper").replace(e.target.result);	
+			$("#cropper-img").cropper("setAspectRatio", type == "banner" ? 97 / 22 : 1/1);
 		};
 
 		reader.readAsDataURL(this.files[0]);
@@ -152,7 +152,7 @@ $(function(){
 			var type = method.replaceAll("upload-", "");
 			var file = $("input[type='file'][hidden]");
 
-			file.attr("data-type", type);
+			file.data("type", type);
 			file.trigger("click");
 		}
 		else if(method.startsWith("remove-")) {

@@ -258,9 +258,8 @@
 		function update(array $settings) {
 			parent::update($settings);
 
-			if($this->universe == -1) {
-				return;
-			}
+			if($this->universe == -1)
+				return false;
 
 			$base_settings = [
 				"copylocked"	=> "bool",
@@ -271,6 +270,10 @@
 				"access"		=> "Access",
 			];
 
+			// if only asset only changes then return because we dont have anything to process here!
+			if (count(array_intersect_key($settings, $base_settings)) == 0)
+				return false;
+			
 			$parsed_settings = [
 				"id" => $this->id
 			];

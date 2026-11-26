@@ -19,6 +19,8 @@
 		public Asset|null $playerlisticon = null;
 		public string $css = "";
 		public bool $profile_music;
+		public string|null $current_profile_hash = null;
+		public string|null $current_banner_hash = null;
 		public \DateTime $last_username_change;
 
 		public static function Get(User|int|null $user = null) {
@@ -38,6 +40,8 @@
 					"plicon" => -1,
 					"css" => "",
 					"profilemusic" => true,
+					"current_profile_hash" => null,
+					"current_banner_hash" => null,
 					"last_username_change" => false,
 				]);
 			}
@@ -91,6 +95,9 @@
 			$this->playerlisticon = $playericon_id ? Asset::FromID($playericon_id) : null;
 			$this->css = $rowdata->css;
 
+			$this->current_profile_hash = $rowdata->current_profile_hash;
+			$this->current_banner_hash = $rowdata->current_banner_hash;
+
 			$this->last_username_change = !$rowdata->last_username_change ? 
 				new \DateTime("@0") :
 				\DateTime::createFromFormat("Y-m-d H:i:s", $rowdata->last_username_change);
@@ -102,7 +109,7 @@
 				$this->playerlisticon = null;
 		}
 
-		function setValue(string $name, bool|int|string $value) {
+		function setValue(string $name, mixed $value) {
 			$stmt_value = null;
 
 			if(is_bool($value))
@@ -182,6 +189,24 @@
 		function setProfileMusicEnabled(bool $value) {
 			$this->setValue("profilemusic", $value);
 			$this->profile_music = $value;
+		}
+
+		function setCurrentProfileHash(string|null $hash = null) {
+			$this->setValue("current_profile_hash", $hash);
+			$this->current_profile_hash = $hash;
+		}
+
+		function hashedProfilePictureExists() {
+			return $this->current_profile_hash != null && file_exists(get_user_profile_path($this->current_profile_hash));
+		}
+
+		function setCurrentBannerHash(string|null $hash = null) {
+			$this->setValue("current_banner_hash", $hash);
+			$this->current_banner_hash = $hash;
+		}
+
+		function hashedProfileBannerExists() {
+			return $this->current_banner_hash != null && file_exists(get_user_banner_path($this->current_banner_hash));
 		}
 	}
 ?>
