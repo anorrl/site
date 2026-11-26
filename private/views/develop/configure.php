@@ -60,6 +60,7 @@
 		$("[data-tabname]").css("display", "none")
 		$("[data-tabname=\""+type+"\"]").css("display", "block");
 	}
+
 	$(function() {
 		if(window.location.hash == "")
 			loadTab("basic")
@@ -82,7 +83,26 @@
 			$("[data-tabname=\""+type+"\"]").css("display", "block");
 		
 		})
-	})
+		<?php if($asset->type == AssetType::AUDIO): ?>
+		$("input[thumbs]").on("change keydown keyup", function() {
+			var value = $(this).val();
+			if(!isNumeric(value))
+				return;
+
+			var id = Number(value);
+			if(id <= 0)
+				return;
+			
+			// whatever
+			$.get("/develop/asset/"+id+"/get-thumbs", function(data) {
+				if(data["success"])
+					$("img[cover-art]").attr("src", data['url']);
+				else
+					$("img[cover-art]").attr("src", "/public/images/thumbnails/unavailable-320.jpg");
+			})
+		});
+		<?php endif ?>
+	});
 
 	ANORRL.Versions.CurrentAssetID = <?= $asset->id ?>
 </script>
@@ -207,9 +227,9 @@
 				<hr>
 				<form data-action="/develop/<?= $asset->id ?>/configure/audio">
 					<div style="text-align: center">
-						<img data-src="<?= $asset->getThumbsUrl() ?>" width="300" height="300" style="object-fit: scale-down;">
+						<img data-src="<?= $asset->getThumbsUrl() ?>" width="300" height="300" style="object-fit: scale-down;" cover-art>
 						<br>
-						<input class="box input" type="text" name="ANORRL$EditAudio$Metadata$AlbumID" list="decalsList" placeholder="Decal/Image ID here!" />
+						<input class="box input" type="text" name="ANORRL$EditAudio$Metadata$AlbumID" list="decalsList" placeholder="Decal/Image ID here!" thumbs/>
 						<datalist id="decalsList">
 							<?php foreach(SESSION->user->getOwnedAssets(AssetType::IMAGE, '', true) as $image): ?>
 								<option value="<?= $image->id ?>"><?= $image->name ?> (<?= $image->id ?>)</option>

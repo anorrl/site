@@ -314,6 +314,12 @@ jQuery.fn.tagName = function() {
 	};
 })(jQuery);
 
+function isNumeric(str) {
+	if (typeof str != "string") return false // we only process strings!  
+	return !isNaN(str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
+		!isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
+}
+
 /** ANORRL FUNCTIONS BECAUSE IM FUCKING LAZY!!! */
 $(function() {
 	$("img[data-src]").attr("src", "/public/images/spinner100x100_white.gif");

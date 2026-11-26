@@ -171,6 +171,10 @@
 							<span>description</span>
 							<textarea class="box input" name="ANORRL$PublishDecal$Description" placeholder="describe... what does it portray?" style="width:525px; max-width: 525px; height:60px"></textarea>
 						</div>
+						<div class="fields">
+							<div>price</div>
+							<input type="number" class="box input" name="ANORRL$PublishDecal$Price" min="0" max="99999" value="0">
+						</div>
 					</div>
 					<div>
 						<div class="fields">
@@ -185,6 +189,10 @@
 								<div class="fields.checkbox" style="padding: 5px; padding-top: 0px;">
 									<input type="checkbox" name="ANORRL$PublishDecal$CommentsBox" checked>
 									<span>comments</span>
+								</div>
+								<div class="fields.checkbox" style="padding: 5px; padding-top: 0px;">
+									<input type="checkbox" name="ANORRL$PublishDecal$OnSaleBox">
+									<span>on sale</span>
 								</div>
 							</div>
 						</div>

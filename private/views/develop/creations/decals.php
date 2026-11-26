@@ -1,5 +1,5 @@
 <style>
-	.decal {
+	.item {
 		user-select: none;
 		width: 100%;
 		transition: transform 0.25s;
@@ -8,14 +8,14 @@
 		position: relative;
 	}
 
-	.decal #thumbnail {
+	.item #thumbnail {
 		width: 160px;
 		height: 160px;
 		object-fit: cover;
 		border: 1px solid var(--border-color);
 	}
 
-	.decal:hover {
+	.item:hover {
 		border: 2px solid var(--border-color);
 		margin: -2px;
 		background: linear-gradient(180deg,#1a0c23 0%, #492265 100%);
@@ -24,7 +24,7 @@
 		position: relative;
 	}
 
-	.decal span#name {
+	.item span#name {
 		display: inline-block;
 		font-size: 13px;
 		font-weight: bold;
@@ -37,63 +37,63 @@
 		margin: 0 auto;
 	}
 
-	.decal .cog-dropdown {
+	.item .cog-dropdown {
 		position: absolute;
 		top: 0px;
 		right: 0px;
 	}
 
-	.decal:hover a span {
+	.item:hover a span {
 		text-decoration: underline;
 	}
 
-	.decal > #onsale[href] > * {
+	.item > #onsale[href] > * {
 		display: none;
 		font-weight: bold;
 		font-style: italic;
 		letter-spacing: 2px;
 	}
 
-	.decal > #onsale [onsale-tag] {
+	.item > #onsale [onsale-tag] {
 		color: chartreuse;
 	}
 
-	.decal > #onsale [offsale-tag] {
+	.item > #onsale [offsale-tag] {
 		color: gray;
 	}
 
-	.decal > #onsale  div#priced,
-	.decal > #onsale[href="true"]  [onsale-tag],
-	.decal > #onsale[href="false"] [offsale-tag] {
+	.item > #onsale  div#priced,
+	.item > #onsale[href="true"]  [onsale-tag],
+	.item > #onsale[href="false"] [offsale-tag] {
 		display: block;
 	}
 
-	.decal > #onsale > #priced {
+	.item > #onsale > #priced {
 		margin-top: 3px;
 		color: #dabcd6;
 	}
 
-	.decal > #onsale > #priced > * {
+	.item > #onsale > #priced > * {
 		display: none;
 	}
 
-	.decal > #onsale > #priced[href="true"]  [price-tag],
-	.decal > #onsale > #priced[href="false"] [free-tag] {
+	.item > #onsale > #priced[href="true"]  [price-tag],
+	.item > #onsale > #priced[href="false"] [free-tag] {
 		display: block;
 	}
 
-	.decal > #onsale > #priced [price-tag] img {
+	.item > #onsale > #priced [price-tag] img {
 		margin-bottom: -5px;
 		margin-right: 3px;
 	}
 
-	.decal .cog-dropdown #onsale[href] [onsale-tag],
-	.decal .cog-dropdown #onsale[href] [offsale-tag] {
+	.item .cog-dropdown #onsale[href] [onsale-tag],
+	.item .cog-dropdown #onsale[href] [offsale-tag] {
 		display: none;
 	}
 
-	.decal .cog-dropdown #onsale[href="true"]  [onsale-tag],
-	.decal .cog-dropdown #onsale[href="false"] [offsale-tag] {
+	.item .cog-dropdown #onsale[href="true"]  [onsale-tag],
+	.item .cog-dropdown #onsale[href="false"] [offsale-tag] {
 		display: inline;
 	}
 </style>
@@ -131,7 +131,7 @@
 		$(this).parent().parent().css("z-index", 999);
 	};
 </script>
-<div class="decal" id="name" title template>
+<div class="item" id="name" title template>
 	<a href id="url">
 		<img id="thumbnail" data-src>
 		<span id="name"></span>

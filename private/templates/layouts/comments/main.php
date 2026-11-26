@@ -5,7 +5,8 @@
 	<h3 class="page-slogan">.post_something_cool!</h3>
 	<textarea maxlength="256" minlength="4" class="box input" style="width: 914px" placeholder="hurr durr i love this!!!"></textarea>
 	<div class="comment-error">you did something bad: <span></span></div>
-	<button class="button" style="margin-top: 5px">submit</button>
+	<button class="button" style="margin-top: 5px" submit>submit</button>
+	<button class="button" style="margin-top: 5px;float: right;" refresh>refresh</button>
 </div>
 <?php else: ?>
 <hr>

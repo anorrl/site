@@ -73,4 +73,7 @@
 
 	route("POST", "/develop/publish/game",      "/private/api/develop/publish/game.php");
 	route("POST", "/develop/publish/decal",      "/private/api/develop/publish/decal.php");
+	route("POST", "/develop/publish/audio",      "/private/api/develop/publish/audio.php");
+
+	route("GET", "/develop/asset/[i:id]/get-thumbs",      "/private/api/develop/get-thumbs.php");
 ?>

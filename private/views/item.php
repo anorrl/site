@@ -1,4 +1,5 @@
 <?php
+	use anorrl\enums\AssetType;
 	use anorrl\utilities\AssetTypeUtils;
 	use anorrl\utilities\Utilities;
 	
@@ -259,6 +260,7 @@
 	<div style="flex: 1">
 		<div style="text-align: center;">
 			<div class="thumbnail-holder" width="300" height="300" style="width: 300px;height: 300px;">
+				
 				<?php if(AssetTypeUtils::IsRenderable($asset->type)): ?>
 				<button id="thumbnail-switcher" data-3d></button>
 				<span class="thumbnail-span" data-3d-url="/thumbnail/get?asset=<?= $asset->id ?>" style="width:300px;height:300px"></span>
@@ -267,6 +269,9 @@
 					<img src="<?= $asset->getThumbsUrl() ?>" width="240">
 				</a>
 			</div>
+			<?php if($asset->type == AssetType::AUDIO): ?>
+				<audio src="/asset/?id=<?= $asset->id ?>" controls></audio>
+			<?php endif ?>
 			<table id="controls" style="width: auto">
 			<tr>
 				<td width="90">

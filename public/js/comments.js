@@ -105,7 +105,7 @@ ANORRL.Comments  = {
 		});
 	},
 	IsButtonDisabled: function() {
-		return typeof($("#comment-post-container").find("button").attr("disabled")) != "undefined"
+		return typeof($("#comment-post-container").find("button[submit]").attr("disabled")) != "undefined"
 	},
 	IsInputValid: function() {
 		var contents = $("#comment-post-container").find("textarea").val().trim();
@@ -141,14 +141,17 @@ ANORRL.Comments  = {
 $(function(){
 	ANORRL.Comments.LoadComments();
 
-	$("#comment-post-container").find("button").click(ANORRL.Comments.Submit)
+	$("#comment-post-container").find("button[submit]").click(ANORRL.Comments.Submit)
+	$("#comment-post-container").find("button[refresh]").click(function() {
+		ANORRL.Comments.LoadComments();
+	})
 
 	$("#comment-post-container").find("textarea").on("keyup keydown change", function() {
 		var contents = $(this).val().trim();
 		var disabled = contents.length < $(this).attr("minlength");
 
 		$(this).css("border-color", disabled ? "red" : "")
-		$("#comment-post-container").find("button").attr("disabled", disabled);
+		$("#comment-post-container").find("button[submit]").attr("disabled", disabled);
 	})
 
 	$("#comments-pager").find("input").on("change", function() {
