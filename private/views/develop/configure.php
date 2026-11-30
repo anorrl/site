@@ -92,6 +92,7 @@
 			var id = Number(value);
 			if(id <= 0)
 				return;
+			$("img[cover-art]").attr("src", "/public/images/spinner100x100_white.gif");
 			
 			// whatever
 			$.get("/develop/asset/"+id+"/get-thumbs", function(data) {

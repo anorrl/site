@@ -1,5 +1,5 @@
 {
-    "FFlagDebugLocalACCServerConnection": "True",
+	"FFlagDebugLocalACCServerConnection": "True",
 	"FFlagUseOldPhysicsForFunny": "True",
 	"DFFlagEnableRetinaOnTypesetters": "True",
 	"DFFlagJobCyclicExecutiveRendering": "False",
@@ -18,7 +18,6 @@
 	"FFlagCSGRemoveScriptScaleRestriction": "True",
 	"FFlagCustomEmitterRenderEnabled": "True",
 	"FFlagDebugCrashEnabled": "False",
-	"FFlagDebugLocalRccServerConnection": "False",
 	"FFlagDebugUseDefaultGlobalSettings": "True",
 	"FFlagDirectX11Enable": "False",
 	"FFlagDontSwallowInputForStudioShortcuts": "True",
@@ -112,7 +111,7 @@
 	"FFlagWindowsInferredCrashReporting": "True",
 	
 	"DFFlagUseProtocolCompatibilityCheck": "True",
-	"DFFlagEnableDiscordRPC": "True",
+	"DFFlagEnableDiscordRPC": "False",
 	"DFFlagAccessoriesAndAttachments": "True",
 	"DFFlagAllowHideHudShortcut": "True",
 	"DFFlagAnimationAllowProdUrls": "True",

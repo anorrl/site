@@ -116,16 +116,18 @@
 		if(CONFIG->asset->canforward && strlen(trim($roblosec)) != 0) {
 			
 
-			if(isset($_GET['version'])) {
+			if(isset($_GET['version']))
 				$version = intval($_GET['version']);
-			}
 
 			$path = get_asset("rbx_$id".(isset($_GET['version']) ? "_$version" : ""));
 
 			if(!file_exists($path)) {
 				$url = "https://assetdelivery.roblox.com/v1/asset/?id=".$id.(isset($_GET['version']) ? '&version='.$version : "");
 				$ch = curl_init ($url);
-				curl_setopt($ch, CURLOPT_HTTPHEADER, ["Cookie: .ROBLOSECURITY=$roblosec"]);
+				curl_setopt($ch, CURLOPT_HTTPHEADER, [
+					"Cookie: .ROBLOSECURITY=$roblosec",
+					"Accept-Encoding: application/gzip"
+				]);
 				curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30);
 				curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 				curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
@@ -161,8 +163,6 @@
 							if($mesh_result) {
 								if($mesh_result['success'])
 									$contents = $mesh_result['mesh'];
-								else
-									exit_http(500, $mesh_result['reason']);
 							}
 						}
 					}

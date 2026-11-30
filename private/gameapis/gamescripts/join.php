@@ -3,6 +3,7 @@
 	use anorrl\GameSession;
 	use anorrl\Session;
 	use anorrl\Script;
+	use anorrl\utilities\ClientDetector;
 
 	set_content_type(ARLTYPEPLAIN);
 
@@ -29,9 +30,10 @@
 	$character_fetch_url = "{scheme}://{domain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
 	$chatfont = "VCR";
 
-	$debug = true;
+	$debug = !ClientDetector::IsStudio() && true;
 	if($debug) {
 		$user_id = rand(1,1818);
+		$user_name .= strval($user_id);
 		$user_ticket = md5(rand());
 		$session_id = md5(rand());
 		$place_id = 1818;

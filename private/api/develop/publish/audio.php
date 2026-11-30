@@ -11,6 +11,9 @@
 
 			if(!$asset_thumbs)
 				return;
+
+			if(!$asset->creator->owns($asset_thumbs))
+				return;
 			
 			$asset->setThumbnailTo($asset_thumbs);
 		}

@@ -89,7 +89,7 @@
 
 			var name_input = $("input[data-autoname]");
 			if(name_input.data("autoname") == "yes")
-				name_input.val(this.files[0].name);
+				name_input.val(this.files[0].name.replace(/\.[^/.]+$/, ""));
 			
 			reader.readAsDataURL(this.files[0]);
 		})

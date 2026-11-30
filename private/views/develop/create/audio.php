@@ -84,7 +84,7 @@
 		$("input[type='file'][audio]").change(function() {
 			var name_input = $("input[data-autoname]");
 			if(name_input.data("autoname") == "yes")
-				name_input.val(this.files[0].name);
+				name_input.val(this.files[0].name.replace(/\.[^/.]+$/, ""));
 			
 
 		})
@@ -110,7 +110,7 @@
 				$(this).data("autoname", "yes")
 		})
 
-		$("input[thumbs]").on("change keydown keyup", function() {
+		$("input[thumbs]").on("change", function() {
 			var value = $(this).val();
 			if(!isNumeric(value)) {
 				$("#thumbnail-area").hide();
@@ -123,11 +123,11 @@
 				$("#thumbnail-area").hide();
 				return;
 			}
-				
+			$("img[cover-art]").attr("src", "/public/images/spinner100x100_white.gif");
 			
 			// whatever
 			$.get("/develop/asset/"+id+"/get-thumbs", function(data) {
-
+				
 				if(data["success"]) {
 					$("#thumbnail-area").show();
 					$("img[cover-art]").attr("src", data['url']);
@@ -254,7 +254,7 @@
 							<span>cover_art</span>
 						</div>
 						<div class="box" style="padding: 10px; border-color: var(--button-border-color);">
-							<img cover-art style="width: 120px;height: 120px;">
+							<img cover-art style="width: 120px;height: 120px;" src="/public/images/spinner100x100_white.gif">
 						</div>
 					</div>
 				</div>

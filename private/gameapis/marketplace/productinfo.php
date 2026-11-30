@@ -44,7 +44,7 @@
 			"MinimumMembershipLevel" => 0
 		])); 
 	} else {
-		die("{}");
+		die_json_http([], 404);
 	}
 
 	

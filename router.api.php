@@ -76,4 +76,6 @@
 	route("POST", "/develop/publish/audio",      "/private/api/develop/publish/audio.php");
 
 	route("GET", "/develop/asset/[i:id]/get-thumbs",      "/private/api/develop/get-thumbs.php");
+	
+	route("POST", "/api/deploy/upload",      "/private/api/deployer/upload.php");
 ?>

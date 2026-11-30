@@ -7,11 +7,13 @@
 	if(isset($_GET['universeId'])) {
 		$assetid = intval($_GET['universeId']);
 		$universe = Universe::FromID($assetid);
-		$place = $universe->starting_place;
+		if($universe)
+			$place = $universe->starting_place;
 	} else if(isset($_GET['placeId'])) {
 		$assetid = intval($_GET['placeId']);
 		$place = Place::FromID($assetid);
-		$universe = Universe::FromID($place->universe);
+		if($place)
+			$universe = Universe::FromID($place->universe);
 	}
 
 	if($place) {

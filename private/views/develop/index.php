@@ -43,7 +43,7 @@
 	<img src="/public/images/logos/studio.png" width="190">
 	<h2>up for something new? try developing a game for once!</h2>
 	<h4>what's it up for you? well me of course! get on with it!</h4>
-	<input class="button" type="submit" value="Open ANORRL Studio"><br><br>
+	<input class="button" type="submit" value="Open ANORRL Studio" open-studio><br><br>
 	<a href="/develop/creations/games">oh just want to check your items? yeah ok thats fine i guess.</a>
 </div>
 <div id="cards">
@@ -80,6 +80,13 @@
 	<p>this is bleh (todo)</p>
 	<p>add popular games to this area!</p>
 </div>-->
+<script>
+	$(function() {
+		$("input[open-studio]").click(function() {
+			window.open("anorrl-studio:1+launchmode:studio+gameinfo:<?= base64_encode(SESSION->user->security_key);?>", "_self");
+		})
+	})
+</script>
 <?php
 	$page->loadFooter();
 ?>
