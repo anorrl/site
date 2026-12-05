@@ -90,7 +90,7 @@
 					[
 						"scriptName" => "Kick",
 						"gameId" => $this->server->jobid,
-						"script" => "", // create a new script
+						"script" => Script::load("kick")->script,
 						"arguments" => [
 							$this->player->id,
 							$reason
