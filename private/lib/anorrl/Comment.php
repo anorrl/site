@@ -39,20 +39,8 @@
 		
 		}
 
-		static function GetRandomString(): string {
-			$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-			$randomString = '';
-			
-			for ($i = 0; $i < 11; $i++) {
-				$index = rand(0, strlen($characters) - 1);
-				$randomString .= $characters[$index];
-			}
-
-			return $randomString;
-		}
-
 		static function GenerateID() {
-			$id = self::GetRandomString();
+			$id = Utilities::GetRandomString();
 			$instances = Database::singleton()->run(
 				"SELECT * FROM `comments` WHERE `id` = :id",
 				[":id" => $id]

@@ -15,6 +15,7 @@
 		$this->addValue("nightbg",SESSION->settings->nightbg);
 
 	$this->addValue("authenticated", ARLAUTH);
+	$event_style = $this->event ? "background:url('/public/images/header/header_new_{$this->event}.jpg?v=1');" : "";
 ?>
 <!DOCTYPE html>
 <html>
@@ -40,7 +41,7 @@
 	<?php endforeach ?>
 	>
 		<div style="position: fixed; left: 0px; right: 0px; top: 0px; z-index: 999">
-			<div id="header" <?= !SESSION ? "" : 'style="border-width: 2px;"' ?>>
+			<div id="header" style="<?= $event_style ?><?= !SESSION ? "" : "border-width: 2px;" ?>">
 				<div id="logo" style="float: left;">
 					<a href="/">
 						<img src="/public/images/logos/title_small.png">
@@ -115,4 +116,7 @@
 		</div>
 		</div>
 		<div id="body" style="<?php if(!SESSION): ?>margin-top:72px;<?php else: ?>margin-top: 93px;<?php endif ?> min-height: calc(100vh - 260px); position: relative">
+			<?php if($this->winter): ?>
+			<div id="snow" data-count="200"></div>
+			<?php endif ?>
 			<div id="container">

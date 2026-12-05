@@ -7,21 +7,9 @@
 	use anorrl\User;
 
 	class TransactionUtils {
-		private static function getRandomString($length = 15): string {
-			$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-			$randomString = '';
-			
-			for ($i = 0; $i < $length; $i++) {
-				$index = rand(0, strlen($characters) - 1);
-				$randomString .= $characters[$index];
-			}
-	
-			return $randomString;
-		}
-
 		
 		public static function GenerateID() {
-			$id = self::getRandomString();
+			$id = Utilities::GetRandomString(15);
 
 			$instances = Database::singleton()->run(
 				"SELECT `id` FROM `transactions` WHERE `id` LIKE :id",

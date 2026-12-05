@@ -1,0 +1,21 @@
+#snow {
+	max-width: 100vw;
+	width: 100vw;
+	position: absolute;
+	overflow: hidden;
+	height:100%;
+	bottom: 0px;
+	pointer-events: none;
+}
+
+.snowflake {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: linear-gradient(white, white);
+	/* Workaround for Chromium's selective color inversion */
+	border-radius: 50%;
+	filter: drop-shadow(0 0 10px white);
+	pointer-events: none;
+	z-index: 5;
+}

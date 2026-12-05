@@ -452,13 +452,12 @@
 			$id = $this->id;
 			$type = $this->type;
 
+			// use AssetUploader resolver?
 			if($type == AssetType::SHIRT || $type == AssetType::PANTS) {
 				$render = Renderer::RenderClothing($id, $is3D);	
-			} else if($type == AssetType::PLACE) {
-				$render = Renderer::RenderPlace($id);
-			} else if($type == AssetType::MESH) {
-				$render = Renderer::RenderMesh($id, $is3D);
-			} else if($type == AssetType::MODEL || $type == AssetType::HAT || $type == AssetType::GEAR) {
+			//} else if($type == AssetType::PLACE) {
+			//	$render = Renderer::RenderPlace($id);
+			} else if($type == AssetType::MODEL || $type == AssetType::MESH || $type == AssetType::HAT || $type == AssetType::GEAR) {
 				$render = Renderer::RenderModel($id, $is3D);
 			} else if(
 				$type == AssetType::HEAD	 ||
@@ -472,7 +471,6 @@
 			}
 
 			$latest_version = $this->getLatestVersionDetails();
-
 			if(!$latest_version)
 				return;
 
@@ -480,25 +478,7 @@
 
 			if($render != null) {
 				$latest_version->setThumbnail($this);
-
-				if(!$is3D || $type == AssetType::PLACE) {
-					file_put_contents(get_asset_thumbs($latest_md5), base64_decode($render));
-				} else {
-					$data = trim($render);
-					$data = str_replace("\"x\":+", "\"x\":-", $data);
-					$data = str_replace("\"y\":+", "\"y\":-", $data);
-					$data = str_replace("\"z\":+", "\"z\":-", $data);
-
-					//$data = preg_replace("/Player([0-9]+)Tex\.png/i", "scene.png", $data);
-
-					if(!str_ends_with($data, "}")) {
-						while(!str_ends_with($data, "}")) {
-							$data = substr($data, 0, strlen($data)-1);
-						}
-					}
-					file_put_contents(get_asset_thumbs("3d/{$latest_md5}.json"), $data);
-				}
-				
+				file_put_contents(get_asset_thumbs(!$is3D ? $latest_md5 : "3d/{$latest_md5}.json"), $render);
 			} else {
 				if(!file_exists(get_asset_thumbs($latest_md5))) {
 					Database::singleton()->run(
@@ -685,6 +665,9 @@
 				$path = substr($url, strlen($starting));
 
 				return file_get_contents(get_asset_thumbs($path));
+			}
+			else {
+				$url = $_SERVER['DOCUMENT_ROOT'].$url; 
 			}
 
 			return file_get_contents($url);

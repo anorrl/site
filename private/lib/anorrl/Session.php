@@ -1,6 +1,8 @@
 <?php
 
 	namespace anorrl;
+	
+	use anorrl\utilities\Utilities;
 
 	class Session {
 		public User $user;
@@ -17,7 +19,7 @@
 			$this->settings = UserSettings::Get($this->user);
 		}
 
-				/**
+		/**
 		 * Creates a 255 long random strings from a character set to be used for the security of a user
 		 * @return string Security key
 		 */
@@ -219,21 +221,37 @@
 				self::removeCookies();
 			}
 
-			if($user) {
-				$user->registerAction("Website");
-			}
+			if($user)
+				$user->registerAction("Website"); // todo: get page and shit
 			
 			return $user;
 		}
 
-		static function setCookies(string $security): void {
-			unset($_COOKIE['ANORRLSECURITY']);
-			setcookie("ANORRLSECURITY", $security, time() + (460800* 30), "/", ".".\CONFIG->baseurl);
+		public static function setCookies(string $security): void {
+			Utilities::SetCookie("ANORRLSECURITY", $security);
 		}
 
 		public static function removeCookies(): void {
-			unset($_COOKIE['ANORRLSECURITY']);
-			setcookie("ANORRLSECURITY", "", -1, "/", ".".\CONFIG->baseurl);
+			Utilities::RemoveCookie("ANORRLSECURITY");
+		}
+
+		public static function GetClientIP(): string {
+			if (isset($_SERVER['HTTP_CLIENT_IP']))
+				$ipaddress = $_SERVER['HTTP_CLIENT_IP'];
+			else if(isset($_SERVER['HTTP_X_FORWARDED_FOR']))
+				$ipaddress = $_SERVER['HTTP_X_FORWARDED_FOR'];
+			else if(isset($_SERVER['HTTP_X_FORWARDED']))
+				$ipaddress = $_SERVER['HTTP_X_FORWARDED'];
+			else if(isset($_SERVER['HTTP_FORWARDED_FOR']))
+				$ipaddress = $_SERVER['HTTP_FORWARDED_FOR'];
+			else if(isset($_SERVER['HTTP_FORWARDED']))
+				$ipaddress = $_SERVER['HTTP_FORWARDED'];
+			else if(isset($_SERVER['REMOTE_ADDR']))
+				$ipaddress = $_SERVER['REMOTE_ADDR'];
+			else
+				$ipaddress = 'UNKNOWN';
+
+			return $ipaddress;
 		}
 	}
 

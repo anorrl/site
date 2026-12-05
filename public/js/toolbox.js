@@ -21,7 +21,7 @@ function insertContent(n) {
 		ClientToolbox.IsRecentlyInsertedAssetEnabled &&
 			ClientToolbox.IsUserAuthenticated &&
 			UpdateRecentlyInsertedAsset(n),
-			window.external.Insert(ClientToolbox.RequestURL + "?id=" + n);
+			window.external.Insert(ClientToolbox.RequestURL + "?id=" + n + "&insert");
 	} catch (t) {
 		alert(ClientToolbox.Resources.insertError);
 	}
@@ -31,7 +31,7 @@ function dragRBX(n, t) {
 		ClientToolbox.IsRecentlyInsertedAssetEnabled &&
 			ClientToolbox.IsUserAuthenticated &&
 			(UpdateRecentlyInsertedAsset(n), t && makeAssetVoteable(n)),
-			window.external.StartDrag(ClientToolbox.RequestURL + "?id=" + n);
+			window.external.StartDrag(ClientToolbox.RequestURL + "?id=" + n + "&insert");
 	} catch (i) {
 		alert(ClientToolbox.Resources.dragError);
 	}
@@ -142,6 +142,7 @@ function makeAssetVoteable(n) {
 						  (i.push({ ID: "RecentModels", Name: ClientToolbox.Resources.recentModels }),
 						  i.push({ ID: "RecentDecals", Name: ClientToolbox.Resources.recentDecals })),
 					  i.push({ ID: "getmymodels", Name: ClientToolbox.Resources.myModels }),
+					  i.push({ ID: "getmyaudio", Name: ClientToolbox.Resources.myAudio }),
 					  ClientToolbox.IsDecalCreationEnabled &&
 						  i.push({ ID: "getmydecals", Name: ClientToolbox.Resources.myDecals }),
 					  ClientToolbox.PopulateDropDownList(i, !1),
@@ -165,6 +166,7 @@ function makeAssetVoteable(n) {
 				  ),
 				  ClientToolbox.IsUserAuthenticated
 					  ? (t.push({ ID: "getmymodels", Name: ClientToolbox.Resources.myModels }),
+					    t.push({ ID: "getmyaudio", Name: ClientToolbox.Resources.myAudio }),
 						ClientToolbox.IsDecalCreationEnabled &&
 							t.push({ ID: "getmydecals", Name: ClientToolbox.Resources.myDecals }),
 						ClientToolbox.PopulateSearchDropdownList(t, !0))
@@ -251,7 +253,7 @@ function makeAssetVoteable(n) {
 		});
 	}),
 	(ClientToolbox.GetSetInfo = function (n) {
-		if (($("#ResultStatus").hide(), n == "getmydecals" || n == "getmymodels")) {
+		if (($("#ResultStatus").hide(), n == "getmydecals" || n == "getmymodels" || n == "getmyaudio")) {
 			n == "getmydecals" && ClientToolbox.IsUserAuthenticated
 				? (n = 6)
 				: n == "getmymodels" && ClientToolbox.IsUserAuthenticated && (n = 7);
@@ -406,7 +408,7 @@ function makeAssetVoteable(n) {
 							else if (!(t.length > 0) || !t[0].error) {
 								if (
 									((i = ""),
-									n == "getmydecals" || n == "getmymodels" || n == "FreeDecals" || n == "FreeModels")
+									n == "getmydecals" || n == "getmymodels" || n == "getmyaudio" || n == "FreeDecals" || n == "FreeModels")
 								)
 									for (f = 0; f < t.length; f++)
 										(o = t[f]), (i += ClientToolbox.GenerateOtherSetItemHtml(o));

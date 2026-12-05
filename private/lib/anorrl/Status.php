@@ -12,20 +12,8 @@
 		public string $content;
 		public \DateTime $time_posted;
 
-		private static function GetRandomString(): string {
-			$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-			$randomString = '';
-			
-			for ($i = 0; $i < 20; $i++) {
-				$index = rand(0, strlen($characters) - 1);
-				$randomString .= $characters[$index];
-			}
-	
-			return $randomString;
-		}
-
 		private static function GenerateID() {
-			$id = self::GetRandomString(); //id
+			$id = Utilities::GetRandomString(20); 
 			
 			return self::FromID($id) ? self::GenerateID() : $id;
 		}

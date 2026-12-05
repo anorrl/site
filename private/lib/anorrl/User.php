@@ -27,6 +27,7 @@
 		public bool $admin;
 		public bool $has_banner_set;
 		public string $currentoutfitmd5;
+		public string $pronouns;
 		public \DateTime $join_date;
 		public \DateTime $last_username_change_date;
 		public \DateTime $last_pfp_change_date;
@@ -92,6 +93,15 @@
 			return $row ? self::FromID($row->id) : null;
 		}
 
+		public static function FromAppID(string $appid) {
+			$row = Database::singleton()->run(
+				"SELECT `id` FROM `users` WHERE `appid` = :appid",
+				[":security" => $appid]
+			)->fetch(\PDO::FETCH_OBJ);
+
+			return $row ? self::FromID($row->id) : null;
+		}
+
 		/**
 		 * Check if that user id even exists (For presence checking)
 		 * @param int $id
@@ -111,6 +121,7 @@
 			$this->security_key = $rowdata->security;
 			$this->admin = boolval($rowdata->admin);
 			$this->application_id = $rowdata->appid;
+			$this->pronouns = $rowdata->pronouns;
 			$this->settings = $this->getSettings();
 		}
 
@@ -375,7 +386,7 @@
 		 * @param int $count
 		 * @return void
 		 */
-		function getOwnedAssets(AssetType|null $type, string $query = "", bool $creator_only = false, bool $show_all = true, array $excludedids = [], int $page = -1, int $count = -1): array {
+		function getOwnedAssets(AssetType|null $type, string $query = "", bool $creator_only = false, bool $show_all = true, array $excludedids = [], bool $aliases_incl = false, int $page = -1, int $count = -1): array {
 		
 			$sql_query = trim($query);
 			if(strlen($sql_query) > 0) {
@@ -414,6 +425,9 @@
 					$sql_extra .= " AND `universes`.`active` = 1";
 				}
 			}
+
+			if(!$aliases_incl && $type != AssetType::GAME && $type != AssetType::PLACE)
+				$sql_extra .= " AND `assets`.`universe` IS NULL";
 
 			$sql_types = "AND `assets`.`type` = :type";
 			if($type == AssetType::GAME || $type == AssetType::PLACE) {
@@ -1661,45 +1675,21 @@
 		}
 
 		function render(bool $headshot = false, bool $is3D = false) {
-			if($headshot && $is3D) {
+			if($headshot && $is3D)
 				return;
-			}
 
-			$type = null;
-			
-			if($is3D) {
-				$type = ARLRENDER3D;
-			} else if($headshot) {
-				$type = ARLRENDERHEADSHOT;
-			} else {
-				$type = ARLRENDER;
-			}
-
+			// fuck yall
+			$type = $is3D ? ARLRENDER3D : ($headshot ? ARLRENDERHEADSHOT : ARLRENDER);
 			$path = get_user_render_path($this->currentoutfitmd5, $type);
-
 			$render = Renderer::RenderUser($this->id, $headshot, $is3D);
-			if($render != null) {
-				
-				if(!$is3D) {
-					$data = base64_decode($render);
-					$render_image = imagecreatefromstring($data);
-					imagesavealpha($render_image, true);
-					imagepng($render_image, $path);
-				} else {
-					$data = trim($render);
-					$data = str_replace("\"x\":+", "\"x\":-", $data);
-					$data = str_replace("\"y\":+", "\"y\":-", $data);
-					$data = str_replace("\"z\":+", "\"z\":-", $data);
 
-					if(!str_ends_with($data, "}")) {
-						while(!str_ends_with($data, "}")) {
-							$data = substr($data, 0, strlen($data)-1);
-						}
-					}
 
-					file_put_contents($path, $data);
-				}
 
+			if($render) {
+				if(!file_exists(get_user_render_base_path($this->currentoutfitmd5)))
+					mkdir(get_user_render_base_path($this->currentoutfitmd5));
+
+				file_put_contents($path, $render);
 				$this->updateOutfitHash();
 			}
 		}

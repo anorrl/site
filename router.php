@@ -5,14 +5,14 @@
 	$dir = $override_dir."/private";
 	$router = new AltoRouter();
 
-	function route($method, $path, $file, bool|string $auth_reroute = true) {
+	function route($method, $path, $file, bool|string $auth_reroute = true, bool $admin_only = false) {
 		global $router, $override_dir;
-		$router->map($method, $path, function(...$params) use ($path, $file, $auth_reroute, $override_dir) {
+		$router->map($method, $path, function(...$params) use ($path, $file, $auth_reroute, $admin_only, $override_dir) {
 
 			if(is_string($auth_reroute) && !ARLAUTH) {
 				redirect($auth_reroute."?redirect=".$_SERVER['REQUEST_URI']);
 			}
-			if($auth_reroute && str_starts_with($file, "/private/views/") && !ARLAUTH) {
+			if(($auth_reroute || $admin_only) && str_starts_with($file, "/private/views/") && !ARLAUTH) {
 				redirect("/?redirect=".$_SERVER['REQUEST_URI']);
 			}
 
@@ -52,6 +52,7 @@
 		});
 	}
 
+	// todo: add auth checks
 	function route_api($method, $path) {
 		global $router, $override_dir;
 

@@ -51,7 +51,7 @@
 			redirect("/api/my/stuff?c=$type&p=1&q=$query&l=$limit".($showcreatoronly ? "&showcreatoronly" : ""));
 		}
 
-		$assets = $user->getOwnedAssets(AssetType::index($type), $query, $showcreatoronly, $is_auth, [], $page, $limit);
+		$assets = $user->getOwnedAssets(AssetType::index($type), $query, $showcreatoronly, $is_auth, [], false, $page, $limit);
 
 		$assets_raw = [];
 

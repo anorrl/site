@@ -53,6 +53,11 @@
 	route('GET',      '/mobile-app-upgrades/native-ios/robux', '/private/views/mobile/nocurrencylol.php');
 	route('GET',      '/mobile/games', '/private/views/mobile/games.php');
 	route('GET',      '/mobile/games/', '/private/views/mobile/games.php');
+
+	route('GET',      '/applications', '/private/views/applications.php', false);
+	route('GET|POST', '/login', '/private/views/login.php', false);
+
+	route('GET',      '/admin/', '/private/views/admin/index.php', true, true);
 	
 	route_redirect('GET', '/users/', '/my/home');
 	route_redirect('GET', '/my/',    '/my/home');

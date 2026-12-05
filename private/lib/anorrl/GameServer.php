@@ -4,6 +4,7 @@
 	use anorrl\Place;
 	use anorrl\Database;
 	use anorrl\utilities\Arbiter;
+	use anorrl\utilities\Utilities;
 
 	class GameServer {
 
@@ -15,18 +16,6 @@
 		public int $max_count;
 		public int $port;
 		public bool $teamcreate;
-
-		private static function GetRandomString(): string {
-			$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-			$randomString = '';
-			
-			for ($i = 0; $i < 11; $i++) {
-				$index = rand(0, strlen($characters) - 1);
-				$randomString .= $characters[$index];
-			}
-
-			return $randomString;
-		}
 
 		public static function Get(string $id, bool $teamcreate = false): self|null {
 			$row = Database::singleton()->run(
@@ -70,7 +59,7 @@
 		}
 
 		public static function Create(string $jobID, Place $place, int $port, int $pid, bool $teamcreate = false): self|null {
-			$id = self::GetRandomString();
+			$id = Utilities::GetRandomString();
 
 			Database::singleton()->run(
 				"INSERT INTO `active_servers` (`id`, `jobid`, `placeid`, `maxcount`, `port`, `pid`, `teamcreate`) VALUES (:id, :jobid, :placeid, :maxcount, :port, :pid, :teamcreate)",
@@ -190,14 +179,14 @@
 		function renewLease(int $time = 60) {
 			if(!$this->active()) { $this->destroy(); return; }
 
-			Arbiter::singleton()->requestGS("renewlease", [
+			Arbiter::singleton()->request("RenewLease", [
 				"gameId" => $this->jobid,
 				"expirationInSeconds" => $time
 			]);
 		}
 
 		function destroy() {
-			Arbiter::singleton()->requestGS("kill", ["pid" => $this->pid]);
+			Arbiter::singleton()->request("StopGame", ["pid" => $this->pid]);
 
 			Database::singleton()->run(
 				"DELETE FROM `active_servers` WHERE `id` = :id",

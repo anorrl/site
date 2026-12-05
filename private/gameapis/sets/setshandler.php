@@ -21,6 +21,9 @@
 		else if($type == "getmymodels") {
 			die(include "get-my-models.php");
 		}
+		else if($type == "getmyaudio") {
+			die(include "get-my-audio.php");
+		}
 	}
 
 	die(json_encode(["TotalNumAssetsInSet" => 0]));

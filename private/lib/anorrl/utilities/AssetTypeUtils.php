@@ -156,5 +156,10 @@
 			$meshfile = self::Replace("assetid", $id, self::GetTemplate("charactermesh"));
 			return self::Replace("bodypart", $type->tocharactermesh()->ordinal(), $meshfile);
 		}
+
+		public static function GenerateSoundRBXM(int $id, string $name = "Sound"): string {
+			$file = self::Replace("assetid", $id, self::GetTemplate("sound"));
+			return self::Replace("name", $name, $file);
+		}
 	}
 ?>

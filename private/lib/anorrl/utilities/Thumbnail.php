@@ -18,6 +18,10 @@
 		}
 
 		public static function GetPath(string $hash, string $service = "renders"): string {
+			if($service == "renders") {
+				return get_user_render_path($hash, ARLRENDER3D);
+			}
+
 			return get_path_file("{$service}/3d/{$hash}.json");
 		}
 

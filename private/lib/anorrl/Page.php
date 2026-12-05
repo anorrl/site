@@ -14,6 +14,8 @@
 		private string $internal_name;
 
 		private bool $ignore_anorrl = false;
+		private bool $winter = false;
+		private string|null $event = null;
 
 		function __construct(string $title, string|null $internal_name = null, bool $ignore_anorrl = true) {
 //			if(ClientDetector::IsAClient() && $title != "Login" && !str_starts_with($internal_name, "ide")) // assume studio
@@ -32,6 +34,17 @@
 			$this->addScript("/js/core/jquery-modal.js");
 			$this->addScript("/js/messagebox.js");
 			$this->addStylesheet("https://unpkg.com/7.css/dist/7.scoped.css", false);
+			
+			$month = intval(date("n"));
+			
+			if($month == 11|12|1) {
+				$this->winter = true;
+				$this->addScript("/js/core/events/snow.js");
+				$this->addStylesheet("/js/core/events/snow.css");
+				if($month == 12)
+					$this->event = "christmas";
+				
+			}
 
 			if(SESSION && $this->internal_name != "anorrl_profile")
 				$this->addStylesheet(SESSION->user->getTypedURL("css?t=".time()), false);

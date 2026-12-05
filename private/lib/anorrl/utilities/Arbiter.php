@@ -9,7 +9,6 @@
 		private string $location;
 		private int $port;
 		private string $token;
-		private string $api_prefix = "/api/v1/";
 		private int $timeout = 60;
 
 		private static self|null $instance = null;
@@ -26,14 +25,14 @@
 
 			$this->location = $config_location[0];
 			$this->port = intval($config_location[1]);
-			$this->token = strtoupper(hash("sha256", \CONFIG->arbiter->token));
+			$this->token = \CONFIG->arbiter->token; //strtoupper(hash("sha256", \CONFIG->arbiter->token));
 		}
 
-		public function request(string $endpoint, array $data = [], bool $post = true): Object|null {
+		public function request(string $endpoint, array $data = [], bool $post = true): mixed {
 			if(str_starts_with($endpoint, "/"))
 				$endpoint = substr($endpoint, 1);
 				
-			$ch = curl_init("http://{$this->location}:{$this->port}{$this->api_prefix}$endpoint");
+			$ch = curl_init("http://{$this->location}:{$this->port}/{$endpoint}");
 
 			curl_setopt_array($ch, [
 				CURLOPT_RETURNTRANSFER => true,
@@ -52,68 +51,21 @@
 			if ($response === false)
 				return null;
 
-			$json = json_decode($response);
+			$json = json_decode($response, false);
 
-			if (!$json)
-				return null;
-
-			if(isset($json->message) && $json->message == "Service Unavailable")
-				return null;
-
-			return $json;
-		}
-
-		function requestGS(string $endpoint, array $data = []) {
-			return $this->request("gameserver/{$endpoint}", $data);
-		}
-
-		public function requestGET(string $endpoint): Object|null {
-			if(str_starts_with($endpoint, "/"))
-				$endpoint = substr($endpoint, 1);
+			if ($json && isset($json->message)) {
+				if($json->message == "Service Unavailable")
+					return null;
 				
-			$ch = curl_init("http://{$this->location}:{$this->port}{$this->api_prefix}$endpoint");
+				return $json;
+			}
 
-			curl_setopt_array($ch, [
-				CURLOPT_HTTPGET => true,
-				CURLOPT_RETURNTRANSFER => true,
-				CURLOPT_HTTPHEADER => [
-					"Authorization: Bearer {$this->token}",
-					"Content-Type: application/json",
-					"User-Agent: ANORRL/1.0"
-				],
-				CURLOPT_TIMEOUT => $this->timeout
-			]);
-
-			$response = curl_exec($ch);
-
-			if ($response === false)
-				return null;
-
-			error_log($response);
-
-			$json = json_decode($response);
-
-			if (!$json)
-				return null;
-
-			if(isset($json->message) && $json->message == "Service Unavailable")
-				return null;
-
-			return $json;
-		}
-
-		public function getAllJobs(int $size = 50): array {
-			$jobs = $this->requestGET("getalljobs?limit=$size");
-
-			if(!$jobs)
-				return [];
-
-			return [];
+			return $response;
 		}
 
 		public function getGSMJob(string $jobid): GSMJob|null {
 
-			$job = $this->requestGET("job/$jobid");
+			$job = $this->request("GetJob?jobId=$jobid");
 			if(!$job)
 				return null;
 
@@ -122,15 +74,19 @@
 			if(!$place || ($place && $place->creator->isBanned()))
 				return null;
 			
-			// cba!
+			/*
+			jobId
+            placeId
+            port
+            soap = job.SOAP,
+            pid = job.Pid
+			*/
+			
 			return new GSMJob(
 				$job->jobId,
 				$job->port,
 				$job->placeId,
 				$job->pid,
-				new \DateTime(),
-				new \DateTime(),
-				$job->alive
 			);
 		}
 

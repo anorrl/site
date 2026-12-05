@@ -6,7 +6,7 @@
 	// game apis
 	route('GET',      '/thumbs/', '/private/thumbs/index.php');
 	
-	route('GET',      '//asset/', '/private/gameapis/assetdeliverer.php');
+	//route('GET',      '//asset/', '/private/gameapis/assetdeliverer.php');
 	route('GET',      '/asset/', '/private/gameapis/assetdeliverer.php');
 	route('GET',      '/Asset/', '/private/gameapis/assetdeliverer.php');
 	
@@ -19,10 +19,11 @@
 
 	route('GET',      '/IDE/Upload.aspx', '/private/views/ide/publish.php');
 	route('GET|POST', '/IDE/PublishNewPlace.aspx', '/private/views/ide/publishnewplace.php');
-	route('GET',      '/IDE/ClientToolbox.aspx', '/private/views/ide/toolbox.php');
-	route('GET',      '/ide/toolbox', '/private/views/ide/toolbox.php', false);
 	route('GET|POST', '/Data/Upload.ashx', '/private/gameapis/ide/upload.php');
 	route('GET|POST', '/Game/Upload.ashx', '/private/views/ide/goingupload.php');
+
+	route('GET',      '/ide/publishas', '/private/views/ide/publish.php');
+	route('GET',      '/ide/toolbox', '/private/views/ide/toolbox.php', false);
 
 	route('GET|POST', '/ide/toolbox/items', '/private/api/toolbox/items.php');
 	route('GET|POST', '/IDE/Toolbox/Search', '/private/api/toolbox/search.php');

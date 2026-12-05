@@ -249,5 +249,27 @@
 			
 		}
 
+		public static function GetRandomString(int $length = 11): string {
+			$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+			$randomString = '';
+			
+			for ($i = 0; $i < $length; $i++) {
+				$index = rand(0, strlen($characters) - 1);
+				$randomString .= $characters[$index];
+			}
+
+			return $randomString;
+		}
+
+		public static function SetCookie(string $name, mixed $data): void {
+			unset($_COOKIE[$name]);
+			setcookie($name, $data, time() + (460800* 30), "/", ".".\CONFIG->baseurl);
+		}
+
+		public static function RemoveCookie(string $name): void {
+			unset($_COOKIE[$name]);
+			setcookie($name, "", -1, "/", ".".\CONFIG->baseurl);
+		}
+
 	}
 ?>

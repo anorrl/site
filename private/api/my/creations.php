@@ -45,7 +45,7 @@
 			$reset_mafacking_actives = $user->getOwnedAssetsCount(AssetType::index($type), $query, true, false, []) > 5;
 		}
 
-		$assets = $user->getOwnedAssets(AssetType::index($type), $query, true, true, [], $page, $limit);
+		$assets = $user->getOwnedAssets(AssetType::index($type), $query, true, true, [], true, $page, $limit);
 
 		$assets_raw = [];
 

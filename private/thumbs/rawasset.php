@@ -110,10 +110,11 @@
 			}
 		}
 	} else {
-		$width = $_GET['Width'];
-		$height = $_GET['Height'];
-		$assetid = $_GET['AssetID'];
-		echo "/thumbs/?id=$assetid&sx=$width&sy=$height";
+		$width   = intval($_GET['Width']);
+		$height  = intval($_GET['Height']);
+		$assetid = intval($_GET['AssetID']);
+
+		echo Asset::FromID($assetid)->getThumbsUrl($width, $height) ?? "/public/images/thumbnail/unavailable-320.jpg";
 	}
 
 	

@@ -33,6 +33,35 @@
 		}
 	}
 
+	/*
+	local function GetNameValue(pName)
+		local value = 0
+		for index = 1, #pName do
+			local cValue = string.byte(string.sub(pName, index, index))
+			local reverseIndex = #pName - index + 1
+			if #pName%2 == 1 then
+				reverseIndex = reverseIndex - 1
+			end
+			if reverseIndex%4 >= 2 then
+				cValue = -cValue
+			end
+			value = value + cValue
+		end
+		return value
+	end
+	*/
+
+	$rgb = 0;
+	for($i = 0; $i < strlen($username); $i++) {
+		$rgb += ord(substr($username, $i, 1));
+	}
+	$rgb *= rand(26, 106);
+
+	$r = ($rgb >> 16) & 0xFF;
+	$g = ($rgb >> 8) & 0xFF;
+	$b = $rgb & 0xFF;
+
+
 	die(Script::load("visit")->prepend("preload")->sign(
 	[
 		"userid" => $userid,
@@ -42,6 +71,7 @@
 		"universeid" => $universe_id,
 		"creatorid" => $creatorid,
 		"charapp" => $character_fetch_url,
-		"changehistory" => false
+		"changehistory" => false,
+		"colorhex" => sprintf("%02x%02x%02x", $r, $g, $b)
 	]));
 ?>

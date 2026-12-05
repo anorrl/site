@@ -107,8 +107,8 @@
 				AssetType::LEFTLEG => Renderer::RenderClothing($id, $is3D),
 				AssetType::RIGHTLEG => Renderer::RenderClothing($id, $is3D),
 
-				AssetType::PLACE => Renderer::RenderPlace($id),
-				AssetType::MESH => Renderer::RenderMesh($id, $is3D),
+				//AssetType::PLACE => Renderer::RenderPlace($id),
+				AssetType::MESH => Renderer::RenderModel($id, $is3D),
 				AssetType::MODEL => Renderer::RenderModel($id, $is3D),
 				AssetType::GEAR => Renderer::RenderModel($id, $is3D),
 				AssetType::HAT => Renderer::RenderModel($id, $is3D),
@@ -263,7 +263,8 @@
 				$md5 = self::GetMD5OfData($data);
 
 				if($md5 == $asset->getLatestVersionDetails()->md5sig) { 
-					return ["success" => false, "reason" => "I'm pretty sure you've already uploaded this?"];
+					// just like dont bother
+					return ["success" => true]; //, "reason" => "I'm pretty sure you've already uploaded this?"];
 				}
 
 				$new_versionid = $asset->getAllVersionsCount()+1;
@@ -794,7 +795,8 @@
 									$audio_mime_type != "audio/mpeg" &&
 									$audio_mime_type != "audio/ogg" &&
 									$audio_mime_type != "audio/vorbis" &&
-									$audio_mime_type != "audio/x-wav"
+									$audio_mime_type != "audio/x-wav" && 
+									$audio_mime_type != "audio/midi"
 								) {
 									return ["success" => false, "reason" => "Audio file was not a valid format! (found $audio_mime_type instead)"];
 								}

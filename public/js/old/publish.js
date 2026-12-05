@@ -1,5 +1,5 @@
-if(ANORRL == undefined) {
-	ANORRL = {};
+if(typeof(ANORRL) == "undefined") {
+	ANORRL = {}
 }
 
 ANORRL.Publish = {
@@ -16,12 +16,12 @@ ANORRL.Publish = {
 			
 			window.setTimeout(function() {
 				try {
-					window.external.SaveUrl('http://'+domain+'/Data/Upload.ashx?assetid='+actionparams);
+					window.external.SaveUrl('https://'+domain+'/Data/Upload.ashx?assetid='+actionparams);
 					document.getElementById("Uploading").style.display='none';
 					document.getElementById("Confirmation").style.display='block';
 				} catch (ex) {
 					try {
-						window.external.SaveUrl('http://'+domain+'/Data/Upload.ashx?assetid='+actionparams);
+						window.external.SaveUrl('https://'+domain+'/Data/Upload.ashx?assetid='+actionparams);
 						document.getElementById("Uploading").style.display='none';
 						document.getElementById("Confirmation").style.display='block';
 					} catch (ex2) {

@@ -127,19 +127,31 @@
             var camera = new THREE.PerspectiveCamera(fieldOfView, containerWidth / containerHeight, minRenderDistance, maxRenderDistance);
             var scene = new THREE.Scene();
             var controls;
-
-            function render() {
-                renderer.render(scene, camera);
-            }
+			
+			// using delta system to limit the framerate of the viewport to 60fps on all systems
+			// to prevent speed inconsistency.
+			// https://stackoverflow.com/a/51942991
+			let clock = new THREE.Clock();
+			let delta = 0;
+			let interval = 1 / 60;			// 60 fps
 
             function animate() {
-                if (controls.enabled) {
-                    controls.update();
-                }
+				delta += clock.getDelta();
+				if (delta > interval) {
+					if (controls.enabled)
+						controls.update();
 
-                TWEEN.update();
-                render();
+					TWEEN.update();
+					render();
+
+					delta = delta % interval;
+				}
+                
                 requestAnimationFrame(animate);
+            }
+
+			function render() {
+                renderer.render(scene, camera);
             }
 
             function createCanvas() {

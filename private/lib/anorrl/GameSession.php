@@ -5,6 +5,7 @@
 	use anorrl\Database;
 	use anorrl\User;
 	use anorrl\utilities\Arbiter;
+	use anorrl\utilities\Utilities;
 
 	class GameSession {
 		public string $id;
@@ -15,18 +16,6 @@
 		public bool $in_game;
 		public bool $teamcreate;
 		public \DateTime $time_started;
-
-		private static function GetRandomString(): string {
-			$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-			$randomString = '';
-			
-			for ($i = 0; $i < 25; $i++) {
-				$index = rand(0, strlen($characters) - 1);
-				$randomString .= $characters[$index];
-			}
-
-			return $randomString;
-		}
 
 		public static function Get(string $id, bool $teamcreate = false): self|null {
 			$row = Database::singleton()->run(
@@ -59,7 +48,7 @@
 		}
 
 		public static function Create(GameServer $server, User $user, bool $teamcreate = false): self|null {
-			$id = self::GetRandomString();
+			$id = Utilities::GetRandomString(25);
 			Database::singleton()->run(
 				"INSERT INTO `active_players`(`id`, `serverid`, `playerid`, `status`, `teamcreate`) VALUES (:id,:serverid,:playerid,0,:teamcreate)",
 				[
@@ -96,12 +85,17 @@
 
 		function kick(string $reason = "You have been kicked from the session because the owner hates you") {
 			if($this->server && $this->player) {
-				Arbiter::singleton()->requestGS(
-					"kick", 
+				Arbiter::singleton()->request(
+					"ExecuteScript", 
 					[
-						"PlayerId" => $this->player->id, 
-						"JobId" => $this->server->jobid,
-						"Reason" => $reason
+						"scriptName" => "Kick",
+						"gameId" => $this->server->jobid,
+						"script" => "", // create a new script
+						"arguments" => [
+							$this->player->id,
+							$reason
+						]
+						
 					]
 				);
 			}

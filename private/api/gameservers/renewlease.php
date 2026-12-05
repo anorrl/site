@@ -17,6 +17,6 @@
 	else {
 		$job = Arbiter::singleton()->getGSMJob($jobID);
 		if($job) 
-			Arbiter::singleton()->requestGS("kill", ["pid" => $job->pid]);
+			Arbiter::singleton()->request("StopGame", ["pid" => $job->pid]);
 	}
 ?>

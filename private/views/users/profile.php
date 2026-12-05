@@ -32,7 +32,7 @@
 	$badges_count = $user->getUserBadgesTotalCount();
 	$favourited_places = $user->getFavouritedAssets(AssetType::PLACE, '', false, 1, 7);
 	$fav_places_count = count($favourited_places);
-	$random_items = $user->getOwnedAssets(null, '', false, false, [], 1, 6);
+	$random_items = $user->getOwnedAssets(null, '', false, false, [], false, 1, 6);
 
 	$friends_upper_limit = 7;
 	$has_friends = $friends_count > 0;
@@ -166,13 +166,16 @@
 		</div>
 
 		<div id="profile-stats"> 
-			<div id="profile-name">
+			<div style="background: none; padding: 0px;">
+			<div id="profile-name" style="margin-bottom:-3px">
 				<img <?php if(!$owner): ?>title="this means they're <?= $online ? "online" : "offline" ?>!"<?php endif ?> src="/public/images/icons/status/<?= $online ? "online" : "offline" ?>.png" width="12">
 					<?= $user->name ?>
 					<?php if($user->admin): ?>
 					<img src="/public/images/icons/shield.png" style="height: 18px; margin-bottom: -3px;" title="this fellas is an admin!!!">
 					<?php endif ?>
-				</div>
+			</div>
+				<div style="display: inline-block;font-size: 9px;padding-top: 0px;font-style: italic;">(<?= $user->pronouns ?>)</div>
+			</div>
 			<?php if($user->getLatestStatus()): ?>
 			<div style="padding-top: 5px; font-style: italic">
 				<span class="quote">"</span><?= $user->getLatestStatus()->content ?><span class="quote">"</span>

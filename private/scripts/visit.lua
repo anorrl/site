@@ -14,7 +14,7 @@ function doVisit()
 	player = game:GetService("Players"):CreateLocalPlayer({userid})
 	pcall(function() player.Name = "{username}" end)
 	player.CharacterAppearance = "{charapp}&placeId=0"
-	
+	player.ChatColor = Color3.fromHex("{colorhex}")
 	if game:GetService("Players").CharacterAutoLoads then
 		player:LoadCharacter()
 	end

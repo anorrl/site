@@ -53,19 +53,20 @@
 
 	function startServer(Place $place, bool $teamcreate = false) {
 		try {
-			$gsr = Arbiter::singleton()->requestGS(
-				"start",
+			// universeId, url, isCloudEdit, testing
+			$gsr = Arbiter::singleton()->request(
+				"StartGame",
 				[
-					"UniverseId" => $place->universe,
-					"PlaceId" => $place->id,
-					"MaxPlayers" => $teamcreate ? 100 : $place->server_size,
-					"TeamCreate" => $teamcreate
+					"Id" => $place->id,
+					"Arguments" => [
+						$place->universe,
+						(CONFIG->prefer_https ? "https" : "https")."://".CONFIG->domain,
+						$teamcreate,
+						$place->server_size,
+						false
+					]
 				]
 			);
-
-			ob_clean();
-			print_r($gsr);
-			error_log(ob_get_clean());
 
 			if(!$gsr ||
 				($gsr && isset($gsr->message)&& $gsr->message == "killed") ||
@@ -138,9 +139,8 @@
 			} else if(isset($_GET['serverId'])) {
 				$server = GameServer::Get($_GET['serverId']);
 
-				if(!$server) {
+				if(!$server)
 					errorOut(1);
-				}
 
 				if($user->isInAGame()) {
 					$active_server = $user->getActiveGame();
@@ -148,6 +148,7 @@
 						$active_server->removePlayer($user);
 				}
 
+				// what
 				if(!$server->active()) {
 					$server = $server->place->getAnActiveServer($user);
 
@@ -211,7 +212,6 @@
 						"PingInterval" => 120,
 						"UserName" => $user->name,
 						"UserId" => $user->id,
-						"SuperSafeChat" => false,
 						"CharacterAppearance" => $user->getCharacterFetchURL(),
 						"ClientTicket" => $session->getTicket(),
 						"GameId" => $server->jobid,

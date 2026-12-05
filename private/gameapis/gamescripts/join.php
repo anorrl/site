@@ -28,10 +28,11 @@
 	$game_id = "00000000-0000-0000-0000-000000000000";
 	$ping_url = "";
 	$character_fetch_url = "{scheme}://{domain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
-	$chatfont = "VCR";
+	$chatfont = "ComicSans";
 
 	$debug = !ClientDetector::IsStudio() && true;
 	if($debug) {
+		$place_chat_type = "ClassicAndBubble";
 		$user_id = rand(1,1818);
 		$user_name .= strval($user_id);
 		$user_ticket = md5(rand());

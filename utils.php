@@ -81,6 +81,10 @@
 		return get_path_file("users/banners/{$hash}");
 	}
 
+	function get_user_render_base_path(string $md5) {
+		return get_path_file("users/renders/{$md5}/");
+	}
+
 	function get_user_render_path(string $md5, int $type) {
 		$path = get_path_file("users/renders/{$md5}");
 		switch($type) {

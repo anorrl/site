@@ -12,15 +12,12 @@
 				return null;
 			}
 			
-			$data = Arbiter::singleton()->request("$type-render", $data);
+			$data = Arbiter::singleton()->request("Render", [
+				"Type" => "{$type}render",
+				"Arguments" => $data
+			]);
 
-			if(!$data)
-				return null;
-
-			if(!isset($data->base64))
-				return null;
-
-			return $data->base64;
+			return is_object($data) ? null : $data;
 		}
 
 
@@ -28,10 +25,11 @@
 			return self::DoRender(
 				"avatar",
 				[
-					"UserId" => $id,
-					"IsHeadshot" => false,
-					"IsClothing" => true,
-					"Is3D" => $is3D
+					$is3D ? "OBJ" : "PNG",
+					"https://www.anorrl.com/Asset/CharacterFetch.ashx?assetId=$id",
+					false,
+					420,
+					420
 				]
 			);
 		}
@@ -40,28 +38,26 @@
 			return User::Exists($id) ? self::DoRender(
 				"avatar",
 				[
-					"UserId" => $id,
-					"IsHeadshot" => $headshot,
-					"IsClothing" => false,
-					"Is3D" => $is3D
+					$is3D ? "OBJ" : "PNG",
+					"https://www.anorrl.com/Asset/CharacterFetch.ashx?userId=$id",
+					$headshot,
+					420, 420
 				]
 			) : null;
 		}
 
-		public static function RenderMesh(int $id = 0, bool $is3D = false) {
-			return self::DoRender("mesh", ["MeshId" => $id, "Is3D" => $is3D]);
-		}
-
-		public static function RenderPlace(int $id = 0) {
-			$place = Place::FromID($id);
-			if(!$place)
-				return null;
-
-			return self::DoRender("place", ["UniverseId" => $place->universe, "PlaceId" => $place->id]);
-		}
-
+		// url, ext, h, v, scriptIcon, toolIcon = ...
 		public static function RenderModel(int $id = 0, bool $is3D = false) {
-			return self::DoRender("model", ["AssetId" => $id, "Is3D" => $is3D]);
+			return self::DoRender(
+				"model", [
+					"https://".\CONFIG->domain."/asset/?id={$id}",
+					$is3D ? "OBJ" : "PNG",
+					420, 420,
+					// todo: add script/todo icon
+					"arlasset://17",
+					"arlasset://17",
+				]
+			);
 		}
 	}
 ?>

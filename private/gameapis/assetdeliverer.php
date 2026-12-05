@@ -6,6 +6,7 @@
 	use anorrl\Universe;
 	use anorrl\enums\AssetType;
 	use anorrl\enums\GearType;
+	use anorrl\utilities\AssetTypeUtils;
 	use anorrl\utilities\AssetUploader;
 	use anorrl\utilities\MeshConverter;
 	use anorrl\utilities\ClientDetector;
@@ -14,6 +15,7 @@
 	$raw_id = $_GET['id'] ?? $_GET['ID'] ?? $_GET['Id'] ?? null;
 	$raw_assetname = $_GET['assetName'] ?? null;
 	$raw_universeid = $_GET['universeId'] ?? null;
+	$enable_wrapper = isset($_GET['insert']);
 
 	if(is_null($raw_id) && is_null($raw_assetname) && is_null($raw_universeid)) {
 		exit_http(500);
@@ -41,7 +43,12 @@
 
 	if($asset != null) {
 		$version = isset($_GET['version']) ? intval($_GET['version']) : -1;
-		$contents = $asset->getFileContents($version);
+		if($asset->type != AssetType::AUDIO || !$enable_wrapper) {
+			$contents = $asset->getFileContents($version);
+		} else {
+			if($asset->type == AssetType::AUDIO)
+				$contents = AssetTypeUtils::GenerateSoundRBXM($asset->id, $asset->name);
+		}
 
 		if($contents != null) {
 			$md5hash = md5($contents);
