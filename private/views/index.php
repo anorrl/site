@@ -2,9 +2,8 @@
 	use anorrl\Page;
 	use anorrl\Application;
 	use anorrl\Session;
-
-	$testing = true;
-	if(ARLAUTH && !$testing)
+	
+	if(ARLAUTH)
 		redirect("/my/home");
 
 	if(Application::HasApplicationPending())
@@ -253,7 +252,6 @@
 									<div style="padding: 10px 15px;color: #bbb;font-style: italic;letter-spacing: 1px;font-size: 11px;">
 										by submitting your application, you agree to our <a href="/info/terms">Terms of Service</a> and <a href="/info/privacy">Privacy Policy</a>.
 									</div>
-									<hr>
 								</form>
 							</div>
 						</div>
@@ -280,6 +278,23 @@
 	</section>
 	<section style="background:white;height: 450px;border-top:2px solid var(--border-color);">
 		<div class="container" style="width:100vw;">
+			<style>
+				#grid-games {
+					display: grid;
+					grid-template-columns: repeat(3, 1fr);
+					gap: 5px;
+					margin: 0px 10px;
+				}
+
+				#grid-games > div {
+					background: black; height:280px
+				}
+			</style>
+			<div id="grid-games">
+				<div></div>
+				<div></div>
+				<div></div>
+			</div>
 		</div>
 	</section>
 </div>

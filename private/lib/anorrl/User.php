@@ -122,7 +122,7 @@
 			$this->admin = boolval($rowdata->admin);
 			$this->application_id = $rowdata->appid;
 			$this->pronouns = $rowdata->pronouns;
-			$this->settings = $this->getSettings();
+			$this->settings = UserSettings::Get(intval($rowdata->id));
 		}
 
 
@@ -1425,8 +1425,8 @@
 					($settings->headshots ? "headshot" : "profile")
 					: "headshot");
 			
-			if(!$this->settings->hashedProfilePictureExists()) {
-				$this->settings->setCurrentProfileHash();
+			if(!$this->getSettings()->hashedProfilePictureExists()) {
+				$this->getSettings()->setCurrentProfileHash();
 				$hash = null;
 			}
 			
@@ -1446,8 +1446,8 @@
 		function getThumbsUrlProfile(int $size_x = -1, int $size_y = -1): string {
 			$hash = $this->getSettings()->current_profile_hash;
 			if($hash == null || ($hash != null && !file_exists(get_user_profile_path($hash)))) {
-				if(!$this->settings->hashedProfilePictureExists())
-					$this->settings->setCurrentProfileHash();
+				if(!$this->getSettings()->hashedProfilePictureExists())
+					$this->getSettings()->setCurrentProfileHash();
 				$pictures = Utilities::GetFilesArray("public/images/profile_pictures/");
 					
 				$rand_pic = 1+rand(0, count($pictures) - 1);
@@ -1460,9 +1460,9 @@
 
 		function getThumbsUrlBanner(): string {
 			$hash = $this->getSettings()->current_banner_hash;
-			if($hash == null || !$this->settings->hashedProfileBannerExists()) {
-				if(!$this->settings->hashedProfileBannerExists())
-					$this->settings->setCurrentBannerHash();
+			if($hash == null || !$this->getSettings()->hashedProfileBannerExists()) {
+				if(!$this->getSettings()->hashedProfileBannerExists())
+					$this->getSettings()->setCurrentBannerHash();
 
 				return "/api/background?t=".md5($this->name.strval(time()));
 			}

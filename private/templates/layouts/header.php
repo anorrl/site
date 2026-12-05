@@ -53,7 +53,7 @@
 				</div>
 				<?php else: ?>
 				<div style="float: right;margin-top: 6px;margin-right: 6px;">
-					<a class="header-link" href="/" title="Cmon!">Login</a>
+					<a class="header-link" href="/login" title="Cmon!">Login</a>
 				</div>
 				<?php endif ?>
 				<div id="container">
@@ -69,6 +69,9 @@
 			<?php if(ARLAUTH): ?>
 			<div id="submenu">
 				<div id="container">
+					<?php if(SESSION->user->admin): ?>
+					<a href="/admin/" <?php if($this->internal_name == "admin"):  ?>selected<?php endif ?>>Admin</a>
+					<?php endif ?>
 					<a href="<?= SESSION->user->getURL() ?>" <?php if($this->internal_name == "user_profile"):  ?>selected<?php endif ?>>Profile</a>
 					<a href="/my/account" <?php                    if($this->internal_name == "my/profile"):    ?>selected<?php endif ?>>Account</a>
 					<a href="/my/avatar" <?php                     if($this->internal_name == "my/character"):  ?>selected<?php endif ?>>Character</a>
@@ -115,7 +118,7 @@
 			</div>
 		</div>
 		</div>
-		<div id="body" style="<?php if(!SESSION): ?>margin-top:72px;<?php else: ?>margin-top: 93px;<?php endif ?> min-height: calc(100vh - 260px); position: relative">
+		<div id="body" style="<?php if(!SESSION): ?>margin-top:69px;<?php else: ?>margin-top: 93px;<?php endif ?> min-height: calc(100vh - 260px); position: relative">
 			<?php if($this->winter): ?>
 			<div id="snow" data-count="200"></div>
 			<?php endif ?>

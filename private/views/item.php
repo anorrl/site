@@ -270,7 +270,15 @@
 				</a>
 			</div>
 			<?php if($asset->type == AssetType::AUDIO): ?>
-				<audio src="/asset/?id=<?= $asset->id ?>" controls></audio>
+				<div 
+					data-wimpyplayer
+					data-skin="/public/wimpy/skins/Slick_modified.tsv"
+					data-loop="2"
+					data-disablecontrols="next,playlist,rewind,getid3"
+					style="text-align: center; margin-top: 5px; width: 100%;"
+					data-media="/asset/?id=<?=$asset->id?>.mp3"
+					data-volume="0.4"
+				></div>
 			<?php endif ?>
 			<table id="controls" style="width: auto">
 			<tr>

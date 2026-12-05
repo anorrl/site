@@ -34,6 +34,7 @@
 			$this->addScript("/js/core/jquery-modal.js");
 			$this->addScript("/js/messagebox.js");
 			$this->addStylesheet("https://unpkg.com/7.css/dist/7.scoped.css", false);
+			$this->addScript("/wimpy/wimpy.js");
 			
 			$month = intval(date("n"));
 			

@@ -83,9 +83,8 @@
 	$bio = MarkdownExtra::defaultTransform($user->blurb);
 
 	$page = new Page($owner ? "Your Profile" : "{$user->name}'s Profile", $owner ? "user_profile" : "anorrl_profile");
-	if($user->settings->hashedProfilePictureExists())
+	if($user->getSettings()->hashedProfilePictureExists())
 		$page->setIcon($user->getThumbsUrlProfile());
-	$page->addScript("/wimpy/wimpy.js");
 	$page->addStylesheet("/css/cropper.min.css");
 	$page->addScript("/js/core/cropper.min.js");
 	$page->addScript("/js/core/jquery-cropper.min.js");

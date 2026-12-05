@@ -12,7 +12,7 @@
 			if(is_string($auth_reroute) && !ARLAUTH) {
 				redirect($auth_reroute."?redirect=".$_SERVER['REQUEST_URI']);
 			}
-			if(($auth_reroute || $admin_only) && str_starts_with($file, "/private/views/") && !ARLAUTH) {
+			if(($auth_reroute || $admin_only) && str_starts_with($file, "/private/views/") && (!ARLAUTH || (ARLAUTH && $admin_only && !SESSION->user->admin))) {
 				redirect("/?redirect=".$_SERVER['REQUEST_URI']);
 			}
 
