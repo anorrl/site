@@ -26,6 +26,8 @@
 			$result[0]['TotalNumberOfResults'] = count(AssetUtils::Get(AssetType::MODEL, $query));
 		} elseif($type == "FreeDecals") {
 			$result[0]['TotalNumberOfResults'] = count(AssetUtils::Get(AssetType::DECAL, $query));
+        } elseif($type == "FreeAudio") {
+			$result[0]['TotalNumberOfResults'] = count(AssetUtils::Get(AssetType::AUDIO, $query));
         }
 		
 	}

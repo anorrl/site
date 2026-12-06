@@ -125,7 +125,7 @@ function makeAssetVoteable(n) {
 			$("#" + n).addClass("Selected"),
 			$("#ShowMore").hide(),
 			n == "Inventory"
-				? ($("#activeOption").text(ClientToolbox.Resources.models),
+				? ($("#activeOption").text(ClientToolbox.Resources.audio),
 				  $("#tbSearch").val(""),
 				  $("#tbSearch").blur(),
 				  $("#ToolboxSearch").hide(),
@@ -161,6 +161,7 @@ function makeAssetVoteable(n) {
 				  $(".toolboxDisplayText").hide(),
 				  (t = []),
 				  t.push(
+					  { ID: "FreeAudio", Name: ClientToolbox.Resources.audio },
 					  { ID: "FreeModels", Name: ClientToolbox.Resources.models },
 					  { ID: "FreeDecals", Name: ClientToolbox.Resources.decals }
 				  ),
@@ -271,7 +272,7 @@ function makeAssetVoteable(n) {
 		} else
 			n == "RecentModels" || n == "RecentDecals"
 				? ((ClientToolbox.TotalNumberOfItemsInCurrentSet = 20), ClientToolbox.UpdatePaging())
-				: n == "FreeDecals" || n == "FreeModels"
+				: n == "FreeDecals" || n == "FreeModels" || n == "FreeAudio"
 				  ? $.getJSON(
 						"/IDE/Toolbox/GetTotalNumberOfResults?keyword=" +
 							(typeof ClientToolbox.SearchString == "undefined" ? "" : ClientToolbox.SearchString) +
@@ -364,7 +365,7 @@ function makeAssetVoteable(n) {
 						  $("#ToolboxItems").html(ClientToolbox.Resources.errorData);
 					  },
 				  })
-				: n == "FreeModels" || n == "FreeDecals"
+				: n == "FreeModels" || n == "FreeDecals" || n == "FreeAudio"
 				  ? $.ajax({
 						url: "/IDE/Toolbox/Search",
 						type: "GET",
@@ -408,7 +409,7 @@ function makeAssetVoteable(n) {
 							else if (!(t.length > 0) || !t[0].error) {
 								if (
 									((i = ""),
-									n == "getmydecals" || n == "getmymodels" || n == "getmyaudio" || n == "FreeDecals" || n == "FreeModels")
+									n == "getmydecals" || n == "getmymodels" || n == "getmyaudio" || n == "FreeDecals" || n == "FreeModels" || n == "FreeAudio")
 								)
 									for (f = 0; f < t.length; f++)
 										(o = t[f]), (i += ClientToolbox.GenerateOtherSetItemHtml(o));

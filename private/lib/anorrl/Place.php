@@ -174,12 +174,12 @@
 			if($this->access != Access::EVERYONE && !$user)
 				return false;
 
-			if($user->isBanned())
+			if($user && $user->isBanned())
 				return false;
 
 			//if(!Universe::FromID($this->universe)->isCloudEditor($user))
 			//	return false;
-			if($this->access == Access::FRIENDS && !$user->isFriendsWith($this->creator))
+			if($this->access == Access::FRIENDS && (!$user || !$user->isFriendsWith($this->creator)))
 				return false;
 
 			return true;

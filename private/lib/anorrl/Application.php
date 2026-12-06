@@ -220,7 +220,7 @@
 				"profile_url" => $this->profile_url,
 				"words" => $this->secret_words,
 				//"status" => $this->accepted,
-				"date" => $this->date->format("d/m/Y H:i:s A"),
+				"date" => $this->date->format("d/m/Y H:i:s A") . " (" . Utilities::GetTimeAgo($this->date).")",
 				"url" => "/admin/applications/view/{$this->id}"
 			];
 		}

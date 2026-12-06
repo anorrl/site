@@ -117,6 +117,8 @@
 					]
 				)->fetchAll(\PDO::FETCH_OBJ);
 			} else {
+				if($page == 0)
+					$page++;
 				$rows = $db->run(
 					"$base_sql_query $sql_filter LIMIT :page, :count", 
 					[

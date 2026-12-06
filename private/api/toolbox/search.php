@@ -25,6 +25,10 @@
 
 		$page = $startOffset/$resultSize;
 
+		if($page < 0) {
+			$page = 0;
+		}
+
 		$filter = match($sort) {
 			"Relevance" => CatalogFilter::RecentlyUploaded,
 			"MostTaken" => CatalogFilter::MostSold,
@@ -36,8 +40,12 @@
 
 		if($type == "FreeModels") {
 			$assets = AssetUtils::GetFiltered($filter, AssetType::MODEL, $query, $page, $resultSize);
-		} elseif($type == "FreeDecals") {
+		}
+		elseif($type == "FreeDecals") {
 			$assets = AssetUtils::GetFiltered($filter, AssetType::DECAL, $query, $page, $resultSize);
+		}
+		elseif($type == "FreeAudio") {
+			$assets = AssetUtils::GetFiltered($filter, AssetType::AUDIO, $query, $page, $resultSize);
 		}
 
 		foreach($assets as $asset) {
