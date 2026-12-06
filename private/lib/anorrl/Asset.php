@@ -14,7 +14,7 @@
 	*/
 	class Asset {
 		public int         $id;
-		public User        $creator;
+		public IAssetOwner $creator;
 		public AssetType   $type;
 		public string      $name;
 		public string      $description;

@@ -14,7 +14,7 @@
 
 		public int $id;
 		public Place $starting_place;
-		public User $creator;
+		public IAssetOwner $creator;
 		public Access $access;
 		public bool $teamcreate;
 		public bool $active;

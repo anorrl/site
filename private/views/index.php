@@ -263,7 +263,7 @@
 	<section style="background-image:url('/public/images/frontpage/pest.jpg');height: 450px;background-position-y: -365px;border-top:2px solid var(--border-color);">
 		<div class="container" style="width:100vw;">
 			<div style="float:right;height: 100%;justify-content: right;display: flex;align-content: center;margin-right:50px">
-				<div class="box" style="margin: auto;font-family: 'Fira Mono';padding: 15px;width: 45vw;text-align: center;">
+				<div class="box" style="margin: auto;font-family: 'Fira Mono';padding: 15px;width: 45vw;text-align: center;max-height: 350px;overflow:auto">
 					<h2 style="margin-bottom: 0px">.what_is_anorrl</h2>
 					<hr>
 					<p style="font-size: 14px;line-height: 30px;">
@@ -287,7 +287,7 @@
 				}
 
 				#grid-games > div {
-					background: black; height:280px
+					background: black; aspect-ratio: 16/9;
 				}
 			</style>
 			<div id="grid-games">

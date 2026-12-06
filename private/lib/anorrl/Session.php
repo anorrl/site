@@ -42,10 +42,10 @@
 		 * @param string $username
 		 * @param string $password
 		 * @param string $confirm_password
-		 * @param string $accesskey
+		 * @param string $application_id
 		 * @return array|string
 		 */
-		public static function register(string $username, string $password, string $confirm_password, string $accesskey): string|array {
+		public static function register(string $username, string $password, string $confirm_password, string $application_id): string|array {
 			$errors = [];
 
 			if(self::isUsernameValid($username)) {
@@ -64,7 +64,7 @@
 				$errors["password"] = "Password must be minimum 7 characters!";
 			}
 
-			if(!self::IsValidKey($accesskey)) {
+			if(!self::IsValidKey($application_id)) {
 				$errors["accesskey"] = "Invalid access key.";
 			}
 
@@ -72,16 +72,14 @@
 				return ["success" => false, "errors" => $errors];
 			}
 
-			// rewrite this stuff to use application system
-			$discordid = self::useAccessKey($accesskey);
 			$hashedpass = password_hash($password, PASSWORD_ARGON2ID);
 			$securitykey = self::generateSecurityKey();
 			
 			if(Database::singleton()->run(
-				"INSERT INTO `users`(`name`, `blurb`, `discord`, `password`, `security`) VALUES (:name,'',:discord,:password,:security);",
+				"INSERT INTO `users`(`name`, `appid`, `password`, `security`) VALUES (:name,:appid,:password,:security);",
 				[
 					":name" => $username,
-					":discord" => $discordid,
+					":appid" => $application_id,
 					":password" => $hashedpass,
 					":security" => $securitykey
 				]
@@ -172,23 +170,9 @@
 		 */
 		static function isValidKey(string $accesskey): bool {
 			return Database::singleton()->run(
-				'SELECT `key` FROM `accesskeys` WHERE `key` = :key',
+				'SELECT `id` FROM `applications` WHERE `id` = :key AND `accepted` = 1',
 				[":key" => $accesskey]
 			)->rowCount() != 0;
-		}
-
-		/**
-		 * Uses the access key provided. Will return the discord user id it was created for.
-		 * @param string $accesskey
-		 * @return string|null
-		 */
-		static function useAccessKey(string $accesskey): string|null {
-			$db = Database::singleton();
-			// yup
-			$discorduid =  $db->run("SELECT `discorduid` FROM `accesskeys` WHERE `key` = :key", [":key" => $accesskey])->fetchObject()->discorduid;
-			/* use key */  $db->run("DELETE FROM `accesskeys` WHERE `key` = :key", [":key" => $accesskey]);
-
-			return $discorduid;
 		}
 
 		/**

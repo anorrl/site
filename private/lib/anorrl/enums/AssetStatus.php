@@ -1,4 +1,5 @@
 <?php
+	namespace anorrl\enums;
 	enum AssetStatus {
 		case PENDING;
 		case ACCEPTED;
@@ -12,8 +13,8 @@
 			};
 		}
 
-		public static function index(int $badge): AssetStatus {
-			return match($badge) {
+		public static function index(int $index): AssetStatus {
+			return match($index) {
 				0 => AssetStatus::PENDING,
 				1 => AssetStatus::ACCEPTED,
 				2 => AssetStatus::REJECTED,

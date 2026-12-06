@@ -17,7 +17,7 @@
 	/**
 	 * Data of the user.
 	 */
-	class User {
+	class User implements IAssetOwner {
 		public int $id;
 		public string $name;
 		public string $blurb;

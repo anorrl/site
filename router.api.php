@@ -78,4 +78,9 @@
 	route("GET", "/develop/asset/[i:id]/get-thumbs",      "/private/api/develop/get-thumbs.php");
 	
 	route("POST", "/api/deploy/upload",      "/private/api/deployer/upload.php");
+
+	route("GET", "/api/admin/applications/",      "/private/api/admin/applications.php", true, true);
+
+	route("POST", "/api/admin/application/[*:id]/accept", "/private/api/admin/application/accept.php", true, true);
+	route("POST", "/api/admin/application/[*:id]/reject", "/private/api/admin/application/reject.php", true, true);
 ?>

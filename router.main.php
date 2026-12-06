@@ -34,6 +34,8 @@
 	route('GET',      '/develop/create_old/', '/private/views/develop/create_old.php');
 	route('GET',      '/develop/create_old',  '/private/views/develop/create_old.php');
 
+	route('GET|POST', '/develop/create/model', '/private/views/develop/create/model.php');
+
 	route('GET|POST', '/develop/create/game', '/private/views/develop/create/game.php');
 	route('GET|POST', '/develop/create/decal', '/private/views/develop/create/decal.php');
 	route('GET|POST', '/develop/create/audio', '/private/views/develop/create/audio.php');
@@ -56,8 +58,13 @@
 
 	route('GET',      '/applications', '/private/views/applications.php', false);
 	route('GET|POST', '/login', '/private/views/login.php', false);
+	route('GET|POST', '/register/[*:id]/', '/private/views/register.php', false);
 
-	route('GET',      '/admin/', '/private/views/admin/index.php', true, true);
+	route('GET',      '/admin/applications/view/[*:id]',  '/private/views/admin/application.php', true, true);
+
+	route('GET',      '/admin/[*:type]',  '/private/views/admin/index.php', true, true);
+	route('GET',      '/admin/',  '/private/views/admin/index.php', true, true);
+	route('GET',      '/admin',  '/private/views/admin/index.php', true, true);
 	
 	route_redirect('GET', '/users/', '/my/home');
 	route_redirect('GET', '/my/',    '/my/home');

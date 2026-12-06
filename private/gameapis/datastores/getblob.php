@@ -2,6 +2,7 @@
 	use anorrl\Place;
 	use anorrl\User;
 	use anorrl\Database;
+	use anorrl\utilities\ClientDetector;
 
 	set_content_type(ARLTYPEXML);
 	function IsValidXML(string $xml): bool {
@@ -70,11 +71,11 @@
 	}
 	
 	//placeid={id}&userid=%d&access={access}
-	if(isset($_GET['placeid']) && isset($_GET['userid']) && isset($_GET['access'])) {
+	if(isset($_GET['placeid']) && isset($_GET['userid'])) {
 		$place = Place::FromID(intval($_GET['placeid']));
 		$user = User::FromID(intval($_GET['userid']));
 
-		if($place != null && $user != null && !$user->isBanned() && CONFIG->asset->key == $_GET['access']) {
+		if($place != null && $user != null && !$user->isBanned() && ClientDetector::HasAccess()) {
 			if(BlobberExists($place, $user)) {
 				if(IsTooManyBlobbers($place, $user)) {
 					Database::singleton()->run(

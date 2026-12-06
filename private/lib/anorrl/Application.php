@@ -5,13 +5,14 @@
 	use anorrl\Database;
 	use anorrl\User;
 	use anorrl\utilities\Utilities;
+	use anorrl\enums\AssetStatus;
 
 	class Application {
 		public string $id;
 		public string $about;
 		public string $profile_url;
 		public string $secret_words;
-		public bool $accepted; /// ApplicationStatus
+		public AssetStatus $status;
 		public \DateTime $date;
 
 
@@ -132,9 +133,11 @@
 			return false;
 		}
 
-		public static function GetRidOfApplication() {
-			if(self::HasApplicationPending())
-				return;
+		public static function GetRidOfApplication(bool $force = false) {
+			if(!$force) {
+				if(self::HasApplicationPending() && self::GetPendingApplication()->status == AssetStatus::PENDING)
+					return;
+			}
 
 			Utilities::RemoveCookie("ANORRLAPPLICATION");
 		}
@@ -146,16 +149,79 @@
 			return self::FromID($_COOKIE['ANORRLAPPLICATION']);
 		}
 
+		public static function GetPendingApplications(int $page = -1, int $limit = -1): array {
+			$sql = "SELECT `id` FROM `applications` WHERE `accepted` = 0";
+			$params = null;
+
+			if($page > 0 && $limit > 0) {
+				$sql = "$sql LIMIT :page, :limit";
+				$params = [
+					":page" => (($page-1)*$limit),
+					":limit" => $limit
+				];
+			}
+
+			$result = [];
+			$rows = Database::singleton()->run($sql, $params)->fetchAll(\PDO::FETCH_OBJ);
+
+			foreach($rows as $row)
+				$result[] = self::FromID($row->id);
+
+			return $result;
+		}
+
+		public static function GetPendingApplicationsCount(): int {
+			return Database::singleton()->run("SELECT `id` FROM `applications` WHERE `accepted` = 0")->rowCount();
+		}
+
 		private function __construct(object $rowdata) {
 			$this->id			= $rowdata->id;
 			$this->about		= $rowdata->about;
 			$this->profile_url  = $rowdata->profile_url;
 			$this->secret_words = $rowdata->secret_words;
-			$this->accepted     = $rowdata->accepted;
+			$this->status		= AssetStatus::index(intval($rowdata->accepted));
 			$this->date			= \DateTime::createFromFormat("Y-m-d H:i:s", $rowdata->date);
+		}
+
+		public function accept(User|null $user = null, string $internal_note = "") {
+			if(!$user || !$user->admin)
+				return;
+
+			Database::singleton()->run("UPDATE `applications` SET `accepted`=:status, `reviewer`=:reviewer, `notes`=:note WHERE `id` = :id",
+			[
+				":id" => $this->id,
+				":status" => AssetStatus::ACCEPTED,
+				":reviewer" => $user->id,
+				":note" => $internal_note
+			]);
+		}
+
+		public function reject(User|null $user = null, string $internal_note = "") {
+			if(!$user || !$user->admin)
+				return;
+
+			Database::singleton()->run("UPDATE `applications` SET `accepted`=:status, `reviewer`=:reviewer, `rejection_notice`=:note WHERE `id` = :id",
+			[
+				":id" => $this->id,
+				":status" => AssetStatus::REJECTED,
+				":reviewer" => $user->id,
+				":note" => $internal_note
+			]);
 		}
 
 		public function getUser(): User|null {
 			return User::FromAppID($this->id);
+		}
+
+		public function getJSON() {
+			return [
+				"id" => $this->id,
+				"info" => $this->about,
+				"profile_url" => $this->profile_url,
+				"words" => $this->secret_words,
+				//"status" => $this->accepted,
+				"date" => $this->date->format("d/m/Y H:i:s A"),
+				"url" => "/admin/applications/view/{$this->id}"
+			];
 		}
 	}

@@ -26,7 +26,7 @@
 			else
 				redirect("/my/home");
 		} else {
-			$_SESSION['login_errors'] = $result["errors"];
+			$_SESSION['login_errors'] = array_pop($result["errors"]);
 			redirect($_SERVER['REQUEST_URI']);
 		}
 	}
@@ -96,10 +96,9 @@
 
 </style>
 <?php if(isset($_SESSION['login_errors'])): ?>
-	<div style="color: red; font-weight: bold; font-size: 20px;">there's errors with the login</div>
-	<pre>
-		<?= print_r($_SESSION['login_errors']) ?>
-	</pre>
+<script>
+	window.alert("<?= $_SESSION['login_errors'] ?>");
+</script>
 <?php endif ?>
 <div id="newfrontpage">
 	<img src="/public/images/logos/main.png" height="200">
@@ -127,7 +126,4 @@
 
 </div>
 <?php $page->loadFooter() ?>
-<?php
-	unset($_SESSION['signup_errors']);
-	unset($_SESSION['login_errors']);
-?>
+<?php unset($_SESSION['login_errors']); ?>

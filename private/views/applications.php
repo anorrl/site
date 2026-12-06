@@ -1,4 +1,5 @@
 <?php
+	use anorrl\enums\AssetStatus;
 	use anorrl\Page;
 	use anorrl\Application;
 
@@ -11,31 +12,44 @@
 		Application::GetRidOfApplication();
 		redirect("/");
 	}
-
-	if($application->accepted)
-		redirect("/register");
+	
+	if($application->status == AssetStatus::ACCEPTED)
+		redirect("/register/{$application->id}/");
 
 	$page = new Page("Applications");
 
 	$page->loadHeader();
 ?>
-<div class="box">
-	hi this is still work in progres if you somehow sent one then wtf<br><br>
-	I JUST ADDED IT.
+<style>
+	.box.input {
+		width: 922px;
+		font-family: monospace;
+		white-space: pre;
+	}
+</style>
+
+<h2 class="page-title">.application</h2>
+<div class="box" style="padding: 15px;font-family: 'Fira Mono';">
+	<h2 style="margin-bottom:2px;margin-top:2px;">You have an application pending!</h2>
+	<div style="font-style: italic">You should wait on an admin to moderate it...</div>
+	<div style="font-style: italic; font-size: 10px; margin-top:5px;color:#ccc;">submitted on: <?= $application->date->format("d/m/Y H:i:s A") ?></div>
 </div>
-<div class="box">
-	<h2>You have an application pending!</h2>
-	<div>You should wait on an admin to moderate it...</div>
-</div>
-<div class="box">
-	<h3>Your form....</h3>
-	<hr>
-	<div>.info</div>
-	<div style="white-space: pre"><?= $application->about ?></div>
-	<div>.profile_url</div>
-	<div style="white-space: pre"><?= $application->profile_url ?></div>
-	<div>.words</div>
-	<div style="white-space: pre"><?= $application->secret_words ?></div>
+<div class="box" style="padding: 15px;margin-top:5px;">
+	<div class="info-bit">
+		<h3 style="margin: 5px 0px;">.info</h3>
+		<hr>
+		<div class="box input"><?= $application->about ?></div>
+	</div>
+	<div class="info-bit">
+		<h3 style="margin: 5px 0px;">.profile_url</h3>
+		<hr>
+		<div class="box input"><?= $application->profile_url ?></div>
+	</div>
+	<div class="info-bit">
+		<h3 style="margin: 5px 0px;">.secret_words</h3>
+		<hr>
+		<div class="box input"><?= $application->secret_words ?></div>
+	</div>
 </div>
 <?php
 	$page->loadFooter();
