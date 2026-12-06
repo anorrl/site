@@ -95,13 +95,13 @@
 								<tbody>
 									<tr>
 										<td>
-											<a href="/my/trade-requests" title="Your incoming requests"><img src="/public/images/icons/messages.png">10K</a>
+											<a href="/my/trade-requests" title="Your incoming requests"><img src="/public/images/icons/messages.png">0</a>
 										</td>
 										<td>
-											<a href="/my/friends" title="Your friends"><img src="/public/images/icons/friends.png">10K</a>
+											<a href="/my/friends" title="Your friends"><img src="/public/images/icons/friends.png"><?= SESSION->user->getPendingFriendRequestsCount() ?></a>
 										</td>
 										<td>
-											<a href="/my/balance" title="Your balance"><img src="/public/images/icons/traffic_cone.png">10K</a>
+											<a href="/my/balance" title="Your balance"><img src="/public/images/icons/traffic_cone.png">0</a>
 										</td>
 									</tr>
 								</tbody>

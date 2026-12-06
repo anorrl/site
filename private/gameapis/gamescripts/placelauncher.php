@@ -121,7 +121,10 @@
 
 				if(!$place)
 					errorOut(1);
-				
+
+				if(!$place->canVisit($user))
+					errorOut(1);
+
 				if($user->isInAGame()) {
 					$active_server = $user->getActiveGame();
 					if($active_server)
@@ -140,6 +143,9 @@
 				$server = GameServer::Get($_GET['serverId']);
 
 				if(!$server)
+					errorOut(1);
+
+				if(!$server->place->canVisit($user))
 					errorOut(1);
 
 				if($user->isInAGame()) {
@@ -179,6 +185,9 @@
 			$user = SESSION ? SESSION->user : null;
 
 			if(!$place || !$user || $place && $place->creator->isBanned() || $user && $user->isBanned())
+				errorOut(1);
+
+			if(!$place->canVisit($user))
 				errorOut(1);
 
 			if($user->isInAGame(true)) {

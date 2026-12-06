@@ -69,14 +69,14 @@
 				
 			}
 
-			$status = $friendo->isOnline() ? "Online" : "Offline";
+			$status = $friendo->isOnline() ? "online" : "offline";
 			
 			echo <<<EOT
 			<td>
 				<div class="Friend">
 					<a href="{$friendo->getURL()}" title="{$friendo->name}" target="_blank">
 						<img src="{$friendo->getThumbsUrl(100)}">
-						<span><img src="/public/images/OnlineStatusIndicator_Is$status.png"> {$friendo->name}</span>
+						<span><img src="/public/images/icons/status/$status.png"> {$friendo->name}</span>
 					</a>
 					$controlPanel
 				</div>

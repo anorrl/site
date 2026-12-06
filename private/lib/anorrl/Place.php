@@ -164,6 +164,27 @@
 			return "/games/{$this->id}/{$this->getURLTitle()}";
 		}
 
+		function canVisit(User|null $user = null) {
+			if($user && ($user->admin || $user->id == $this->creator->id))
+				return true;
+
+			if($this->creator instanceof User && $this->creator->isBanned())
+				return false;
+
+			if($this->access != Access::EVERYONE && !$user)
+				return false;
+
+			if($user->isBanned())
+				return false;
+
+			//if(!Universe::FromID($this->universe)->isCloudEditor($user))
+			//	return false;
+			if($this->access == Access::FRIENDS && !$user->isFriendsWith($this->creator))
+				return false;
+
+			return true;
+		}
+
 		function updateVisitCount() {
 			$db = Database::singleton();
 

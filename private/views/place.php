@@ -64,6 +64,9 @@
 			unset($_SESSION['ANORRL$Asset$ID']);
 	}
 
+	if(!$place->canVisit(ARLAUTH ? SESSION->user: null))
+		redirect("/my/stuff");
+
 	$place_short_name = null;
 	if(strlen($place->name) > 35 ) {
 		$place_short_name = trim(substr($place->name, 0, 35)). "...";

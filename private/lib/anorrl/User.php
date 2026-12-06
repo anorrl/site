@@ -1129,6 +1129,9 @@
 		}
 
 		function isFriendsWith(User $user): bool {
+			if($user->id == $this->id)
+				return true;
+			
 			return Database::singleton()->run(
 				"SELECT * FROM `friends` WHERE ((`reciever` = :this AND `sender` = :other) OR (`sender` = :this AND `reciever` = :other)) AND `status` = 1;",
 				[

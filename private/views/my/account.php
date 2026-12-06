@@ -122,7 +122,7 @@
 		</div>
 		<?php endif ?>
 		<form class="box" style="padding: 10px;margin-top: 5px;">
-			<input name="ANORRL$Update$Profile$BGM" style="text-align: center" class="box input" value="<?= $plicon ? $plicon->id : "" ?>">
+			<input name="ANORRL$Update$Profile$PLIcon" style="text-align: center" class="box input" value="<?= $plicon ? $plicon->id : "" ?>">
 			<input class="button" type="submit" value="update">
 		</form>
 	</div>
