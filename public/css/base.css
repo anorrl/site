@@ -313,6 +313,9 @@ body[data-nightbg="true"] #body {
 .box.assetholder #name {
 	margin: 5px 0px;
 	margin-bottom: 3px;
+	width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 /* image container */
 .box.assetholder #img-container {

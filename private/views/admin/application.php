@@ -19,7 +19,9 @@
 	.box.input {
 		width: 922px;
 		font-family: monospace;
-		white-space: pre;
+		*white-space: pre;
+		word-break: break-word;
+		overflow-wrap: anywhere;
 	}
 
 	.info-bit {

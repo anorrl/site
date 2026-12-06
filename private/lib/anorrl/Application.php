@@ -150,7 +150,7 @@
 		}
 
 		public static function GetPendingApplications(int $page = -1, int $limit = -1): array {
-			$sql = "SELECT `id` FROM `applications` WHERE `accepted` = 0";
+			$sql = "SELECT `id` FROM `applications` WHERE `accepted` = 0 ORDER BY `date` DESC";
 			$params = null;
 
 			if($page > 0 && $limit > 0) {

@@ -135,7 +135,7 @@
 		background-size: 100%;
 	}
 
-	#autoplay-warning {
+	#autoplay-warning, #warning {
 		position: fixed;
 		background: black;
 		padding: 10px;
@@ -193,12 +193,16 @@
 
 <div id="newfrontpagev2">
 	<section style="background-image:url('/public/images/frontpage/operator.gif');height: 820px;">
+		<div id="warning">
+			<h2>images are placeholders.</h2>
+		</div>
 		<div class="container">
 			<div style="display:none" id="autoplay-warning">
 				Hey did you know there's music playing right now?
 				<br>
 				No? Well seems like you have AUTOPLAY off!
 			</div>
+
 			<div id="sec1-flex">
 				<div style="flex: 1">
 					<img src="/public/images/logos/main.png" height="300">

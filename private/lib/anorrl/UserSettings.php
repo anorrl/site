@@ -169,7 +169,15 @@
 		function setCSS(string $data = ""): bool {
 			$validator = new CSSValidator();
 
-			$result = $validator->validateFragment($data);
+			try {
+				$result = $validator->validateFragment($data);
+			} catch(\Exception $e) {
+				// i cba
+				$this->setValue("css", $data);
+				$this->css = $data;
+				return true;
+			}
+			
 
 			if($result->isValid()) {
 

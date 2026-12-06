@@ -235,7 +235,7 @@
 					<div id="src" style="display: none">
 						<h4 style="margin-bottom: 5px;margin-top: 5px;margin-left: 5px;">viewing <?= $user->name ?>'s markdown!</h4>
 						<hr>
-						<code class="box input" style="width: 582px;max-height:200px;display: block;white-space: pre;overflow: auto;"><?= $user->blurb ?></code>
+						<code class="box input" style="width: <?= $bgm ? "582px" :"auto" ?>;max-height:200px;display: block;white-space: pre;overflow: auto;"><?= $user->blurb ?></code>
 					</div>
 				<?php endif ?>
 			</div>

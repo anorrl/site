@@ -73,6 +73,12 @@
 					"reason" => "Destination is null!"
 				];
 
+			if($parent instanceof Asset && !$parent->comments_enabled)
+				return [
+					"success" => false,
+					"reason" => "Comments are disabled on this asset!"
+				];
+
 			$parent_id = "a!".$parent->id;
 			if($parent instanceof User) {
 				$parent_id = "u!".$parent->id;
