@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Sep 20, 2026 at 04:47 PM
--- Server version: 12.3.3-MariaDB
--- PHP Version: 8.5.10
+-- Generation Time: Dec 08, 2026 at 05:29 AM
+-- Server version: 10.11.16-MariaDB-log
+-- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,19 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `anorrldb`
 --
-CREATE DATABASE IF NOT EXISTS `anorrldb` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS `anorrldb` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci;
 USE `anorrldb`;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `accesskeys`
---
-
-CREATE TABLE `accesskeys` (
-  `key` varchar(50) NOT NULL,
-  `discorduid` varchar(256) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -95,12 +84,31 @@ CREATE TABLE `aliases` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `applications`
+--
+
+CREATE TABLE `applications` (
+  `id` varchar(20) NOT NULL,
+  `about` text NOT NULL,
+  `profile_url` text NOT NULL,
+  `secret_words` text NOT NULL,
+  `accepted` int(1) NOT NULL DEFAULT 0,
+  `rejection_notice` text DEFAULT NULL,
+  `reviewer` int(11) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `assets`
 --
 
 CREATE TABLE `assets` (
   `id` int(11) NOT NULL,
   `creator` int(11) NOT NULL,
+  `creator_type` int(1) NOT NULL DEFAULT 0 COMMENT '0 = user\r\n1 = group',
   `type` int(11) NOT NULL,
   `name` varchar(110) NOT NULL,
   `description` text NOT NULL,
@@ -195,6 +203,23 @@ CREATE TABLE `datastores` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `deployhistory`
+--
+
+CREATE TABLE `deployhistory` (
+  `id` int(11) NOT NULL,
+  `hash` text NOT NULL,
+  `full_hash` text NOT NULL,
+  `version` varchar(25) NOT NULL,
+  `type` int(1) NOT NULL,
+  `uploader` text NOT NULL,
+  `complete` int(1) NOT NULL DEFAULT 0,
+  `date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `favourites`
 --
 
@@ -279,13 +304,27 @@ CREATE TABLE `places` (
   `copylocked` int(11) NOT NULL DEFAULT 1,
   `serversize` int(11) NOT NULL DEFAULT 12,
   `visit_count` int(11) NOT NULL DEFAULT 0,
-  `weekly_visits` int(11) NOT NULL,
+  `weekly_visits` int(11) NOT NULL DEFAULT 0,
   `currently_playing_count` int(11) NOT NULL DEFAULT 0,
   `gears_allowed` int(1) NOT NULL DEFAULT 10,
   `chat_option` int(1) NOT NULL DEFAULT 2,
   `genre` int(2) NOT NULL DEFAULT 0,
+  `access` int(1) NOT NULL DEFAULT 0,
   `ratings` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `previous_usernames`
+--
+
+CREATE TABLE `previous_usernames` (
+  `id` int(11) NOT NULL,
+  `user` int(11) NOT NULL,
+  `name` varchar(20) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 -- --------------------------------------------------------
 
@@ -374,8 +413,6 @@ CREATE TABLE `universes` (
   `id` int(11) NOT NULL,
   `starting_place` int(11) NOT NULL,
   `creator` int(11) NOT NULL,
-  `public` int(11) NOT NULL DEFAULT 1,
-  `original` int(11) NOT NULL DEFAULT 1,
   `teamcreate` int(11) NOT NULL DEFAULT 0,
   `active` int(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -389,7 +426,8 @@ CREATE TABLE `universes` (
 CREATE TABLE `users` (
   `id` int(10) NOT NULL,
   `name` varchar(20) NOT NULL,
-  `blurb` varchar(1000) NOT NULL,
+  `blurb` varchar(1000) DEFAULT '## this my anorrl profile!',
+  `pronouns` varchar(25) NOT NULL DEFAULT 'they/them',
   `password` varchar(256) NOT NULL,
   `security` varchar(255) NOT NULL,
   `appid` varchar(20) NOT NULL DEFAULT '',
@@ -398,7 +436,7 @@ CREATE TABLE `users` (
   `has_pfp_set` int(1) NOT NULL DEFAULT 0,
   `has_banner_set` int(1) NOT NULL DEFAULT 0,
   `last_banner_time` timestamp NOT NULL DEFAULT current_timestamp(),
-  `currentappearancemd5` varchar(255) NOT NULL DEFAULT 'e729ef49ab16651b0826febda215862b',
+  `currentappearancemd5` varchar(255) NOT NULL DEFAULT '12f9c1719e983804009ebb4bbd9e4855',
   `online` int(1) NOT NULL DEFAULT 0,
   `joindate` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -415,10 +453,12 @@ CREATE TABLE `users_settings` (
   `headshots` int(1) NOT NULL DEFAULT 1,
   `nightbg` int(1) NOT NULL DEFAULT 0,
   `bgm` int(11) NOT NULL DEFAULT -1,
-  `css` text NOT NULL DEFAULT '',
   `profilemusic` int(1) NOT NULL DEFAULT 1,
   `accessibility` int(1) NOT NULL DEFAULT 0,
   `plicon` int(11) DEFAULT 0,
+  `css` text NOT NULL DEFAULT '',
+  `current_profile_hash` varchar(50) DEFAULT NULL,
+  `current_banner_hash` varchar(50) DEFAULT NULL,
   `last_username_change` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -437,12 +477,6 @@ CREATE TABLE `visits` (
 --
 -- Indexes for dumped tables
 --
-
---
--- Indexes for table `accesskeys`
---
-ALTER TABLE `accesskeys`
-  ADD PRIMARY KEY (`key`);
 
 --
 -- Indexes for table `active_players`
@@ -466,6 +500,12 @@ ALTER TABLE `activity`
 -- Indexes for table `aliases`
 --
 ALTER TABLE `aliases`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `applications`
+--
+ALTER TABLE `applications`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -505,9 +545,21 @@ ALTER TABLE `datastores`
   ADD PRIMARY KEY (`dkey`(100));
 
 --
+-- Indexes for table `deployhistory`
+--
+ALTER TABLE `deployhistory`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `places`
 --
 ALTER TABLE `places`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `previous_usernames`
+--
+ALTER TABLE `previous_usernames`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -590,6 +642,18 @@ ALTER TABLE `asset_versions`
 -- AUTO_INCREMENT for table `cloudeditors`
 --
 ALTER TABLE `cloudeditors`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `deployhistory`
+--
+ALTER TABLE `deployhistory`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `previous_usernames`
+--
+ALTER TABLE `previous_usernames`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
