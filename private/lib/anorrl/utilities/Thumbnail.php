@@ -22,7 +22,7 @@
 				return get_user_render_path($hash, ARLRENDER3D);
 			}
 
-			return get_path_file("{$service}/3d/{$hash}.json");
+			return get_path_file("{$service}/thumbs/3d/{$hash}.json");
 		}
 
 		public static function Generate3D(User|Asset $item) {
@@ -72,7 +72,7 @@
 			if(!self::Exists($hash, $user))
 				return null;
 
-			$json = json_decode((file_get_contents(self::GetPath($hash, $user ? "renders" : "assets"))), true, 1024);
+			$json = json_decode(file_get_contents(self::GetPath($hash, $user ? "renders" : "assets")), true, 1024);
 
 			//if(!$json)
 				//unlink(self::GetPath($hash, $user ? "renders" : "assets")); // scary

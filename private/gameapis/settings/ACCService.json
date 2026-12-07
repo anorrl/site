@@ -1,5 +1,5 @@
 {
-    "FFlagDebugLocalACCServerConnection": "True",
+    "FFlagDebugLocalACCServerConnection": "False",
 	"FFlagACCSupportCloudEdit": "True",
 	"FFlagEnableModuleScriptLoadingOnACC": "False",
 	"FFlagFindRightGripAttachment": "False",

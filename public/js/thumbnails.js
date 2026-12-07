@@ -29,10 +29,12 @@ ANORRL.Thumbnails = {
 
 		$(".thumbnail-holder button").attr("data-3d", true);
 
-		$(".thumbnail-holder > img").css("display", "none");
+		$(".thumbnail-holder img").css("display", "none");
 		$(".thumbnail-span").css("display", "block");
 
-		$(".thumbnail-span").load3DThumbnail("avatar", function(canvas) {
+		var get_type = $(".thumbnail-span").data("3d-url").includes("avatar") ? "avatar" : "asset";
+
+		$(".thumbnail-span").load3DThumbnail(get_type, function(canvas) {
 			console.log("3D: complete!");
 		}, function() {
 			console.log("3D: I dont like you");
@@ -48,7 +50,7 @@ ANORRL.Thumbnails = {
 
 		$(".thumbnail-holder button").attr("data-3d", false);
 
-		$(".thumbnail-holder > img").css("display", "inline");
+		$(".thumbnail-holder img").css("display", "inline");
 		$(".thumbnail-span").css("display", "none");
 
 		$(".thumbnail-span canvas").remove();

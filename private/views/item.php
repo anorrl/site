@@ -20,6 +20,10 @@
 	$is_editable = false;
 
 	if($asset != null) {
+		if($asset->type == AssetType::PLACE) {
+			$new_asset = Place::FromID($id);
+			redirect($new_asset ? $new_asset->getURL() : "/my/stuff");
+		}
 		
 		if($asset->getURLTitle() != $name) {
 			redirect($asset->getURL());
@@ -65,7 +69,6 @@
 	$page->addStylesheet("/css/comments.css");
 	$page->addStylesheet("/css/thumbnail.css");
 	$page->addScript("/js/comments.js");
-	$page->addScript("/js/thumbnails.js");
 	$page->addValue("asset", $asset->id);
 	$asset->loadEmbed($page);
 	

@@ -60,10 +60,16 @@
 	route("POST", "/universes/[i:id]/shutdown", "/private/api/universes/shutdown.php");
 	route("POST", "/place/[i:id]/shutdown",     "/private/api/gameservers/shutdown.php");
 
-	route("POST", "/server/[*:jobID]/renewlease",           "/private/api/gameservers/renewlease.php");
+	route("POST", "/server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
 	route("POST", "/server/[*:jobID]/close",                "/private/api/gameservers/close.php");
 	route("POST", "/server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
 	route("POST", "/server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
+
+	// todo: fix this shit
+	route("POST", "//server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
+	route("POST", "//server/[*:jobID]/close",                "/private/api/gameservers/close.php");
+	route("POST", "//server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
+	route("POST", "//server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
 
 	route("POST", "/develop/[i:id]/configure/settings",   "/private/api/develop/configure/settings.php");
 	route("POST", "/develop/[i:id]/configure/place",      "/private/api/develop/configure/place.php");
@@ -74,6 +80,7 @@
 	route("POST", "/develop/publish/game",      "/private/api/develop/publish/game.php");
 	route("POST", "/develop/publish/decal",      "/private/api/develop/publish/decal.php");
 	route("POST", "/develop/publish/audio",      "/private/api/develop/publish/audio.php");
+	route("POST", "/develop/publish/mesh",      "/private/api/develop/publish/mesh.php");
 
 	route("GET", "/develop/asset/[i:id]/get-thumbs",      "/private/api/develop/get-thumbs.php");
 	

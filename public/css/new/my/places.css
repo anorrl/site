@@ -109,7 +109,7 @@ a:hover, a[selected] {
 	background: #333;
 }
 
-.Place img {
+.Place img#thumbnail {
 	width: 228px;
 	height: 128px;
 	border: 2px solid black;

@@ -43,11 +43,13 @@
 
 	if($asset != null) {
 		$version = isset($_GET['version']) ? intval($_GET['version']) : -1;
-		if($asset->type != AssetType::AUDIO || !$enable_wrapper) {
+		if(!AssetTypeUtils::IsWrappable($asset->type)|| !$enable_wrapper) {
 			$contents = $asset->getFileContents($version);
 		} else {
 			if($asset->type == AssetType::AUDIO)
 				$contents = AssetTypeUtils::GenerateSoundRBXM($asset->id, $asset->name);
+			if($asset->type == AssetType::MESH)
+				$contents = AssetTypeUtils::GenerateMeshRBXM($asset->id);
 		}
 
 		if($contents != null) {

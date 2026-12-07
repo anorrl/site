@@ -74,7 +74,7 @@
 				]
 			);
 			
-			return self::Get($id);
+			return self::Get($id, $teamcreate);
 		}
 
 		function __construct(Object $rowdata) {
@@ -89,7 +89,7 @@
 
 			if(
 				!$this->place ||
-				($this->place && $this->place->creator->isBanned())
+				($this->place && ($this->place->creator instanceof User && $this->place->creator->isBanned()))
 			)
 				$this->destroy();
 		}

@@ -68,9 +68,8 @@
 			return true;
 		}
 
-		// TODO: implement
 		private static function IsOBJModel(string $data): bool {
-			return false;
+			return OBJConverter::isValidOBJ($data);
 		}
 
 		public static function IsValidMesh(string $data): bool {
@@ -764,6 +763,9 @@
 
 								return $result;
 							} else if($type == AssetType::MESH) {
+								if(self::IsOBJModel($data))
+									$data = OBJConverter::convertToRBXMeshV1($data);
+								
 								if(!self::IsValidMesh($data)) {
 									return INVALIDFILE;
 								}
@@ -779,11 +781,8 @@
 
 								$result = self::CommitAsset($data, $passed_type, $name, $description, $public, $on_sale, $comments_enabled, $user);
 
-								if($result['success']) {
-									if(AssetTypeUtils::IsRenderable($type)) {
-										self::ExecuteRender($result['id'], $type, $data);
-									}
-								}
+								if($result['success'] && AssetTypeUtils::IsRenderable($type))
+									self::ExecuteRender($result['id'], $type, $data);
 
 								return $result;
 

@@ -47,6 +47,9 @@
 		elseif($type == "FreeAudio") {
 			$assets = AssetUtils::GetFiltered($filter, AssetType::AUDIO, $query, $page, $resultSize);
 		}
+		elseif($type == "FreeMeshes") {
+			$assets = AssetUtils::GetFiltered($filter, AssetType::MESH, $query, $page, $resultSize);
+		}
 
 		foreach($assets as $asset) {
 			if($asset instanceof anorrl\Asset) {

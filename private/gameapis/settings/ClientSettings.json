@@ -1,7 +1,7 @@
 {
 	"FFlagSetCoreMoveChat": "True",
 	"FFlagDebugSSAOForce": "True",
-	"FFlagDebugLocalACCServerConnection": "True",
+	"FFlagDebugLocalACCServerConnection": "False",
 	"FFlagUseOldPhysicsForFunny": "False",
 	"DFFlagEnableRetinaOnTypesetters": "True",
 	"DFFlagJobCyclicExecutiveRendering": "False",
@@ -97,7 +97,7 @@
 	"FFlagStudioUpdateSAResultsInUIThread": "True",
 	"FFlagSurfaceLightEnabled": "True",
 	"FFlagTaskSchedulerCyclicExecutive": "True",
-	"FFlagTeamCreateCheckInvalidUniverse": "True",
+	"FFlagTeamCreateCheckInvalidUniverse": "False",
 	"FFlagTeamCreateEnableCompleterFix": "True",
 	"FFlagTeamCreateOptimizeRemoteSelection": "True",
 	"FFlagTweenCallbacksDuringRenderStep": "True",
@@ -113,7 +113,7 @@
 	"FFlagWindowsInferredCrashReporting": "True",
 	
 	"DFFlagUseProtocolCompatibilityCheck": "True",
-	"DFFlagEnableDiscordRPC": "False",
+	"DFFlagEnableDiscordRPC": "True",
 	"DFFlagAccessoriesAndAttachments": "True",
 	"DFFlagAllowHideHudShortcut": "True",
 	"DFFlagAnimationAllowProdUrls": "True",

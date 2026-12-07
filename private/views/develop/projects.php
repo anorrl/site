@@ -8,7 +8,7 @@
 	$user = SESSION->user;
 
 	$isclient = ClientDetector::IsAClient();
-	if(!$isclient)
+	if(!$isclient && false)
 		die("Hey something isn't right here... You sure you're using the studio?");
 
 	$universe = null;
@@ -172,7 +172,7 @@
 					echo <<<EOT
 					<div class="Place" data-place-id="{$place->id}" title="{$place_name}">
 						<a href="#">
-							<img src="{$place->getThumbsUrl(229, 132)}">
+							<img id="thumbnail" src="{$place->getThumbsUrl(229, 132)}">
 							<div id="Name">{$place_name}</div>
 							<div id="LastEdited">Last edited: {$place_timeago}</div>
 						</a>
@@ -205,7 +205,7 @@
 						echo <<<EOT
 						<div class="Place" {$universeplace} title="{$place->name}">
 							<a href="#">
-								<img src="{$place->getThumbsUrl(229, 132)}">
+								<img id="thumbnail" src="{$place->getThumbsUrl(229, 132)}">
 								<div id="Name">{$place->name}</div>
 								<div id="LastEdited">Last edited: {$place_timeago}</div>
 							</a>
@@ -217,19 +217,19 @@
 						<div class="Place" {$universeplace} title="{$place->name}">
 							<a href="#">
 								<div style="position: relative;">
-									<img src="{$place->getThumbsUrl(229, 132)}">
+									<img id="thumbnail" src="{$place->getThumbsUrl(229, 132)}">
 						EOT;
 
 						if($universe->teamcreate) {
 							if(count($universe->getAllPlaces()) == 1) {
 								echo <<<EOT
-											<img src="/public/images/icons/cloud.png" style="border: none;height: 32px;position: absolute;right: 12px;">
+											<img src="/public/images/icons/cloud.png" style="border: none;height: 32px;position: absolute;right: 12px;top: 0px;">
 								EOT;
 							}
 							else {
 								echo <<<EOT
-											<img src="/public/images/icons/world.png" style="border: none;height: 32px;position: absolute;right: 12px;">
-											<img src="/public/images/icons/cloud.png" style="border: none;height: 32px;position: absolute;right: 46px;">
+											<img src="/public/images/icons/world.png" style="border: none;height: 32px;position: absolute;right: 12px;top: 0px;">
+											<img src="/public/images/icons/cloud.png" style="border: none;height: 32px;position: absolute;right: 46px;top: 0px;">
 								EOT;
 							}
 							
@@ -262,7 +262,7 @@
 					echo <<<EOT
 					<div class="Place" data-place-id="{$place->id}">
 						<a href="#">
-							<img src="{$place->getThumbsUrl(229, 132)}">
+							<img id="thumbnail" src="{$place->getThumbsUrl(229, 132)}">
 							<div id="Name">{$place->name}</div>
 							<div id="LastEdited">Last edited: {$place_timeago}</div>
 						</a>
@@ -280,7 +280,7 @@
 					<td>
 						<div class="Place" data-place-id="$filepath">
 							<a href="#">
-								<img src="/public/images/rejected.png">
+								<img id="thumbnail" src="/public/images/rejected.png">
 								<div id="Name">$filename</div>
 							</a>
 						</div>

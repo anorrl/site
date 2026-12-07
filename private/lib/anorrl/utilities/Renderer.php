@@ -50,7 +50,7 @@
 		public static function RenderModel(int $id = 0, bool $is3D = false) {
 			return self::DoRender(
 				"model", [
-					"https://".\CONFIG->domain."/asset/?id={$id}",
+					"https://".\CONFIG->domain."/asset/?id={$id}&insert",
 					$is3D ? "OBJ" : "PNG",
 					420, 420,
 					// todo: add script/todo icon

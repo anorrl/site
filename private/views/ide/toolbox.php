@@ -66,10 +66,12 @@
 			ClientToolbox.Resources = {
 				//<sl:translate>
 				audio: "Audio",
+				meshes: "Meshes",
 				models: "Models",
 				recentModels: "Recent models",
 				recentDecals: "Recent decals",
 				myAudio: "My Audio",
+				myMeshes: "My Meshes",
 				myModels: "My Models",
 				myDecals: "My Decals",
 				decals: "Decals",

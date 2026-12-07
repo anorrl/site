@@ -28,6 +28,8 @@
 			$result[0]['TotalNumberOfResults'] = count(AssetUtils::Get(AssetType::DECAL, $query));
         } elseif($type == "FreeAudio") {
 			$result[0]['TotalNumberOfResults'] = count(AssetUtils::Get(AssetType::AUDIO, $query));
+        } elseif($type == "FreeMeshes") {
+			$result[0]['TotalNumberOfResults'] = count(AssetUtils::Get(AssetType::MESH, $query));
         }
 		
 	}

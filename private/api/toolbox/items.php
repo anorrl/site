@@ -45,6 +45,11 @@
 			$assets = AssetUtils::Get(AssetType::AUDIO, $_GET['keyword']);
 			$validresponse = true;
 		}
+		else if($_GET['category'] == "FreeMeshes") {
+			$paged_assets = AssetUtils::Get(AssetType::MESH, $_GET['keyword'], intval($_GET['page']), intval($_GET['num']));
+			$assets = AssetUtils::Get(AssetType::MESH, $_GET['keyword']);
+			$validresponse = true;
+		}
 
 		if($validresponse) {
 			foreach($paged_assets as $asset) {

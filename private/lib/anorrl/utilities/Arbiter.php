@@ -51,10 +51,10 @@
 			if ($response === false)
 				return null;
 
-			$json = json_decode($response, false);
+			$json = json_decode($response);
 
-			if ($json && isset($json->message)) {
-				if($json->message == "Service Unavailable")
+			if ($json && (isset($json->message) || isset($json->jobId))) {
+				if(isset($json->message) && $json->message == "Service Unavailable")
 					return null;
 				
 				return $json;
@@ -71,7 +71,7 @@
 
 			$place = Place::FromID(intval($job->placeId));
 
-			if(!$place || ($place && $place->creator->isBanned()))
+			if(!$place || ($place && ($place->creator instanceof User && $place->creator->isBanned())))
 				return null;
 			
 			/*

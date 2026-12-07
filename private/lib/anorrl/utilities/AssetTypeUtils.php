@@ -115,6 +115,14 @@
 			};
 		}
 
+		public static function IsWrappable(AssetType $type): bool {
+			return match($type) {
+				AssetType::MESH 	 => true,
+				AssetType::AUDIO	 => true,
+				default => false // just return self
+			};
+		}
+
 		private static function GetTemplate(string $filename): string {
 			$file = file_get_contents(get_path_sitefile("private/templates/assets/$filename.arlm"));
 			$file = self::Replace("domain", \CONFIG->domain, $file);
@@ -150,6 +158,10 @@
 
 		public static function GeneratePantsRBXM(int $id): string {
 			return self::Replace("assetid", $id, self::GetTemplate("pants"));
+		}
+
+		public static function GenerateMeshRBXM(int $id): string {
+			return self::Replace("assetid", $id, self::GetTemplate("mesh"));
 		}
 
 		public static function GenerateCharacterMeshRBXM(int $id, AssetType $type): string {

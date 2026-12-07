@@ -67,12 +67,11 @@
 			
 			$this->playerid = $rowdata->playerid;
 			$this->serverid = $rowdata->serverid;
-			
-			$this->player = User::FromID($this->playerid);
-			$this->server = GameServer::Get($this->serverid);
-
 			$this->in_game = boolval($rowdata->status);
 			$this->teamcreate = boolval($rowdata->teamcreate);
+			
+			$this->player = User::FromID($this->playerid);
+			$this->server = GameServer::Get($this->serverid, $this->teamcreate);
 
 			if(
 				!$this->player ||

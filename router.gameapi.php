@@ -1,6 +1,6 @@
 <?php
 	// studio
-	route('GET',      '/develop/projects', '/private/views/develop/projects.php', '/develop/login');
+	route('GET',      '/develop/projects', '/private/views/develop/projects.php', '/login');
 	route('GET|POST', '/ide/publish', '/private/views/develop/projects.php');
 
 	// game apis

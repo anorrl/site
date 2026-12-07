@@ -143,6 +143,7 @@ function makeAssetVoteable(n) {
 						  i.push({ ID: "RecentDecals", Name: ClientToolbox.Resources.recentDecals })),
 					  i.push({ ID: "getmymodels", Name: ClientToolbox.Resources.myModels }),
 					  i.push({ ID: "getmyaudio", Name: ClientToolbox.Resources.myAudio }),
+					  i.push({ ID: "getmymeshes", Name: ClientToolbox.Resources.myMeshes }),
 					  ClientToolbox.IsDecalCreationEnabled &&
 						  i.push({ ID: "getmydecals", Name: ClientToolbox.Resources.myDecals }),
 					  ClientToolbox.PopulateDropDownList(i, !1),
@@ -162,12 +163,14 @@ function makeAssetVoteable(n) {
 				  (t = []),
 				  t.push(
 					  { ID: "FreeAudio", Name: ClientToolbox.Resources.audio },
+					  { ID: "FreeMeshes", Name: ClientToolbox.Resources.meshes },
 					  { ID: "FreeModels", Name: ClientToolbox.Resources.models },
 					  { ID: "FreeDecals", Name: ClientToolbox.Resources.decals }
 				  ),
 				  ClientToolbox.IsUserAuthenticated
 					  ? (t.push({ ID: "getmymodels", Name: ClientToolbox.Resources.myModels }),
 					    t.push({ ID: "getmyaudio", Name: ClientToolbox.Resources.myAudio }),
+					    t.push({ ID: "getmymeshes", Name: ClientToolbox.Resources.myMeshes }),
 						ClientToolbox.IsDecalCreationEnabled &&
 							t.push({ ID: "getmydecals", Name: ClientToolbox.Resources.myDecals }),
 						ClientToolbox.PopulateSearchDropdownList(t, !0))
@@ -254,7 +257,7 @@ function makeAssetVoteable(n) {
 		});
 	}),
 	(ClientToolbox.GetSetInfo = function (n) {
-		if (($("#ResultStatus").hide(), n == "getmydecals" || n == "getmymodels" || n == "getmyaudio")) {
+		if (($("#ResultStatus").hide(), n == "getmydecals" || n == "getmymodels" || n == "getmyaudio" || n == "getmymeshes")) {
 			n == "getmydecals" && ClientToolbox.IsUserAuthenticated
 				? (n = 6)
 				: n == "getmymodels" && ClientToolbox.IsUserAuthenticated && (n = 7);
@@ -272,7 +275,7 @@ function makeAssetVoteable(n) {
 		} else
 			n == "RecentModels" || n == "RecentDecals"
 				? ((ClientToolbox.TotalNumberOfItemsInCurrentSet = 20), ClientToolbox.UpdatePaging())
-				: n == "FreeDecals" || n == "FreeModels" || n == "FreeAudio"
+				: n == "FreeDecals" || n == "FreeModels" || n == "FreeAudio" || n == "FreeMeshes"
 				  ? $.getJSON(
 						"/IDE/Toolbox/GetTotalNumberOfResults?keyword=" +
 							(typeof ClientToolbox.SearchString == "undefined" ? "" : ClientToolbox.SearchString) +
@@ -365,7 +368,7 @@ function makeAssetVoteable(n) {
 						  $("#ToolboxItems").html(ClientToolbox.Resources.errorData);
 					  },
 				  })
-				: n == "FreeModels" || n == "FreeDecals" || n == "FreeAudio"
+				: n == "FreeModels" || n == "FreeDecals" || n == "FreeAudio" || n == "FreeMeshes"
 				  ? $.ajax({
 						url: "/IDE/Toolbox/Search",
 						type: "GET",
@@ -409,7 +412,7 @@ function makeAssetVoteable(n) {
 							else if (!(t.length > 0) || !t[0].error) {
 								if (
 									((i = ""),
-									n == "getmydecals" || n == "getmymodels" || n == "getmyaudio" || n == "FreeDecals" || n == "FreeModels" || n == "FreeAudio")
+									n == "getmydecals" || n == "getmymodels" || n == "getmyaudio" || n == "getmymeshes" || n == "FreeDecals" || n == "FreeModels" || n == "FreeAudio" || n == "FreeMeshes")
 								)
 									for (f = 0; f < t.length; f++)
 										(o = t[f]), (i += ClientToolbox.GenerateOtherSetItemHtml(o));

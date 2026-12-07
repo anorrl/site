@@ -4,7 +4,9 @@
 	use anorrl\Place;
 	use anorrl\GameServer;
 	use anorrl\GameSession;
+	use anorrl\User;
 	use anorrl\utilities\Arbiter;
+	use anorrl\utilities\ClientDetector;
 	
 	set_content_type(ARLTYPEJSON);
 
@@ -25,6 +27,10 @@
 			"message" => "Wow so much errors!"
 		]));
 	}
+
+	// not sure how i missed this
+	if(!ClientDetector::IsAClient())
+		errorOut(1);
 
 	function createResponse(GameServer $server, GameSession $session) {
 		$domain = CONFIG->domain;
@@ -184,7 +190,7 @@
 			$place = Place::FromID(intval($_GET['placeId']));
 			$user = SESSION ? SESSION->user : null;
 
-			if(!$place || !$user || $place && $place->creator->isBanned() || $user && $user->isBanned())
+			if(!$place || !$user || $place && ($place->creator instanceof User && $place->creator->isBanned()) || $user && $user->isBanned())
 				errorOut(1);
 
 			if(!$place->canVisit($user))
