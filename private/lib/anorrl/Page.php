@@ -2,6 +2,8 @@
 
 	namespace anorrl;
 
+	use anorrl\utilities\ClientDetector;
+
 	class Page {
 
 		private array $scripts = [];
@@ -30,24 +32,30 @@
 			$this->ignore_anorrl = $ignore_anorrl;
 
 			$this->addStylesheet("/css/base.css");
+			if(ClientDetector::IsStudio())
+				$this->addStylesheet("/css/webkit.css");
 			$this->addScript("/js/core/jquery.js");
 			$this->addScript("/js/core/jquery-modal.js");
 			$this->addScript("/js/messagebox.js");
 			$this->addStylesheet("https://unpkg.com/7.css/dist/7.scoped.css", false);
 			$this->addScript("/wimpy/wimpy.js");
+
+			if(ARLAUTH)
+				$this->addScript("/js/launcher.js");
 			
 			$month = intval(date("n"));
 			
 			if($month == 11|12|1) {
-				$this->winter = true;
-				$this->addScript("/js/core/events/snow.js");
-				$this->addStylesheet("/js/core/events/snow.css");
+				if(!ClientDetector::IsStudio()) {
+					$this->winter = true;
+					$this->addStylesheet("/js/core/events/snow.css");
+				}
 				if($month == 12)
 					$this->event = "christmas";
 				
 			}
 
-			if(SESSION && $this->internal_name != "anorrl_profile")
+			if(ARLAUTH && $this->internal_name != "anorrl_profile")
 				$this->addStylesheet(SESSION->user->getTypedURL("css?t=".time()), false);
 		}
 

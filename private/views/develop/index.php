@@ -83,8 +83,8 @@
 <script>
 	$(function() {
 		$("input[open-studio]").click(function() {
-			window.open("anorrl-studio:1+launchmode:studio+gameinfo:<?= base64_encode(SESSION->user->security_key);?>", "_self");
-		})
+			ANORRL.Launcher.LaunchStudio()
+		});
 	})
 </script>
 <?php

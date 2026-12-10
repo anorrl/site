@@ -16,16 +16,15 @@
 				$concurrentplayers = 0;
 
 				foreach($servers as $server) {
-
 					$sessions = $server->getSessions();
-
 					$players = [];
 
 					foreach($sessions as $session) {
 						$player = $session->player;
 						$players[] = [
 							"id" => $player->id,
-							"name" => $player->name
+							"name" => $player->name,
+							"thumbs" => $player->getThumbsUrl()
 						];
 					}
 

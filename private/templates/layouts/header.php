@@ -40,6 +40,16 @@
 	data-<?= $data['name'] ?>="<?= is_bool($data['value']) ? ($data['value'] ? "true":"false") : $data['value'] ?>"
 	<?php endforeach ?>
 	>
+	<?php if(ARLAUTH): ?>
+		<div id="place-launcher">
+			<h2 class="page-title">.launcher</h2>
+			<div class="box">
+				<img src="/public/images/ProgressIndicator4White.gif" width="110">
+				<div>currently trying to launch your place!</div><hr>
+				<button class="button" rel="modal:close">cancel</button>
+			</div>
+		</div>
+	<?php endif ?>
 		<div style="position: fixed; left: 0px; right: 0px; top: 0px; z-index: 999">
 			<div id="header" style="<?= $event_style ?><?= !SESSION ? "" : "border-width: 2px;" ?>">
 				<div id="logo" style="float: left;">
@@ -116,10 +126,19 @@
 			<div style="padding: 5px; font-size: 16px;letter-spacing: 10px;font-weight:bold;font-style:italic; background: #a40000; font-family: monospace">
 				THIS IS A TESTING SERVER!!!
 			</div>
+			<?php if(CONFIG->arbiter->disabled && ARLAUTH): ?>
+			<div style="padding: 5px; font-size: 16px;font-weight:bold;font-style:italic; background: #a40000; font-family: monospace;padding-top: 0px;">
+				GameServers / Renders are down
+			</div>
+			<?php endif ?>
 		</div>
+		
 		</div>
 		<div id="body" style="<?php if(!SESSION): ?>margin-top:69px;<?php else: ?>margin-top: 93px;<?php endif ?> min-height: calc(100vh - 260px); position: relative">
 			<?php if($this->winter): ?>
-			<div id="snow" data-count="200"></div>
+			<div class="snowflakes" aria-hidden="true">
+          	  <div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+				<div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+			</div>
 			<?php endif ?>
 			<div id="container">

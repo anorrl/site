@@ -12,5 +12,6 @@
 	"DFFlagAccessoriesAndAttachments": "True",
 	"DFFlagAllowHideHudShortcut": "True",
 	"DFFlagAnimationAllowProdUrls": "True",
-	"DFFlagAnimationFailedToLoadContext": "True"
+	"DFFlagAnimationFailedToLoadContext": "True",
+	"DFFlagPhysicsFPSTimerFix": "True"
 }

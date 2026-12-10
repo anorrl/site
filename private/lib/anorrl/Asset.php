@@ -17,6 +17,7 @@
 		public IAssetOwner $creator;
 		public AssetType   $type;
 		public string      $name;
+		public string      $unsafe_name;
 		public string      $description;
 		public bool        $public;
 
@@ -87,6 +88,7 @@
 				$this->creator = User::FromID($rowdata->creator);
 				$this->type = AssetType::index($rowdata->type);
 				$this->name = htmlspecialchars($rowdata->name);
+				$this->unsafe_name = $rowdata->name;
 				$this->description = htmlspecialchars($rowdata->description);
 				$this->public = boolval($rowdata->public);
 
@@ -115,6 +117,7 @@
 				$this->creator = $asset_data->creator;
 				$this->type = $asset_data->type;
 				$this->name = $asset_data->name;
+				$this->unsafe_name = $asset_data->unsafe_name;
 				$this->description = $asset_data->description;
 				$this->public = $asset_data->public;
 
@@ -197,7 +200,7 @@
 		}
 
 		function getURLTitle() {
-			$result = strtolower(trim(preg_replace('/[^a-zA-Z0-9 ]/', "", $this->name)));
+			$result = strtolower(trim(preg_replace('/[^a-zA-Z0-9 ]/', "", $this->unsafe_name)));
 			$result = str_replace(" ", "-", $result);
 			$result = Utilities::RecurseRemove($result, "--", "-");
 			if($result == "") {

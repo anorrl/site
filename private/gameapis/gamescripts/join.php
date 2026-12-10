@@ -30,7 +30,7 @@
 	$character_fetch_url = "{scheme}://{domain}/Asset/CharacterFetch.ashx?userId=1&placeId=0";
 	$chatfont = "ComicSans";
 
-	$debug = !ClientDetector::IsStudio() && true;
+	$debug = !ClientDetector::IsStudio() && false;
 	if($debug) {
 		$place_chat_type = "ClassicAndBubble";
 		$user_id = rand(1,1818);

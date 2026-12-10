@@ -76,8 +76,10 @@
 	$page->addStylesheet("/css/comments.css");
 	$page->addScript("/js/comments.js");
 	$page->addScript("/js/ratings.js");
+	$page->addScript("/js/gameservers.js");
 	$page->addValue("asset", $place->id);
 	$page->addValue("launch", $place_playable_id);
+	$page->addValue("universe", $universe->id);
 	$place->loadEmbed($page);
 	
 	$page->loadHeader();
@@ -300,9 +302,9 @@
 				justify-content: center;
 				flex-direction: column;
 			">
-			<button class="play-btn"></button>
+			<button class="play-btn" onclick="javascript:ANORRL.Launcher.LaunchGame(<?= $place_playable_id ?>)"></button>
 			<?php if($is_editable): ?>
-			<button class="edit-btn"></button>
+			<button class="edit-btn" onclick="javascript:ANORRL.Launcher.LaunchStudio(<?= $id ?>)"></button>
 			<?php endif ?>
 		</div>
 		<hr>
@@ -592,9 +594,87 @@
 			
 		<?php endif ?>
 	</div>
+	<style>
+		.box.gameserver {
+			border-color: var(--line-border-color);
+			margin: 5px;
+			display: flex;
+		}
+
+		.box.gameserver #players{
+			padding: 5px;
+		}
+		.box.gameserver #info {
+			display: flex;
+			padding: 5px;
+			margin: 10px;
+			text-align: center;
+		}
+
+		.box.gameserver #players {
+			display: grid;
+  			grid-template-columns: repeat(9, 1fr);
+			gap: 5px;
+			flex: 1;
+			border-right: 1px solid var(--lighter-border-color);
+		}
+
+		.box.gameserver #info hr{
+			margin: 5px 0px;
+		}
+
+		.box.gameserver #info #server-count {
+			font-family: monospace;
+			font-size: 12px;
+			letter-spacing: 1px;
+		}
+
+		.player {
+			border: 2px solid var(--lighter-border-color);
+			width: 80px;
+			height: 80px;
+			aspect-ratio: 1/1;
+			background: #512270;
+			background: linear-gradient(180deg,#9c37df 0%, #512270 100%);
+		}
+
+		.player img {
+			width: 100%;
+		}
+	</style>
+	<div class="player" template>
+		<a href=""><img src=""></a>
+	</div>
+	<div class="box gameserver" template>
+		<div id="players">
+			
+		</div>
+		<div id="info">
+			<div style="margin: auto">
+				<div id="server-count">0/10</div>
+				<hr>
+				<button class="button">join</button>
+			</div>
+		</div>
+	</div>
 	<div class="box" data-tab="servers">
 		<h3 style="margin: 5px;">.servers</h3>
 		<hr>
+		<div id="statuses">
+			<div class="status" id="loading-status" style="display: none;">
+				<img src="/public/images/ProgressIndicator4White.gif" width="90">
+				<br>
+				<b>loading servers...</b>
+			</div>
+			<div class="status" id="nothing-status" style="display: block;">
+				<img src="/public/images/noassets.png" width="110">
+				<br>
+				<b>there's no one playing this game!</b>
+			</div>
+		</div>
+		<div id="gameservers">
+			
+		</div>
 	</div>
 </div>
 <div style="margin-top: 5px;">
@@ -623,12 +703,12 @@
 	<?php if($is_starting_place): ?>
 	$(".cog-dropdown li").click(function() {
 		var action = $(this).data("actionid");
-
+		var universe = $("body").data("universe");
 		if(action == 1) {
 			window.location.href = "/develop/<?= $place->id ?>/configure";
 		}
 		else if(action == 4) {
-			$.post("/api/universes/"+universe+"/shutdown", function(data) {
+			$.post("/universes/"+universe+"/shutdown", function(data) {
 				if(!data['success'])
 					ANORRL.MessageBox.Show(ANORRL.MessageBox.Type.ERROR, data['reason']);
 			})

@@ -1,4 +1,5 @@
 {
+	"DFFlagPersistenceCurlCookies": "True",
 	"FFlagSetCoreMoveChat": "True",
 	"FFlagDebugSSAOForce": "True",
 	"FFlagDebugLocalACCServerConnection": "False",

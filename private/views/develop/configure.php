@@ -120,6 +120,15 @@
 		margin-top:5px;
 	}
 
+	.fields > span {
+		display: block;
+		margin-top: 5px;
+		font-size: 11px;
+		font-weight: bold;
+		letter-spacing: 2px;
+		font-style: italic;
+	}
+
 	[data-tabname] {
 		display: none;
 	}
@@ -131,15 +140,6 @@
 	[data-tabname="thumbnail"] form * {
 		display: block;
 		margin: 5px auto;
-	}
-
-	.fields > span {
-		display: block;
-		margin-top: 5px;
-		font-size: 11px;
-		font-weight: bold;
-		letter-spacing: 2px;
-		font-style: italic;
 	}
 </style>
 <h2 class="page-title">.editing: <?= $asset->name ?></h2>

@@ -60,16 +60,26 @@
 					$type = $_GET['type'];
 					$name = urldecode($_GET['name']);
 					$description = urldecode($_GET['description']);
-					$public = FunnyStrToBool($_GET['ispublic']);
-					$comments_enabled = FunnyStrToBool($_GET['commentsenabled']);
+					$public = FunnyStrToBool($_GET['ispublic'] ?? "True");
+					$comments_enabled = FunnyStrToBool($_GET['commentsenabled'] ?? "True");
 
 					$recieveddata = file_get_contents("php://input");
 					//echo "parsed:".$recieveddata;
 					if(strlen(gzdecode($recieveddata)) != 0) {
 						$recieveddata = gzdecode($recieveddata);
-						echo "decoding using gz\n";
 					}
+
+					if($type == "model") {
+						$result = AssetUploader::UploadAsset($recieveddata, AssetType::MODEL, $name, $description, true, false);
+						if(!$result['success'])
+							exit_http(500);
+						else
+							exit_http(200);
+					}
+
+
 					exit_http(502);
+					
 					
 				} else {
 					exit_http(502);

@@ -58,15 +58,9 @@
 		<?php endif ?>
 		<div id="Container">
 			<div id="Header">
-				
-				<?php if($header_check_user != null): ?>
 				<div id="Links">
 					<a href="/my/home">GO HOME</a>
-					
 				</div>
-				<?php else: ?>
-				<div id="Links"></div>
-				<?php endif ?>
 			</div>
 			<?php if(!ClientDetector::IsAClient()): ?>
 			<div class="DisplayMobileWarning" style="display: none">

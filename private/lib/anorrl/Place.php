@@ -316,7 +316,7 @@
 			if(isset($parsed_settings['serversize'])) {
 				$server_size = $parsed_settings['serversize'];
 
-				if($server_size <= 0 || $server_size > 100)
+				if($server_size <= 0 || $server_size > 128)
 					$server_size = 10;
 
 				$parsed_settings['serversize'] = $server_size;

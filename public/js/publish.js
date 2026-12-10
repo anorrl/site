@@ -3,7 +3,7 @@ if(typeof(ANORRL) == "undefined") {
 }
 
 ANORRL.Publish = {
-	HandleAction: function(actionparams) {
+	HandleAction: function(actionparams, typa) {
 		if(actionparams != "createnew" && actionparams != 0) {
 			// perform publish.
 			window.setTimeout(function() {
@@ -31,16 +31,16 @@ ANORRL.Publish = {
 				}
 			}, 2000);
 		} else {
-			window.location.href = "/IDE/PublishNewPlace.aspx";
+			window.location.href = "/develop/create/new/"+typa;
 		}
 		//alert(actionparams);
 	}
 };
 
 $(function() {
-	$("#PublishPlaces .Place").each(function() {
+	$(".asset").each(function() {
 		$(this).click(function() {
-			ANORRL.Publish.HandleAction($(this).data("placeid"));
+			ANORRL.Publish.HandleAction($(this).data("assetid"), $("body").data("type"));
 		});
 	})
 })

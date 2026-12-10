@@ -598,3 +598,18 @@ ul.horizontal li {
 		display: none !important;
 	}
 }
+
+#place-launcher {
+	display: none;
+}
+
+#place-launcher .box {
+	text-align: center;
+	padding: 10px;
+}
+
+#place-launcher .box > div {
+	margin: 10px 5px;
+	font-size: 14px;
+	font-family: 'Fira Mono';
+}

@@ -34,8 +34,8 @@ ANORRL.Comments  = {
 			this.CurrentlyLoadingCrapBruh = true;
 		}
 
-		var loadingMessage = $("#loading-status");
-		var emptyMessage   = $("#nothing-status");
+		var loadingMessage = $("#comments-loading-status");
+		var emptyMessage   = $("#comments-nothing-status");
 
 		emptyMessage.css("display", "none");
 		loadingMessage.css("display", "block");

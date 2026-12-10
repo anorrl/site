@@ -101,6 +101,12 @@
 			ANORRL.MessageBox.Show(2, "not legible for sex...");
 		}
 	}
+
+	function launch(element) {
+		// wank
+		var placeid = $(element).parent().parent().find("ul").data("id");
+		ANORRL.Launcher.LaunchStudio(placeid);
+	}
 </script>
 <table class="game" id="name" title template>
 	<tr>
@@ -123,7 +129,7 @@
 			<div>Last 7 Days: <span id="weekly_visits">0</span></div>
 		</td>
 		<td style="vertical-align: middle;text-align: right">
-			<input type="submit" class="button" value="edit">
+			<input type="submit" class="button" value="edit" onclick="launch(this);">
 		</td>
 		<td style="vertical-align: middle;text-align: center;">
 			

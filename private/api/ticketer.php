@@ -8,10 +8,17 @@
 	$scheme = CONFIG->prefer_https ? "https" : "http";
 
 	set_content_type(ARLTYPEJSON);
+// anorrl-studio:1+launchmode:studio+gameinfo: base64_encode(SESSION->user->security_key);
 
-	function construct_uri(string $clientticket, string $scripturl, int $place_id, bool $studio = false) {
+	function construct_studio(string $clientticket) {
+		return construct_uri($clientticket, null, null, true);
+	}
+	function construct_uri(string $clientticket, string|null $scripturl = null, int|null $place_id = null, bool $studio = false) {
 		$header     = $studio ? "anorrl-studio:1+script:" : "anorrl-player:1+placelauncherurl:";
 		$launchmode = $studio ? "studio" : "play";
+		if(!$scripturl && !$place_id && $studio)
+			return "anorrl-studio:1+launchmode:studio+gameinfo:{$clientticket}";
+
 		return "{$header}{$scripturl}+placeid:{$place_id}+launchmode:{$launchmode}+gameinfo:{$clientticket}";
 	}
 
@@ -21,8 +28,11 @@
 		$query = "";
 		foreach($parameters as $key => $value) {
 			$val = strval($value);
-			$query .= "{$key}={$val}";
+			$query .= "{$key}={$val}&";
 		}
+
+		if(count($parameters) > 0)
+			$query = substr($query, 0, strlen($query)-1);
 
 		return "{$scheme}://{$domain}/game/{$path}".(count($parameters) > 0 ? "?{$query}" : "");
 	}
@@ -36,42 +46,52 @@
 			$active_server->removePlayer($user);
 	}
 
-	enum PostType { case EDIT; case PLACE; case SERVER; case ABORT; case NONE; };
+	enum PostType { case EDIT; case PLACE; case SERVER; case STUDIO; case ABORT; case NONE; };
 	$post_type = PostType::NONE;
 
 	$result = ["success" => false, "reason" => "" ];
 
 	if(!$user)
 		$result['reason'] = "You need to be logged in to play!";
-	elseif($user && !isset($_POST['editID']) && !isset($_POST['placeID']) && !isset($_POST['serverID']))
-		$result['reason'] = "Incomplete request.";
+	//elseif($user && !isset($_POST['editID']) && !isset($_POST['placeID']) && !isset($_POST['serverID']))
+	//	$result['reason'] = "Incomplete request.";
 
-	if(strlen($result['reason']) != 0);
+	if(strlen($result['reason']) != 0)
 		die_json($result);
 
-	$post_id = $_GET['editID'] ?? $_GET['placeID'] ?? $_GET['serverID'] ?? null;
+	$post_id = $_POST['editID'] ?? $_POST['placeID'] ?? $_POST['serverID'] ?? null;
 
-	if(isset($_POST['editID'])   && Place::Exists(intval($post_id)))
-		$post_type = PostType::EDIT;
-	if(isset($_POST['placeID'])  && Place::Exists(intval($post_id)))
-		$post_type = PostType::PLACE;
-	if(isset($_POST['serverID']) && GameServer::Exists($post_id))
-		$post_type = PostType::SERVER;
+	if(!$post_id)
+		$post_type = PostType::STUDIO;
+	else {
+		if(isset($_POST['editID'])   && Place::Exists(intval($post_id)))
+			$post_type = PostType::EDIT;
+		if(isset($_POST['placeID'])  && Place::Exists(intval($post_id)))
+			$post_type = PostType::PLACE;
+		if(isset($_POST['serverID']) && GameServer::Exists($post_id))
+			$post_type = PostType::SERVER;
 
-	if($post_type != PostType::SERVER)
-		$post_id = intval($post_id);
+		if($post_type != PostType::SERVER)
+			$post_id = intval($post_id);
+	}
+
+
 
 	$clientticket = base64_encode($user->security_key);
 	$scripturl = null;
 
 	switch($post_type) {
+		case PostType::STUDIO:
+			$result['success'] = true;
+			$result['result'] = construct_studio($clientticket);
+			die_json($result);
+			
 		case PostType::EDIT:
 			if(!Place::FromID($post_id)->isEditable($user)) {
 				$post_type = PostType::NONE;
 				$result['result'] = "This place is not available for editing!";
 				break;
 			}
-
 			$scripturl = construct_scripturl("edit.slua?placeId={$post_id}");
 			break;
 		case PostType::PLACE:
@@ -84,8 +104,11 @@
 			break;
 		case PostType::SERVER:
 			$server = GameServer::Get($post_id);
-			if(!$server->active())
+			if(!$server || !$server->active()) {
+				$result['reason'] = "Server not found!";
 				break;
+			}
+				
 
 			handle_user($user, $server);
 			$scripturl = construct_scripturl("PlaceLauncher.ashx",[
@@ -96,8 +119,13 @@
 			break;
 	}
 
-	if($scripturl)
+	
+
+	if($scripturl) {
+		$result['success'] = true;
 		$result['result'] = construct_uri($clientticket, urlencode($scripturl), $post_id, $post_type == PostType::EDIT);
+	}
+		
 
 	die_json($result);
 ?>

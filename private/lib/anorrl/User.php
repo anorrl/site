@@ -1546,7 +1546,7 @@
 				return null;
 
 			$rows = Database::singleton()->run(
-				"SELECT `id`,`serverid` FROM `active_players` WHERE `playerid` = :playerid AND `teamcreate` = :teamcreate", 
+				"SELECT `id`,`serverid`,`status` FROM `active_players` WHERE `playerid` = :playerid AND `teamcreate` = :teamcreate", 
 				[
 					":playerid" => $this->id,
 					":teamcreate" => $teamcreate
@@ -1587,7 +1587,7 @@
 				}
 			}
 
-			return $server->active() ? $server : null;
+			return $server ? ($server->active() ? $server : null) : null;
 		}
 
 		function getAnyActiveGame() {
@@ -1595,7 +1595,7 @@
 				return null;
 
 			$rows = Database::singleton()->run(
-				"SELECT `id`,`serverid` FROM `active_players` WHERE `playerid` = :playerid", 
+				"SELECT `id`,`serverid`,`status` FROM `active_players` WHERE `playerid` = :playerid", 
 				[ ":playerid" => $this->id ]
 			)->fetchAll(\PDO::FETCH_OBJ);
 

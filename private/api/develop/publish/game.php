@@ -45,7 +45,7 @@
 		}
 
 		// reset to default size of 10 if size is out of bounds.
-		if($server_size <= 0 || $server_size > 100)
+		if($server_size <= 0 || $server_size > 128)
 			$server_size = 10;
 
 		$result = AssetUploader::CreatePlace(

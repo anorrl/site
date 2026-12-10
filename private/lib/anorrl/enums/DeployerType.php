@@ -33,7 +33,7 @@
 		public function getVersionTxtName(): string {
 			return match($this) {
 				self::WEBSERVICE => "ACCServiceVersion.txt",
-				self::PLAYER     => "ANORRLPlayerVersion.txt",
+				self::PLAYER     => "ANORRLClientVersion.txt",
 				self::STUDIO     => "ANORRLStudioVersion.txt",
 			};
 		}

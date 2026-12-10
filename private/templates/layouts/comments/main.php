@@ -13,12 +13,12 @@
 <?php endif ?>
 <div style="padding: 5px">
 	<div id="statuses">
-		<div class="status" id="loading-status">
+		<div class="status" id="comments-loading-status">
 			<img src="/public/images/ProgressIndicator4White.gif" width="90">
 			<br>
 			<b>loading comments...</b>
 		</div>
-		<div class="status" id="nothing-status">
+		<div class="status" id="comments-nothing-status">
 			<img src="/public/images/noassets.png" width="110">
 			<br>
 			<b>there's no discussion here!</b>

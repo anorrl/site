@@ -197,11 +197,9 @@
 
 			if(isset($_COOKIE['ANORRLSECURITY'])) {
 				$user = User::FromSecurityKey(urldecode($_COOKIE['ANORRLSECURITY']));	
-			} else if(isset($_SESSION['SESSION_TOKEN_YAA'])) {
-				$user = User::FromSecurityKey($_SESSION['SESSION_TOKEN_YAA']);	
 			}
 
-			if((isset($_COOKIE['ANORRLSECURITY']) || isset($_SESSION['SESSION_TOKEN_YAA'])) && $user == null) {
+			if((isset($_COOKIE['ANORRLSECURITY'])) && $user == null) {
 				self::removeCookies();
 			}
 

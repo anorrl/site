@@ -28,6 +28,10 @@
 			return self::getLatestHash(DeployerType::STUDIO, $full);
 		}
 
+		public static function getLatestACCHash(bool $full = false) {
+			return self::getLatestHash(DeployerType::WEBSERVICE, $full);
+		}
+
 		public static function getAllVersions() {
 			$rows = Database::singleton()->run(
 				"SELECT * FROM `deployhistory` WHERE`complete` = 1 ORDER BY `date` DESC ",

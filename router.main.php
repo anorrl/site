@@ -35,6 +35,7 @@
 	route('GET',      '/develop/create_old',  '/private/views/develop/create_old.php');
 
 	route('GET|POST', '/develop/create/model', '/private/views/develop/create/model.php');
+	route('GET|POST', '/develop/create/new/model', '/private/views/develop/create/new/model.php');
 
 	route('GET|POST', '/develop/create/game', '/private/views/develop/create/game.php');
 	route('GET|POST', '/develop/create/decal', '/private/views/develop/create/decal.php');

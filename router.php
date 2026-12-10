@@ -53,6 +53,7 @@
 	}
 
 	// todo: add auth checks
+	// todo: remove this
 	function route_api($method, $path) {
 		global $router, $override_dir;
 
