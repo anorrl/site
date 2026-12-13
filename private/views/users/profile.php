@@ -258,7 +258,7 @@
 						data-loop="2"
 						data-disablecontrols="next,playlist,rewind,getid3"
 						style="text-align: center; margin-top: 5px; width: 100%;"
-						data-media="/asset/?id=<?=$bgm->id?>.mp3"
+						data-media="//api.<?= CONFIG->baseurl ?>/asset/?id=<?=$bgm->id?>.mp3"
 						data-volume="0.4"
 					></div>
 				</div>
