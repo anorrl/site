@@ -3,7 +3,6 @@
 body {
 	background: url("/public/images/graffiti.png");
 	background-size: 100%;
-	*background-repeat: no-repeat;
 	width: fit-content;
 	overflow-x: hidden;
 	color: white;

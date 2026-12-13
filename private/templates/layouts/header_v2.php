@@ -49,6 +49,9 @@
 					</table>
 				</div>
 				<div id="links">
+					<?php if(SESSION->user->admin) :?>
+					<a <?php if($this->internal_name == "admin"): ?>selected<?php endif ?> href="/admin/" style="background: url('/public/images/buttons/settings.png')">admin</a>
+					<?php endif ?>
 					<a <?php if($this->internal_name == "user_profile"): ?>selected<?php endif ?> href="<?= SESSION->user->getURL() ?>" style="background: url('/public/images/buttons/profile.png')">profile</a>
 					<a <?php if($this->internal_name == "my/character"): ?>selected<?php endif ?> href="/my/avatar" style="background: url('/public/images/buttons/avatar.png')">avatar</a>
 					<a <?php if($this->internal_name == "my/friends"):   ?>selected<?php endif ?> href="/my/friends" style="background: url('/public/images/buttons/friends.png')">friends</a>
@@ -60,7 +63,7 @@
 			<div id="page-container">
 				<header>
 					<div id="domain">
-						<a href="/"><img src="" height="160"></a>
+						<a href="/" title="I AM SCREAMING AT YOU!"><img src="" height="160"></a>
 					</div>
 					<div id="links">
 						<div id="container">

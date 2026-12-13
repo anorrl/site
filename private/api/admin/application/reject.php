@@ -11,7 +11,7 @@
 	if(!$application)
 		die_json(["success" => false, "reason" => "Application not found!"]);
 
-	if(!$application->status != AssetStatus::PENDING)
+	if($application->status != AssetStatus::PENDING)
 		die_json(["success" => false, "reason" => "Application already managed."]);	
 
 	$application->reject(SESSION->user, trim($_POST['ANORRL$Application$Reason']));

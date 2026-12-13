@@ -2,21 +2,21 @@
 	use anorrl\Page;
 	use anorrl\utilities\FileSplasher;
 
-	$page = new Page("Vandals", "vandals");
+	$page = new Page(".vandals", "vandals");
+	$page->clearStylesheets();
 	$page->addScript("/js/vandals.js");
 	$page->addStylesheet("/css/vandals.css");
-
-	$page->loadHeader();
+	$page->loadHeaderV2();
 ?>
-<h2 class="page-title">.vandals</h2>
-<h3 class="page-slogan"><?= new FileSplasher("titles/vandals")->getRandomSplash() ?></h3>
-<div class="box" style="margin-bottom: 5px;">
+<div class="card">
+<h2 class="page-title"><?= new FileSplasher("titles/vandals")->getRandomSplash() ?></h2>
+<div id="container" style="margin-bottom: 5px;">
 	<div style="margin: 5px auto; text-align: center">
 		<input class="box input" id="search-box" name="query" type="text" placeholder="look for users lol" style="width: 460px;">
 		<input class="button" type="submit" value="search" onclick="ANORRL.Vandals.Submit(); return false;">
 	</div>
 </div>
-<div class="box">
+<div id="container">
 	<table id="users-container">
 		<tr>
 			<th width="80" style="border:0">.avatar</th>
@@ -32,4 +32,5 @@
 		<a href="javascript:ANORRL.Vandals.NextPage()" id="next-pager">next &gt;&gt;</a>
 	</div>
 </div>
-<?php $page->loadFooter(); ?>
+</div>
+<?php $page->loadFooterV2(); ?>
