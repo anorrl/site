@@ -1,0 +1,321 @@
+/*  todo: sort this shit */
+
+body {
+	background: url("/public/images/graffiti.png");
+	background-size: 100%;
+	*background-repeat: no-repeat;
+	width: fit-content;
+	overflow-x: hidden;
+	color: white;
+	font-family: 'Fira mono', monospace, Arial,Helvetica,sans-serif;
+	font-size: 12px;
+	width: 100%;
+	margin: 0px;
+}
+
+@font-face {
+	font-family: "Punktype";
+	src: url("/public/css/fonts/Punktype.ttf");
+}
+
+@font-face {
+	font-family: 'road';
+	src: url('/public/css/fonts/TransportMedium.ttf');
+}
+
+@font-face {
+	font-family: 'arial-rounded';
+	src: url('/public/css/fonts/Arial\ Rounded\ MT\ Regular.ttf');
+}
+
+@font-face {
+	font-family: 'arial-rounded\ bold';
+	src: url('/public/css/fonts/Arial\ Rounded\ MT\ Bold.ttf');
+}
+
+@font-face {
+	font-family: 'Fira Mono';
+	src: url('/public/css/fonts/FiraMono\ Medium.ttf');
+}
+
+#body-container {
+	margin: 50px auto;
+	display: flex;
+	width:1200px;
+	align-items: flex-start;
+}
+
+#account-panel {
+	width: 230px;
+	margin-right: 10px;
+	border: 4px solid black;
+	margin-top: 35px;
+}
+
+#page-container {
+	width: 970px;
+	border: 6px solid black;
+}
+
+#page-container header #domain {
+	background:url("/public/images/banner.png");
+	background-size: 125%;
+	background-repeat: no-repeat;
+	background-position-y: -78px;
+	background-position-x: -167px;
+}
+
+#page-container header #domain a {
+	display: block;
+	height: 160px;
+	background: url("/public/images/logo.png");
+	background-size: 100%;
+	width: 414px;
+}
+
+@keyframes bgScroll2 {
+	0% {
+		background-position : 0px 0px;
+	}
+	100% {
+		background-position : 100% 0px;
+	}
+}
+
+#page-container header #links {
+	border-top: 4px solid black;
+	border-bottom: 4px solid black;
+	background: url("/public/images/header/navbar_new.jpg");
+	animation: bgScroll2 50s linear infinite;
+	height: 30px;
+	width: 100%;
+	font-family: "Punktype";
+	text-align: center;
+}
+
+.header-link-button {
+	display: inline-block;
+	width: 110px;
+	font-family: "Punktype";
+	padding: 6px;
+	border-left: 2px solid black;
+	border-right: 2px solid black;
+	text-decoration: none;
+	font-weight: bold;
+	color: black;
+	font-size: 16px;
+	text-shadow: 0px 0px 6px #f1d2ff;
+	user-select: none;
+}
+
+.header-link-button:hover {
+	filter:brightness(1.15);
+	text-decoration: underline;
+}
+
+.header-link-button[selected] {
+	filter: hue-rotate(-157deg);
+	text-decoration: underline;
+	font-style: italic;
+	color: #fafafa;
+	
+}
+
+@media only screen and (max-width: 1200px) {
+	#account-panel {
+		display: none !important;
+	}
+
+	#body-container {
+		width: unset;
+		display:block;
+	}
+}
+
+#page-container .page, #account-panel #links {
+	background: #353535;
+	background: linear-gradient(0deg,#202020 0%, #353535 100%);
+	padding: 10px;
+}
+
+.card {
+	margin: 5px;
+}
+
+.card h2 {
+	margin: 0px;
+	margin-left: 5px;
+	margin-bottom: -7px;
+	background: black;
+	width: fit-content;
+	padding: 10px;
+	padding-top: 5px;
+	padding-right: 15px;
+	font-size: 14px;
+}
+
+.card #container {
+	padding: 10px;
+	padding: 10px;
+	border: 2px solid #bc9600;
+	background: #853abc;
+	background: linear-gradient(0deg,#340354 0%, #853abc 100%);
+	color: white;
+}
+
+a {
+	color: #d1aa0c;
+	text-decoration: none;
+}
+
+a:hover {
+	color: #ffd21d;
+	text-decoration: underline;
+}
+
+input, textarea {
+	padding: 5px;
+	padding: 5px;
+	border: 2px solid #bc9600;
+	background: #853abc;
+	background: linear-gradient(180deg,#340354 0%, #853abc 100%);
+	color: white;
+}
+
+input[type='submit'], button {
+	border: 2px solid #bc9600;
+	font-size: 14px;
+	padding: 5px 15px;
+	font-weight: bold;
+	background: #DDC337;
+	/* for wiz khalifa */
+	background: linear-gradient(180deg,#DDC337 0%, #725722 100%);
+	color: white;
+	cursor: pointer;
+	user-select: none;
+}
+
+input[type='submit']:hover, button, input::file-selector-button:hover {
+	filter: brightness(1.15);
+	color: white;
+}
+
+button:active, input[type='submit']:active, input[type='submit'].active, input[type='submit'][selected], input::file-selector-button:active {
+	background: #512270;
+	background: linear-gradient(0deg,#DDC337 0%, #725722 100%);
+	filter: brightness(1.15);
+}
+
+textarea, h1, h2, h3, h4, h5 {
+	font-family: monospace;
+}
+
+hr {
+	color: black;
+}
+
+.post-error {
+	font-size: 10px;
+	font-style: italic;
+	color: red;
+}
+
+#account-panel #panel {
+	background: #FBCC03;
+	background: linear-gradient(180deg,#FBCC03 0%, #C39E02 100%);
+	text-align: center;
+	padding: 15px;
+	border-bottom: 2px solid black;
+}
+
+#account-panel img#profile {
+	width: 70px;
+	height: 70px;
+	border: 2px solid black;
+}
+
+
+#account-panel #panel table a {
+	color: white;
+	font-family: road;
+	text-decoration: none;
+}
+
+#account-panel #panel table td:hover a {
+	text-decoration: underline;
+}
+
+#account-panel #links {
+	padding: 5px;
+}
+
+#account-panel #links a {
+	padding: 7px 5px;
+	border: 2px solid #bc9600;
+	font-family: "Punktype";
+	font-size: 15px;
+	display:block;
+	margin: 5px;
+	color: white;
+	text-decoration: none;
+	font-size: 20px;
+}
+
+#account-panel #links a:hover {
+	filter:brightness(1.15);
+	text-decoration: underline;
+}
+
+#account-panel #links a[selected] {
+	filter: grayscale() brightness(1.25);
+	text-decoration: underline;
+	font-style: italic;
+	color: #fafafa;
+	
+}
+
+.page #icons {
+	position: absolute;
+	inset: 0px;
+	background: url("/public/images/background.png?");
+}
+
+footer {
+	line-height: 1.428;
+	width: 100%;
+	padding: 20px 0;
+	text-align: center;
+	border-top: 2px solid black;
+	background: #353535;
+}
+
+footer #container {
+	width: 560px;
+	margin: 0 auto;
+}
+
+footer #container .legalese {
+	float:right;
+	display: block;
+	border-left: 1px solid var(--lighter-border-color);
+	padding: 10px;
+	margin-top: -10px;
+}
+
+footer #container p {
+	margin: 0px;
+}
+
+footer #links {
+	display: flex;
+	text-align: center;
+	justify-content: center;
+	margin-bottom: 10px;
+}
+
+footer #links a {
+	font-size: 14px;
+	font-family: 'Fira Mono';
+	padding: 0px 15px;
+	font-weight: bold;
+}

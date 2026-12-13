@@ -96,8 +96,7 @@
 		load("reverse");
 	} else {
 		// assume out of dir
-		// TODO: make custom callback to load own routers?
-		load(ARL_ROUTER_TYPE);
+		require $special_route_dir."/router.php";
 	}
 
 	$match = $router->match();

@@ -154,6 +154,16 @@
 			$this->loadTemplate("layouts/footer");
 		}
 
+		function loadHeaderV2() {
+			$this->addStylesheet("/css/new_base.css");
+			$this->loadTemplate("layouts/header_v2");
+		}
+
+		function loadFooterV2() {
+			$this->loadTemplate("layouts/footer_v2");
+		}
+
+
 		function setIcon(string $icon) {
 			$this->icon = $icon;
 		}

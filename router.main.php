@@ -1,4 +1,16 @@
 <?php
+	// studio
+	route('GET|POST', '/ide/publish', '/private/views/develop/projects.php');
+	route('GET',      '/IDE/Upload.aspx', '/private/views/ide/publish.php');
+	route('GET|POST', '/IDE/PublishNewPlace.aspx', '/private/views/ide/publishnewplace.php');
+	route('GET|POST', '/Data/Upload.ashx', '/private/gameapis/ide/upload.php');
+	route('GET|POST', '/Game/Upload.ashx', '/private/views/ide/goingupload.php');
+
+	route('GET',      '/ide/publishas', '/private/views/ide/publish.php');
+	route('GET',      '/ide/toolbox', '/private/views/ide/toolbox.php', false);
+	route('GET',      '/IDE/ClientToolbox.aspx', '/private/views/ide/toolbox.php', false);
+	route('GET',      '/develop/projects', '/private/views/develop/projects.php', '/login');
+	
 	route('GET|POST', '/', '/private/views/index.php', false);
 	route('GET',      '/catalog', '/private/views/catalog.php', false);
 	route('GET',      '/games', '/private/views/games.php', false);
@@ -67,6 +79,8 @@
 	route('GET',      '/admin/[*:type]',  '/private/views/admin/index.php', true, true);
 	route('GET',      '/admin/',  '/private/views/admin/index.php', true, true);
 	route('GET',      '/admin',  '/private/views/admin/index.php', true, true);
+
+	route('GET',      '/new',  '/private/views/new.html', false);
 	
 	route_redirect('GET', '/users/', '/my/home');
 	route_redirect('GET', '/my/',    '/my/home');

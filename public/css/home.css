@@ -28,7 +28,7 @@ textarea.box.input {
 	max-height: 48px;
 	display: block;
 	overflow: auto;
-	width: 422px;
+	width: 340px;
 	overflow-wrap: break-word;
 	font-family: "Fira Mono", monospace;
 	font-weight: 500;
@@ -48,6 +48,22 @@ textarea.box.input {
 
 .feed-item #content #report:hover {
 	font-weight: bold;
+}
+
+.play-btn {
+	margin-bottom: 5px;
+	width: 160px;
+	padding: 0px;
+	background: none;
+	background-image: none;
+	background-size: auto;
+	background-image: none;
+	background-size: auto;
+	background-size: 482px;
+	cursor: pointer;
+	height: 40px;
+	border: 0px;
+	background-image: url("/public/images/buttons/item_buttons.png");
 }
 
 #recently-played h2 {

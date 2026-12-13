@@ -124,7 +124,7 @@
 		<?php endif ?>
 		<div id="submenu">
 			<div style="padding: 5px; font-size: 16px;letter-spacing: 10px;font-weight:bold;font-style:italic; background: #a40000; font-family: monospace">
-				THIS IS A TESTING SERVER!!!
+				THIS IS A TESTING SERVER!!! (ON HIATUS)
 			</div>
 			<?php if(CONFIG->arbiter->disabled && ARLAUTH): ?>
 			<div style="padding: 5px; font-size: 16px;font-weight:bold;font-style:italic; background: #a40000; font-family: monospace;padding-top: 0px;">
