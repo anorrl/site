@@ -156,6 +156,8 @@
 
 		function loadHeaderV2() {
 			$this->addStylesheet("/css/new_base.css");
+			if(ARLAUTH && $this->internal_name != "anorrl_profile")
+				$this->addStylesheet(SESSION->user->getTypedURL("css?t=".time()), false);
 			$this->loadTemplate("layouts/header_v2");
 		}
 
