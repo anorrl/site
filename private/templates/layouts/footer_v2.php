@@ -7,8 +7,6 @@
 						<a href="/info/terms">terms of use</a>
 					</div>
 					<div id="container">
-						<hr style="color: var(--lighter-border-color)">
-						<br>
 						<img src="/public/images/hankdanceloop.gif" style="float:left; height: 60px;margin-top:-5px;">
 						<div class="legalese">
 							<p style="width: 420px;">ANORRL (ANOther Roblox Retake LOL) is made for a friends-only userbase and thus we won't be accepting anyone that we don't know directly.</p>
