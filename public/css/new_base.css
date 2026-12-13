@@ -318,3 +318,21 @@ footer #links a {
 	padding: 0px 15px;
 	font-weight: bold;
 }
+
+#pager {
+	padding: 15px;
+	text-align: center;
+}
+
+#pager hr {
+	margin: -15px;
+	margin-bottom: 15px;
+	margin-top: -10px;
+}
+
+#pager .box.input {
+	padding: 2px;
+	width: 21px;
+	border-width: 2px;
+	text-align: center;
+}

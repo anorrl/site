@@ -32,7 +32,7 @@ ANORRL.Thumbnails = {
 		$(".thumbnail-holder img").css("display", "none");
 		$(".thumbnail-span").css("display", "block");
 
-		var get_type = $(".thumbnail-span").data("3d-url").includes("avatar") ? "avatar" : "asset";
+		var get_type = $(".thumbnail-span").data("3d-url").includes("user") ? "avatar" : "asset";
 
 		$(".thumbnail-span").load3DThumbnail(get_type, function(canvas) {
 			console.log("3D: complete!");
