@@ -79,8 +79,6 @@
 	route('GET',      '/admin/[*:type]',  '/private/views/admin/index.php', true, true);
 	route('GET',      '/admin/',  '/private/views/admin/index.php', true, true);
 	route('GET',      '/admin',  '/private/views/admin/index.php', true, true);
-
-	route('GET',      '/new',  '/private/views/new.html', false);
 	
 	route_redirect('GET', '/users/', '/my/home');
 	route_redirect('GET', '/my/',    '/my/home');

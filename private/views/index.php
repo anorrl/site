@@ -36,7 +36,7 @@
 			if(isset($_GET['redirect']))
 				redirect($_GET['redirect']);
 			else
-				redirect("/applications"); // todo: application page
+				redirect("/applications");
 		} else {
 			$_SESSION['application_error'] = $result["error"];
 			redirect($_SERVER['REQUEST_URI']);

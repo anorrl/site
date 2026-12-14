@@ -657,13 +657,13 @@
 			if(!file_exists(get_path_file("assets/thumbs/$thumbsmd5")))
 				return "/public/images/thumbnails/unavailable.png";
 
-			return (\CONFIG->prefer_https ? "https":"http")."://thumbs.".\CONFIG->baseurl."/".$thumbsmd5;
+			return "//thumbs.".\CONFIG->baseurl."/".$thumbsmd5;
 		}
 
 		function getThumbnail() {
 			$url = $this->getThumbsUrl();
 			if(str_contains($url, \CONFIG->baseurl)) {
-				$starting = (\CONFIG->prefer_https ? "https":"http")."://thumbs.".\CONFIG->baseurl."/";
+				$starting = "//thumbs.".\CONFIG->baseurl."/";
 
 				$path = substr($url, strlen($starting));
 

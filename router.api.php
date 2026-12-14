@@ -19,6 +19,8 @@
 	route_api("GET",      "my/creations");
 	route_api("POST",     "my/account");
 	
+	route("GET", "/asset/",           "/private/api/assetdeliverer.php", false);
+	
 	route("GET", "/thumbnail/avatar/[*:hash]/mtl",           "/private/api/thumbnail/avatar/getters/mtl.php", false);
 	route("GET", "/thumbnail/avatar/[*:hash]/obj",           "/private/api/thumbnail/avatar/getters/obj.php", false);
 	route("GET", "/thumbnail/avatar/[*:hash]/img/[*:image]", "/private/api/thumbnail/avatar/getters/img.php", false);

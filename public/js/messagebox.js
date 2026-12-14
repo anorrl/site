@@ -3,10 +3,11 @@ if(typeof(ANORRL) == "undefined") {
 }
 
 ANORRL.MessageBox = {
-	Show: function(type, reason, callback = function(){}) {
+	Show: function(type, reason, callback) {
 		$.post("/api/messagebox", {'ANORRL$MessageBox$Type': type, 'ANORRL$MessageBox$Contents': reason}, function(data) {
 			$(data).modal({showClose: false});
-			$("[rel='modal:close']").on("click", callback);
+			if(callback)
+				$("[rel='modal:close']").on("click", callback);
 			if(data != "") {
 				if(type == 2) {
 					new Audio("/public/sounds/windows/stop.wav").play();

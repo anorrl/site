@@ -66,55 +66,37 @@ textarea.box.input {
 	background-image: url("/public/images/buttons/item_buttons.png");
 }
 
-#recently-played h2 {
-	margin-left: -5px
-}
-
-#recently-played table {
-	width: 100%;
-	text-align: center;
-	margin-left: -4px;
-}
-
-#recently-played td {
-	vertical-align: top;
-}
-
-#recently-played .game {
-	font-family: "arial-rounded\ bold";
+.game {
 	padding: 5px;
+	width: 100%;
 }
 
-#recently-played .game:hover {
-	background: #0004;
-	border: 2px solid #8d1dd8;
-	margin: -2px;
-	background: linear-gradient(180deg,#1a0c23 0%, #492265 100%);
+.game #creator, .game #played {
+	margin: 5px 0px;
 }
 
-#recently-played .game #name {
-	font-size: 14px;
+.game #creator {
+	margin-top: 0px;
 }
 
-#recently-played .game:hover #name {
-	font-weight: bold;
-	letter-spacing: 1px;
+.game #name {
+	font-size: 20px;
+	width: 240px;
+	display: inline-block;
+	overflow: hidden;
+	white-space: pre;
+	text-overflow: ellipsis;
 }
 
-#recently-played .game #creator {
+.game #played {
 	font-family: "arial-rounded";
-}
-
-#recently-played .game #played {
-	font-family: "arial-rounded";
-	color: #9f7cb8;
 	font-style:italic;
 }
 
-#recently-played .game img {
-	width: 160px;
-	height: 90px;
-	object-fit: contain;
+.game img {
+	width: 180px;
+	height: 102px;
+	border: 2px solid #bc9600;
 }
 
 #friends h2 {
@@ -157,5 +139,6 @@ textarea.box.input {
 	font-family: 'Fira Mono',monospace;
 	font-size: 16px;
 	margin: 10px 0px;
-	margin-bottom: 15px;
+	margin-bottom: 5px;
+	text-align: center;
 }

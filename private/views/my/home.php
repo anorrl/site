@@ -30,7 +30,7 @@
 		$friends = $new_friends;
 	}
 
-	$page = new Page("Home", "my/home");
+	$page = new Page(".home", "my/home");
 	$page->clearStylesheets();
 
 	$page->addStylesheet("/css/home.css");
@@ -38,8 +38,8 @@
 
 	$page->loadHeaderV2();
 ?>
-<div style="display: flex;">
-	<div style="flex: 0.5">
+<table style="width: 100%">
+	<td style="vertical-align: top;">
 		<div class="card" style="width: fit-content; font-size: 14px; margin: 15px 5px;">
 			<h2>.home</h2>
 			<div id="container">
@@ -53,7 +53,7 @@
 				<div style="font-size:15px;">what's on your mind?</div>
 				<div style="margin-top:5px;" id="feeds-post-container">
 					<div id="result-post"></div>
-					<textarea class="box input" type="text" minlength="4" maxlength="256" placeholder="<?= $rand_status ?>" style="width: 403px;"></textarea>
+					<textarea type="text" minlength="4" maxlength="256" placeholder="<?= $rand_status ?>" style="width: 416px;resize: vertical;"></textarea>
 					<button class="button" style="margin-top: 5px">submit_status</button>
 				</div>
 				
@@ -87,8 +87,8 @@
 				</div>
 			</div>
 		</div>
-	</div>
-	<div style="flex: 0.5">
+	</td>
+	<td style="vertical-align: top;">
 		<div class="card">
 			<h2>.recently_played</h2>
 			<div id="container">
@@ -99,29 +99,28 @@
 					$game1 = $recentlyplayed[0];
 					$game2 = $recentlyplayed[1];
 				?>
-				<table style="width: 100%; text-align: left;">
+				<table class="game" style="width: 100%; text-align: left;" title="<?= $game1->name ?>">
 					<td width="190">
-						<a href="<?= $game1->getUrl() ?>"><img data-src="<?= $game1->getThumbsUrl(160, 90) ?>" width="180" height="102"></a>
+						<a href="<?= $game1->getUrl() ?>"><img data-src="<?= $game1->getThumbsUrl() ?>" width="180" height="102"></a>
 					</td>
 					<td>
-						<a href="<?= $game1->getUrl() ?>" style="font-size: 20px;"><?= $game1->name ?></a>
-						<div style="margin: 5px 0px"><a href="<?= $game1->creator->getUrl() ?>"><?= $game1->creator->name?></a></div>
-						<div style="margin: 5px 0px"><?= Utilities::GetTimeAgo($game1->getLastVisited($user)) ?></div>
+						<a id="name" href="<?= $game1->getUrl() ?>"><?= $game1->name ?></a>
+						<div id="creator"><a href="<?= $game1->creator->getUrl() ?>"><?= $game1->creator->name?></a></div>
+						<div id="played"><?= Utilities::GetTimeAgo($game1->getLastVisited($user)) ?></div>
 						
 						<button class="play-btn"></button>
 					</td>
 				</table>
-				<table style="width: 100%; text-align: right;">
-					
+				<table class="game" style="width: 100%; text-align: right;" title="<?= $game2->name ?>">
 					<td>
-						<a href="<?= $game2->getUrl() ?>" style="font-size: 20px;"><?= $game2->name ?></a>
-						<div style="margin: 5px 0px"><a href="<?= $game2->creator->getUrl() ?>"><?= $game2->creator->name?></a></div>
-						<div style="margin: 5px 0px"><?= Utilities::GetTimeAgo($game2->getLastVisited($user)) ?></div>
+						<a id="name" href="<?= $game2->getUrl() ?>"><?= $game2->name ?></a>
+						<div id="creator"><a href="<?= $game2->creator->getUrl() ?>"><?= $game2->creator->name?></a></div>
+						<div id="played"><?= Utilities::GetTimeAgo($game2->getLastVisited($user)) ?></div>
 						
 						<button class="play-btn"></button>
 					</td>
 					<td width="190">
-						<a href="<?= $game2->getUrl() ?>"><img data-src="<?= $game2->getThumbsUrl(160, 90) ?>" width="180" height="102"></a>
+						<a href="<?= $game2->getUrl() ?>"><img data-src="<?= $game2->getThumbsUrl() ?>" width="180" height="102"></a>
 					</td>
 				</table>
 				<?php else: ?>
@@ -199,8 +198,8 @@
 				
 			</div>
 		</div>-->
-	</div>
-</div>
+	</td>
+</table>
 <table class="feed-item" template style="display: none">
 	<td id="user">
 		<a href="">

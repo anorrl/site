@@ -3,6 +3,7 @@
 	namespace anorrl;
 
 	use anorrl\utilities\ClientDetector;
+	use anorrl\User;
 
 	class Page {
 
@@ -18,6 +19,7 @@
 		private bool $ignore_anorrl = false;
 		private bool $winter = false;
 		private string|null $event = null;
+		private User|null $profile_user = null;
 
 		function __construct(string $title, string|null $internal_name = null, bool $ignore_anorrl = true) {
 //			if(ClientDetector::IsAClient() && $title != "Login" && !str_starts_with($internal_name, "ide")) // assume studio
@@ -154,10 +156,10 @@
 			$this->loadTemplate("layouts/footer");
 		}
 
-		function loadHeaderV2() {
+		// THIS FUCKING SUCKS THIS FUCKING SUCKS
+		function loadHeaderV2(User|null $user = null) {
 			$this->addStylesheet("/css/new_base.css");
-			if(ARLAUTH && $this->internal_name != "anorrl_profile")
-				$this->addStylesheet(SESSION->user->getTypedURL("css?t=".time()), false);
+			$this->profile_user = $user;
 			$this->loadTemplate("layouts/header_v2");
 		}
 

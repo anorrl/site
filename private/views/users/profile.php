@@ -18,15 +18,11 @@
 	}
 
 	// holy fuck
-	$list_icon = $user->getSettings()->playerlisticon;
 	$bgm = $user->getSettings()->background_music;
 	$owner = false;
-	$online = $user->isOnline();
 	$items = $user->getWearing(null, true);
 	$friends = $user->getFriends();
 	$friends_count = count($friends);
-	$followers_count = $user->getFollowersCount();
-	$following_count = $user->getFollowingCount();
 	$profile_badges = $user->getProfileBadges();
 	$badges = $user->getUserBadges();
 	$badges_count = $user->getUserBadgesTotalCount();
@@ -82,7 +78,19 @@
 
 	$bio = MarkdownExtra::defaultTransform($user->blurb);
 
-	$page = new Page($owner ? "Your Profile" : "{$user->name}'s Profile", $owner ? "user_profile" : "anorrl_profile");
+	if(ARLAUTH) {
+		$_SESSION['ANORRL$Profile$ID'] = $user->id;
+	}
+	else {
+		if(isset($_SESSION['ANORRL$Profile$ID']))
+			unset($_SESSION['ANORRL$Profile$ID']);
+	}
+
+	$header_check_user = $user;
+
+	$page = new Page($owner ? ".your_profile" : "{$user->name}'s profile", $owner ? "user_profile" : "anorrl_profile");
+	$page->clearStylesheets();
+	
 	if($user->getSettings()->hashedProfilePictureExists())
 		$page->setIcon($user->getThumbsUrlProfile());
 	$page->addStylesheet("/css/cropper.min.css");
@@ -101,34 +109,10 @@
 
 	$page->addValue("profile", $user->id);
 
-	$page->loadHeader();
-
-	$owner_look = "it's you.";
-
-	if($owner) {
-		if(!isset($_SESSION['ANORRL$Owner$StopLooking']))
-			$_SESSION['ANORRL$Owner$StopLooking'] = 0;
-
-		$_SESSION['ANORRL$Owner$StopLooking']++;
-
-		if($_SESSION['ANORRL$Owner$StopLooking'] > 10)
-			$owner_look = "still you...";
-		
-		if($_SESSION['ANORRL$Owner$StopLooking'] > 20)
-			$owner_look = "you must really like yourself...";
-	}
-
-	if(ARLAUTH) {
-		$_SESSION['ANORRL$Profile$ID'] = $user->id;
-	}
-	else {
-		if(isset($_SESSION['ANORRL$Profile$ID']))
-			unset($_SESSION['ANORRL$Profile$ID']);
-	}
+	$page->loadHeaderV2($user);
 	
 	$page->loadTemplate("layouts/comments/templates");
 ?>
-
 <div id="crop-modal" class="box" modal>
 	<h2>crop yo shit!</h2>
 	<img id="cropper-img">
@@ -147,64 +131,10 @@
 		<button class="button" rel="modal:close">close</button>
 	</div>
 </div>
+
 <input type="file" hidden accept="image/*"/>
 
-<div id="profile-container" style="background-image: url('<?= $user->getThumbsUrlBanner() ?>');">
-	<div style="padding: 30px; display: flex;">
-		<div id="profile-picture">
-			<?php if($owner): ?>
-			<div id="controls">
-				<button class="button" data-method="upload-pfp">change</button>
-				<button class="button" data-method="remove-pfp">delete</button>
-			</div>
-			<?php endif ?>
-			<a title="<?= $owner ? "your" : "{$user->name}'s" ?> profile pic!" href="open-modal" target="__blank"><img data-src="<?= $user->getThumbsUrl(161)?>"></a>
-			<?php if($list_icon): ?>
-			<img src="<?= $list_icon->getThumbsUrl() ?>" id="icon" title="<?= $owner ? "your" : "{$user->name}'s" ?> playerlist icon">
-			<?php endif ?>
-		</div>
 
-		<div id="profile-stats"> 
-			<div style="background: none; padding: 0px;">
-			<div id="profile-name" style="margin-bottom:-3px">
-				<img <?php if(!$owner): ?>title="this means they're <?= $online ? "online" : "offline" ?>!"<?php endif ?> src="/public/images/icons/status/<?= $online ? "online" : "offline" ?>.png" width="12">
-					<?= $user->name ?>
-					<?php if($user->admin): ?>
-					<img src="/public/images/icons/shield.png" style="height: 18px; margin-bottom: -3px;" title="this fellas is an admin!!!">
-					<?php endif ?>
-			</div>
-				<div style="display: inline-block;font-size: 9px;padding-top: 0px;font-style: italic;">(<?= $user->pronouns ?>)</div>
-			</div>
-			<?php if($user->getLatestStatus()): ?>
-			<div style="padding-top: 5px; font-style: italic">
-				<span class="quote">"</span><?= $user->getLatestStatus()->content ?><span class="quote">"</span>
-			</div>
-			<?php endif ?>
-			<div style="padding-top: 5px;">
-				<a href="<?= $user->getTypedURL("friends")   ?>"><b id="friends-count"><?= $friends_count   ?></b> <span id="friends-label">Friend<?=   $friends_count   == 1 ? "" : "s"  ?></span></a> |
-				<a href="<?= $user->getTypedURL("followers") ?>"><b id="followers-count"><?= $followers_count ?></b> <span id="followers-label">Follower<?= $followers_count == 1 ? "" : "s"  ?></span></a> |
-				<a href="<?= $user->getTypedURL("following") ?>"><b><?= $following_count ?></b> Following</a>
-			</div>
-			
-			<div style="margin-top: 5px;">
-				<?php if($owner): ?>
-					<button class="button"><?= $owner_look ?></button>
-				<?php else: ?>
-					<button class="button" id="follow-btn">follow</button>
-					<button class="button" id="friend-btn">friend</button>
-					<button class="button" id="block-btn" >block</button>
-				<?php endif ?>
-			</div>
-			<?php if($owner): ?>
-			<div id="banner-controls">
-				<button class="button" data-method="upload-banner">change</button>
-				<button class="button" data-method="remove-banner">delete</button>
-			</div>
-			<?php endif ?>
-		</div>	
-		
-	</div>
-</div>
 
 <?php if($has_creations): ?>
 <div class="box" id="buttons">
@@ -214,35 +144,42 @@
 
 <div data-tab="about">
 <?php endif ?>
-	<div style="display: flex; gap: 10px;">
-		<?php if($user->blurb != "" || $owner): ?>
-		<div style="flex: 1;">
-			<h4 class="page-title">.about <?php if($owner): ?><button id="profile-edit-btn"><img src="/public/images/icons/pencil.png"></button><?php else: ?><a id="profile-viewsrc-btn">(view)</a><?php endif ?></h4>
-			<div class="box" id="profile-bio" <?php if(!$bgm): ?>style="max-width:910px"<?php endif ?>>
-				<div id="final">
-					<?php if($user->blurb == ""): ?>
-					<i class="missing-bio">Seems like you have no bio set...<br>Did you know you can use markdown?</i>
-					<?php else: ?>
-					<?= $bio ?>
-					<?php endif ?>
-				</div>
-				<?php if($owner): ?>
-				<form id="edit" data-action="/users/update/bio" style="display: none">
-					<textarea name="ANORRL$Update$Profile$Bio" class="box input" style="width: <?php if($bgm): ?>582px<?php else: ?>900px<?php endif ?>;height:200px"><?= $user->blurb ?></textarea>
-					<input style="margin-top:5px" type="submit" class="button" value="update">
-				</form>
+	
+	<?php if($user->blurb != "" || $owner): ?>
+	<div class="card" style="vertical-align: top">
+		<h2 class="page-title" style="width: <?= $owner ? 76 : 110 ?>px;width: fit-content;">.about <?php if($owner): ?><button id="profile-edit-btn"><img src="/public/images/icons/pencil.png"></button><?php else: ?><a id="profile-viewsrc-btn">(view)</a><?php endif ?></h2>
+		<div container id="profile-bio" style="max-width:910px">
+			<div id="final">
+				<?php if($user->blurb == ""): ?>
+				<i class="missing-bio">Seems like you have no bio set...<br>Did you know you can use markdown?</i>
 				<?php else: ?>
-					<div id="src" style="display: none">
-						<h4 style="margin-bottom: 5px;margin-top: 5px;margin-left: 5px;">viewing <?= $user->name ?>'s markdown!</h4>
-						<hr>
-						<code class="box input" style="width: <?= $bgm ? "582px" :"auto" ?>;max-height:200px;display: block;white-space: pre;overflow: auto;"><?= $user->blurb ?></code>
-					</div>
+				<?= $bio ?>
 				<?php endif ?>
 			</div>
+			<?php if($owner): ?>
+			<form id="edit" data-action="/users/update/bio" style="display: none">
+				<textarea name="ANORRL$Update$Profile$Bio" class="box input" style="width: 850px;height:140px"><?= $user->blurb ?></textarea>
+				<input style="margin-top:5px" type="submit" class="button" value="update">
+			</form>
+			<?php else: ?>
+				<div id="src" style="display: none">
+					<h4 style="margin-bottom: 5px;margin-top: 5px;margin-left: 5px;">viewing <?= $user->name ?>'s markdown!</h4>
+					<hr>
+					<code class="box input" style="width: auto;max-height:200px;display: block;white-space: pre;overflow: auto;"><?= $user->blurb ?></code>
+				</div>
+			<?php endif ?>
 		</div>
-		<?php endif ?>
+	</div>
+	<?php endif ?>
+	<?php if($bgm || $has_friends): ?>
+	<style>
+		table.card td {
+			vertical-align: top;
+		}
+	</style>
+	<table class="card" style="width: 940px; border-spacing: 0px;">
 		<?php if($bgm): ?>
-		<div style="margin: 0 auto;">
+		<td width="315" style="vertical-align: top">
 			<h4 class="page-title">.music</h4>
 			<div style="margin-bottom: 5px;">
 				<div style="width: 300px; white-space: nowrap;">
@@ -263,26 +200,37 @@
 					></div>
 				</div>
 			</div>
-		</div>
+		</td>
 		<?php endif ?>
-	</div>
-	<?php if($has_friends): ?>
-	<h4 class="page-title">.friends (<?= $friends_count ?>) <a href="<?= $user->getTypedURL("friends") ?>">(show more)</a></h4>
-	<div class="box">
-		<ul class="horizontal" style="height: auto;">
-	<?php foreach($friends as $friend): ?>
-			<li>
-				<div class="badge" title="<?= $friend->name ?>">
-					<a href="<?=$friend->getURL() ?>">
-						<img data-src="<?= $friend->getThumbsURL() ?>">
-						<div><?= $friend->name ?></div>
-					</a>
-				</div>
-			</li>
-	<?php endforeach ?>
-		</ul>
-	</div>
+		<td>
+		<?php if($has_friends): ?>
+			<h4 class="page-title">.friends (<?= $friends_count ?>) <a href="<?= $user->getTypedURL("friends") ?>">(show more)</a></h4>
+			<div class="box">
+				<ul class="horizontal" style="height: auto;">
+			<?php foreach($friends as $friend): ?>
+					<li>
+						<div class="friend" title="<?= $friend->name ?>">
+							<a href="<?=$friend->getURL() ?>">
+								<img data-src="<?= $friend->getThumbsURL() ?>">
+								<div><?= $friend->name ?></div>
+							</a>
+						</div>
+					</li>
+			<?php endforeach ?>
+				</ul>
+			</div>
+		<?php else: ?>
+			<h4 class="page-title">.friends</h4>
+			<div class="box" >
+				<div id="no-character-items" style="height: 242px;">
+				<b><?= $user->name ?> has no friends!</b>
+			</div>
+			</div>
+		<?php endif ?>
+		</td>
+	</table>
 	<?php endif ?>
+
 	<?php if($fav_places_count > 0): ?>
 	<h4 class="page-title">.favourite_games (<?= $fav_places_count ?>) <a href="<?= $user->getTypedURL("favourites#places") ?>">(show more)</a></h4>
 	<div class="box">
@@ -301,24 +249,26 @@
 		</ul>
 	</div>
 	<?php endif ?>
-	<div class="multi-titles">
-		<div>
+	<table style="width: 100%; table-layout: fixed;">
+		<td>
 			<h4 class="page-title">.character</h4>
-		</div>
-		<div>
+		</td>
+		<td>
 			<h4 class="page-title">.items</h4>
-		</div>
-	</div>
-	<div class="box" id="character-container" style="z-index: 2">
-		<div style="text-align: center;">
-			<div class="thumbnail-holder" width="300" height="300">
-				<button id="thumbnail-switcher" data-3d></button>
-				<span class="thumbnail-span" data-3d-url="/thumbnail/get?user=<?= $user->id ?>" style="width:300px;height:300px"></span>
-				<img data-src="<?= $user->getThumbsUrlAvatar() ?>" width="300">
+		</td>
+	</table>
+	<table class="box" id="character-container" style="z-index: 2; width: 100%;table-layout: fixed;">
+		<td style="border-right: 1px solid #bc9600;">
+			<div style="text-align: center;">
+				<div class="thumbnail-holder" width="300" height="300">
+					<button id="thumbnail-switcher" data-3d></button>
+					<span class="thumbnail-span" data-3d-url="/thumbnail/get?user=<?= $user->id ?>" style="width:300px;height:300px"></span>
+					<img data-src="<?= $user->getThumbsUrlAvatar() ?>" width="300">
+				</div>
 			</div>
-		</div>
+		</td>
 		<?php if(count($items) > 0): ?>
-		<div id="character-items">
+		<td><div id="character-items">
 			<?php foreach($items as $item): ?>
 				<div class="accoutrement-item">
 					<a href="<?= $item->getURL() ?>" title="<?= $item->name ?>">
@@ -327,12 +277,15 @@
 				</div>
 			<?php endforeach ?>
 		</div>
+	</td>
 		<?php else :?>
-		<div id="no-character-items">
-			<b><?= $user->name ?> has no items!</b>
-		</div>
+		<td>
+			<div id="no-character-items">
+				<b><?= $user->name ?> has no items!</b>
+			</div>
+		</td>
 		<?php endif ?>
-	</div>
+	</table>
 	
 	<?php if(count($random_items) > 0): ?>
 	<h4 class="page-title">.collection <a href="<?= $user->getTypedURL("inventory") ?>">(show more)</a></h4>
@@ -460,5 +413,5 @@
 	
 </script>
 <?php
-	$page->loadFooter();
+	$page->loadFooterV2();
 ?>

@@ -45,7 +45,7 @@ ANORRL.User = {
 	},
 	Friend: function() {
 		$.post(this.GetURL("friend"), {'ANORRL$Friend$Request': true}, function(data) {
-			if(!data['success'] && data.includes("reason"))
+			if(!data['success'] && data["reason"])
 				ANORRL.MessageBox.Show(2, data['reason']);
 
 			$("#friends-count").html(data['count']);
@@ -57,7 +57,7 @@ ANORRL.User = {
 
 	UpdateFollowButton: function() {
 		$.get(this.GetURL("follow"), function(data) {
-			if(!data['success'] && data.includes("reason"))
+			if(!data['success'] && data["reason"])
 				ANORRL.MessageBox.Show(2, data['reason']);
 			
 			$("#followers-count").html(data['count']);
@@ -107,42 +107,50 @@ $(function(){
 		reader.readAsDataURL(this.files[0]);
 	})
 
+	function getDatBlob(blob) {
+		var type = $('#cropper-img').parent().attr("type");
+		if(type != "pfp" && type != "banner") {
+			ANORRL.MessageBox.Show(2, "Something went wrong!");
+			return;
+		}
+		
+		const formData = new FormData();
+		formData.append('croppedImage', blob);
+		$.ajax('/users/update/' + type, {
+			method: 'POST',
+			data: formData,
+			processData: false,
+			contentType: false,
+			success: function(data) {
+				if(data['success']) {
+					var image = $("#cropper-img").cropper("getCroppedCanvas").toDataURL(type == "banner" ?  'image/png' :  'image/jpeg');
+					
+					if(type == "banner") {
+						$("#profile-container").css("background-image", "url("+image+")");
+					} else {
+						$("#profile-picture img").attr("src", image);
+						$(".header-pfp-image").attr("src", image);
+					}
+				}
+				else {
+					ANORRL.MessageBox.Show(2, "Something went wrong: " + data['reason']);
+				}
+			},
+			error: function() {
+				ANORRL.MessageBox.Show(2, 'Upload error');
+			},
+		});
+		
+		
+	}
+
 	$("#crop-modal button[rel='save']").click(function() {
 		var type = $('#cropper-img').parent().attr("type");
 		if(type != "pfp" && type != "banner") {
 			ANORRL.MessageBox.Show(2, "Something went wrong!");
 			return;
 		}
-		$('#cropper-img').data("cropper").getCroppedCanvas().toBlob((blob) => {
-			const formData = new FormData();
-			formData.append('croppedImage', blob);
-			$.ajax('/users/update/' + type, {
-				method: 'POST',
-				data: formData,
-				processData: false,
-				contentType: false,
-				success(data) {
-					if(data['success']) {
-						var image = $("#cropper-img").cropper("getCroppedCanvas").toDataURL(type == "banner" ?  'image/png' :  'image/jpeg');
-						
-						if(type == "banner") {
-							$("#profile-container").css("background-image", "url("+image+")");
-						} else {
-							$("#profile-picture img").attr("src", image);
-							$(".header-pfp-image").attr("src", image);
-						}
-					}
-					else {
-						ANORRL.MessageBox.Show(2, "Something went wrong: " + data['reason']);
-					}
-				},
-				error() {
-					ANORRL.MessageBox.Show(2, 'Upload error');
-				},
-			});
-			
-			
-		}, type == "banner" ?  'image/png' :  'image/jpeg');
+		$('#cropper-img').data("cropper").getCroppedCanvas().toBlob(getDatBlob, type == "banner" ?  'image/png' :  'image/jpeg');
 	})
 
 	$("button[data-method]").click(function() {

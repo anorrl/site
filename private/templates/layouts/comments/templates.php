@@ -1,8 +1,8 @@
-<div class="comment" template>
-	<div class="profile-container">
+<table class="comment" template>
+	<td class="profile-container">
 		<a target="__blank"><img width="100"></a>
-	</div>
-	<div class="contents-flex-container">
+	</td>
+	<td class="contents-flex-container">
 		<div class="contents-container box">
 			<div style="padding: 10px">
 				<div id="details">
@@ -14,10 +14,10 @@
 				<div id="contents"></div>
 			</div>
 		</div>
-	</div>
-</div>
-<div class="comment-right" template>
-	<div class="contents-flex-container">
+	</td>
+</table>
+<table class="comment-right" template>
+	<td class="contents-flex-container">
 		<div class="contents-container box">
 			<div style="padding: 10px">
 				<div id="details">
@@ -29,8 +29,8 @@
 				<div id="contents"></div>
 			</div>
 		</div>
-	</div>
-	<div class="profile-container">
+	</td>
+	<td class="profile-container">
 		<a target="__blank"><img width="100"></a>
-	</div>
-</div>
+	</td>
+</table>

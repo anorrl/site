@@ -8,7 +8,7 @@ ANORRL.Launcher = {
         ANORRL.Launcher.Launching = false;
         $("[rel='modal:close']").trigger("click");
     },
-    LaunchStudio: function(placeid = null) {
+    LaunchStudio: function(placeid) {
         if(this.Launching)
             return;
         this.Launching = true;
@@ -21,7 +21,9 @@ ANORRL.Launcher = {
         })
         setTimeout(this.Close, 2500);
     },
-    LaunchGame: function(id, server = false) {
+    LaunchGame: function(id, server) {
+		if(server == null)
+			server = false;
         if(this.Launching)
             return;
         this.Launching = true;

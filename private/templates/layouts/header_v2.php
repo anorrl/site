@@ -1,3 +1,22 @@
+<?php
+	if(session_status() == PHP_SESSION_NONE)
+		session_start();
+
+	if($this->internal_name != "user_profile")
+		unset($_SESSION['ANORRL$Owner$StopLooking']);
+
+	if($this->internal_name != "anorrl_profile")
+		unset($_SESSION['ANORRL$Profile$ID']);
+
+	if($this->internal_name != "anorrl_asset")
+		unset($_SESSION['ANORRL$Asset$ID']);
+
+	if(ARLAUTH)
+		$this->addValue("nightbg",SESSION->settings->nightbg);
+
+	$this->addValue("authenticated", ARLAUTH);
+	$event_style = $this->event ? "background:url('/public/images/header/header_new_{$this->event}.jpg?v=1');" : "";
+?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -21,16 +40,17 @@
 	data-<?= $data['name'] ?>="<?= is_bool($data['value']) ? ($data['value'] ? "true":"false") : $data['value'] ?>"
 	<?php endforeach ?>
 	>
-		<div id="body-container">
-			<?php if(ARLAUTH): ?>
-			<div id="account-panel">
+		<table id="body-container" >
+			<td style="vertical-align: top;">
+			<div id="account-panel" >
 				<div id="panel">
-					<div style="display: flex; font-family: 'Punktype';">
-						<div>
-							<img id="profile" src="<?= SESSION->user->getThumbsUrl() ?>">
-						</div>
-						<div style="margin: auto; flex: 1; text-shadow: 0px 0px 5px black;font-size: 14px;"><?= SESSION->user->name ?></div>
-					</div>
+					<table style="width: 100%; font-family: 'Punktype';">
+						<td width="74">
+							<img id="profile" src="<?= ARLAUTH ? SESSION->user->getThumbsUrl() : "/public/images/auth/no_pfp.jpg" ?>">
+						</td>
+						<td style="text-shadow: 0px 0px 5px black;font-size: 14px;"><?= ARLAUTH ? SESSION->user->name : "No account" ?></td>
+					</table>
+					<?php if(ARLAUTH): ?>
 					<hr style="border: 1px solid black;">
 					<table style="text-align: center; width: 100%">
 						<tbody>
@@ -47,6 +67,11 @@
 							</tr>
 						</tbody>
 					</table>
+					<?php endif ?>
+				</div>
+				<?php if(ARLAUTH): ?>
+				<div id="links" style="border-bottom: 2px solid black; text-align: center">
+					<button onclick="ANORRL.Logout()">logout</button>
 				</div>
 				<div id="links">
 					<?php if(SESSION->user->admin) :?>
@@ -58,13 +83,22 @@
 					<a <?php if($this->internal_name == "my/groups"):    ?>selected<?php endif ?> href="/my/groups" style="background: url('/public/images/buttons/groups.png')">groups</a>
 					<a <?php if($this->internal_name == "my/profile"):   ?>selected<?php endif ?> href="/my/account" style="background: url('/public/images/buttons/settings.png')">settings</a>
 				</div>
+				<?php else: ?>
+				<div id="links" style="text-align: center;">
+					<div style="padding: 6px;">Seems like you don't have an account.</div>
+					<div style="padding: 6px;padding-top: 0px;">Would you like to:</div>
+					<a <?php if($this->internal_name == "login"): ?>selected<?php endif ?> href="/login" style="background: url('/public/images/buttons/login.png')">login</a>
+					<div style="padding: 6px;\\\\\\">Or</div>
+					<a <?php if($this->internal_name == "regoster"): ?>selected<?php endif ?> href="/" style="background: url('/public/images/buttons/signup.png')">signup</a>
+
+				</div>
+				<?php endif ?>
 			</div>
-			<?php endif ?>
+			</td>
+			<td>
 			<div id="page-container">
 				<header>
-					<div id="domain">
-						<a href="/" title="I AM SCREAMING AT YOU!"><img src="" height="160"></a>
-					</div>
+					<?php $this->loadTemplate($this->profile_user ? "layouts/banner/profile" : "layouts/banner/main") ?>
 					<div id="links">
 						<div id="container">
 							<a <?php if($this->internal_name == "my/home"):  ?>selected<?php endif ?> href="/my/home" class="header-link-button" style="background: url('/public/images/buttons/home.png')">Home</a>

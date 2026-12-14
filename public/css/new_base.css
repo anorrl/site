@@ -1,4 +1,11 @@
 /*  todo: sort this shit */
+:root {
+	--border-color: #bc9600;
+	--lighter-border-color: #9f60c9;
+	--button-border-color: #8d1dd8;
+	--line-border-color: #9f60c9;
+	--special-pink: #EFD8FF;
+}
 
 body {
 	background: url("/public/images/graffiti.png");
@@ -39,9 +46,7 @@ body {
 
 #body-container {
 	margin: 50px auto;
-	display: flex;
 	width:1200px;
-	align-items: flex-start;
 }
 
 #account-panel {
@@ -54,6 +59,7 @@ body {
 #page-container {
 	width: 970px;
 	border: 6px solid black;
+	margin: 0 auto;
 }
 
 #page-container header #domain {
@@ -133,7 +139,8 @@ body {
 
 #page-container .page, #account-panel #links {
 	background: #353535;
-	background: linear-gradient(0deg,#202020 0%, #353535 100%);
+	background-image: url("/public/images/gradients/gray.png");
+	background-size: 100% 100%;
 	padding: 10px;
 }
 
@@ -141,7 +148,7 @@ body {
 	margin: 5px;
 }
 
-.card h2 {
+.card > h2 {
 	margin: 0px;
 	margin-left: 5px;
 	margin-bottom: -7px;
@@ -153,17 +160,18 @@ body {
 	font-size: 14px;
 }
 
-.card #container {
+.card #container, .card div[container], .box.assetholder, .box {
 	padding: 10px;
 	padding: 10px;
 	border: 2px solid #bc9600;
 	background: #853abc;
-	background: linear-gradient(0deg,#340354 0%, #853abc 100%);
+	background-image: url("/public/images/gradients/purple.png");
+	background-size: 100% 100%;
 	color: white;
 }
 
 a {
-	color: #d1aa0c;
+	color: #eca00f;
 	text-decoration: none;
 }
 
@@ -177,31 +185,34 @@ input, textarea {
 	padding: 5px;
 	border: 2px solid #bc9600;
 	background: #853abc;
-	background: linear-gradient(180deg,#340354 0%, #853abc 100%);
+	background-image: url("/public/images/gradients/purple_input.png");
+	background-size: 100% 100%;
 	color: white;
 }
 
-input[type='submit'], button {
+input[type='submit'], button, .button {
 	border: 2px solid #bc9600;
 	font-size: 14px;
 	padding: 5px 15px;
 	font-weight: bold;
 	background: #DDC337;
 	/* for wiz khalifa */
-	background: linear-gradient(180deg,#DDC337 0%, #725722 100%);
+	background-image: url("/public/images/gradients/yellow.png");
+	background-size: 100% 100%;
 	color: white;
 	cursor: pointer;
 	user-select: none;
 }
 
-input[type='submit']:hover, button, input::file-selector-button:hover {
+input[type='submit']:hover, button, .button input::file-selector-button:hover {
 	filter: brightness(1.15);
 	color: white;
 }
 
-button:active, input[type='submit']:active, input[type='submit'].active, input[type='submit'][selected], input::file-selector-button:active {
+button:active, .button:active, .button.active, .button[selected], input[type='submit']:active, input[type='submit'].active, input[type='submit'][selected], input::file-selector-button:active {
 	background: #512270;
-	background: linear-gradient(0deg,#DDC337 0%, #725722 100%);
+	background-image: url("/public/images/gradients/yellow_active.png");
+	background-size: 100% 100%;
 	filter: brightness(1.15);
 }
 
@@ -221,7 +232,8 @@ hr {
 
 #account-panel #panel {
 	background: #FBCC03;
-	background: linear-gradient(180deg,#FBCC03 0%, #C39E02 100%);
+	background-image: url("/public/images/gradients/yellow_panel.png");
+	background-size: 100% 100%;
 	text-align: center;
 	padding: 15px;
 	border-bottom: 2px solid black;
@@ -275,7 +287,10 @@ hr {
 
 .page #icons {
 	position: absolute;
-	inset: 0px;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+	bottom: 0px;
 	background: url("/public/images/background.png?");
 }
 
@@ -296,7 +311,6 @@ footer #container {
 footer #container .legalese {
 	float:right;
 	display: block;
-	border-left: 1px solid var(--lighter-border-color);
 	padding: 10px;
 	margin-top: -10px;
 }
@@ -335,4 +349,81 @@ footer #links a {
 	width: 21px;
 	border-width: 2px;
 	text-align: center;
+}
+
+*[template] {
+	display: none !important;
+}
+
+
+.box.assetholder {
+	text-align: center;
+}
+
+/* name */
+.box.assetholder #name {
+	margin: 5px 0px;
+	margin-bottom: 3px;
+	width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* image container */
+.box.assetholder #img-container {
+	border-bottom: 1px solid var(--lighter-border-color);
+	padding: 5px 0px;
+}
+.box.assetholder #img-container img {
+	width: 206px;
+	height: 206px;
+	display: inline-block;
+	object-fit: cover;
+}
+
+ul.horizontal  {
+	margin: 0px;
+	padding: 0px;
+	list-style: none;
+	overflow: hidden;
+	margin: auto;
+}
+
+ul.horizontal li {
+	float: left;
+	padding: 5px;
+}
+
+.multi-titles {
+	display: flex;
+}
+
+.multi-titles > div {
+	flex: 1;z-index: 1;
+}
+
+.multi-titles .page-title {
+	padding-bottom: 3px;
+	margin-bottom: 0px;
+}
+
+.page-title, .page-slogan {
+	margin: 0px;
+	margin-left: 5px;
+	margin-bottom: -7px;
+	background: black;
+	width: fit-content;
+	padding: 10px;
+	padding-top: 5px;
+	padding-right: 15px;
+}
+
+.page-slogan {
+	margin-left: 1px
+}
+
+.status {
+	font-size: 18px;
+	text-align: center;
+	margin: 30px auto;
+	display: none;
 }

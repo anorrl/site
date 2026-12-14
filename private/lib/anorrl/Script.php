@@ -56,6 +56,7 @@
 		public static function SignNonScript($data, string|null $header = "arlsig") {
 			if(!is_null($header)) {
 				$data = self::ReplacePlaceholderStatic($data, "domain", \CONFIG->domain);
+				$data = self::ReplacePlaceholderStatic($data, "gamedomain", "assetgame.".\CONFIG->baseurl);
 				$data = self::ReplacePlaceholderStatic($data, "scheme", \CONFIG->prefer_https ? "https" : "http");
 				
 				$signed_data = "\r\n".$data;

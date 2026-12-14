@@ -4,10 +4,9 @@ div[data-tab] {
 
 #profile-container {
 	position:relative;
-	width: 970px;
-	height: 220px;
+	/*width: 950px;*/
+	height: 214px;
 	background-color:black;
-	border: 2px solid var(--border-color);
 	background-size: 100%;
 }
 
@@ -66,12 +65,10 @@ div[data-tab] {
 }
 
 #profile-stats {
+	-webkit-user-select: none;
+	-moz-user-select: none;
 	user-select: none;
-	display: flex;
-	justify-content: center;
-	flex-direction: column;
-	gap: 3px;
-	margin-left: 15px;
+	padding-left: 15px;
 }
 
 #profile-stats div {
@@ -145,7 +142,7 @@ div[data-tab] {
 }
 
 #character-container {
-	padding: 5px; display: flex;
+	padding: 5px;
 }
 
 #character-container > div {
@@ -171,7 +168,6 @@ div[data-tab] {
 	font-family: 'Fira Mono';
 	max-height: 300px;
 	overflow: auto;
-	max-width:596px;
 	overflow-wrap: break-word;
 }
 
@@ -199,9 +195,11 @@ div[data-tab] {
 }
 
 .accoutrement-item:hover {
-	border: 2px solid var(--border-color);
+	border: 2px solid #bc9600;
 	margin: -2px auto;
-	background: linear-gradient(0deg,#9c37df 0%, #512270 100%);
+	background: #853abc;
+	background-image: url("/public/images/gradients/purple_input.png");
+	background-size: 100% 100%;
 }
 
 .accoutrement-item img {
@@ -209,23 +207,21 @@ div[data-tab] {
 }
 
 #character-items {
-	display: grid; grid-template-columns: repeat(4, 1fr);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
 	gap: 5px;
 	height: 300px;
 	overflow: auto;
-	border-left: 1px solid var(--lighter-border-color);
+	
 }
 
 #no-character-items {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-left: 1px solid var(--lighter-border-color);
+	text-align: center;
 	font-size: 16px;
 	font-family: 'Fira Mono'
 }
 
-.badge, .game, .item {
+.badge, .friend, .game, .item {
 	text-align: center;
 	width: fit-content;
 	font-size: 12px;
@@ -234,21 +230,28 @@ div[data-tab] {
 	padding: 5px;
 }
 
-.badge:hover, .game:hover, .item:hover {
-	border: 2px solid var(--border-color);
+.badge:hover, .friend:hover, .game:hover, .item:hover {
+	border: 2px solid #bc9600;
 	margin: -2px;
-	background: linear-gradient(0deg,#9c37df 0%, #512270 100%);
+	background: #853abc;
+	background-image: url("/public/images/gradients/purple_input.png");
+	background-size: 100% 100%;
 }
 
-.badge img, .game img, .item img {
+.badge img, .friend img, .game img, .item img {
 	object-fit: cover;
 	width:115px;
 	height:115px;
 }
 
+.friend img {
+	width:99px;
+	height:99px;
+}
+
 .item img {
-	width:139px;
-	height:139px;
+	width:125px;
+	height:125px;
 }
 
 .game #name, .item #name {
@@ -259,7 +262,7 @@ div[data-tab] {
 }
 
 .item #name {
-	width: 139px;
+	width: 134px;
 }
 
 ul.horizontal {
@@ -268,15 +271,14 @@ ul.horizontal {
 }
 
 #buttons {
-	display: flex;
-	gap: 5px;
 	margin-top: 5px;
 	text-align: center;
 }
 
 #buttons .button {
-	flex: 1;
 	text-decoration: none;
+	width: 45%;
+	display: inline-block;
 }
 
 .cropper-container {

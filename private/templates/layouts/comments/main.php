@@ -3,7 +3,7 @@
 <?php if(ARLAUTH): ?>
 <div class="box" style="padding: 10px 20px" id="comment-post-container">
 	<h3 class="page-slogan">.post_something_cool!</h3>
-	<textarea maxlength="256" minlength="4" class="box input" style="width: 914px" placeholder="hurr durr i love this!!!"></textarea>
+	<textarea maxlength="256" minlength="4" style="width: 892px;" placeholder="hurr durr i love this!!!"></textarea>
 	<div class="comment-error">you did something bad: <span></span></div>
 	<button class="button" style="margin-top: 5px" submit>submit</button>
 	<button class="button" style="margin-top: 5px;float: right;" refresh>refresh</button>
@@ -28,7 +28,7 @@
 	<div id="comments-pager" style="margin: 0 auto;text-align: center">
 		<hr>
 		<a href="javascript:ANORRL.Comments.PrevPage()" id="back-pager">&lt;&lt; back</a>
-		<input class="box input" type="text" maxlength="3" value="1" style="width: 25px;text-align: center;padding: 2px 4px;"> of <span id="page-counter">1</span>
+		<input type="text" maxlength="3" value="1" style="width: 25px;text-align: center;padding: 2px 4px;"> of <span id="page-counter">1</span>
 		<a href="javascript:ANORRL.Comments.NextPage()" id="next-pager">next &gt;&gt;</a>
 	</div>
 </div>

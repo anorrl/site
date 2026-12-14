@@ -18,7 +18,8 @@
 					</div>
 					<div style="clear:both"></div>
 				</footer>
+				</td>
 			</div>
-		</div>
+		</table>
 	</body>
 </html>

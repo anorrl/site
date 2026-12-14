@@ -1443,7 +1443,7 @@
 			if(!file_exists(get_path_file("users{$path}")))
 				return "/public/images/thumbnails/unavailable.jpg";
 
-			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl.$path;
+			return "//cdn.".\CONFIG->baseurl.$path;
 		}
 
 		function getThumbsUrlProfile(int $size_x = -1, int $size_y = -1): string {
@@ -1458,7 +1458,7 @@
 				return "/public/images/profile_pictures/pfp_$rand_pic.png";
 			}
 			
-			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/profiles/{$hash}.png";
+			return "//cdn.".\CONFIG->baseurl."/profiles/{$hash}.png";
 		}
 
 		function getThumbsUrlBanner(): string {
@@ -1470,14 +1470,14 @@
 				return "/api/background?t=".md5($this->name.strval(time()));
 			}
 			
-			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/banners/{$hash}";
+			return "//cdn.".\CONFIG->baseurl."/banners/{$hash}";
 		}
 
 		function getThumbsUrlAvatar(int $size_x = -1, int $size_y = -1): string {
 			if(!file_exists(get_user_render_path($this->currentoutfitmd5, ARLRENDER)))
 				return "/public/images/thumbnails/unavailable.jpg";
 
-			return (\CONFIG->prefer_https ? "https":"http")."://cdn.".\CONFIG->baseurl."/renders/{$this->currentoutfitmd5}/image.png";
+			return "//cdn.".\CONFIG->baseurl."/renders/{$this->currentoutfitmd5}/image.png";
 		}
 
 		function getTypedURL(string $path) {
