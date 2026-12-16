@@ -106,7 +106,7 @@
 </div>
 <br style="display:block; clear:both;">-->
 <div class="card">
-	<h2>notice</h2>
+	<h2>.notice</h2>
 	<div id="container" style="text-align: center">
 		page about to be reworked because it was ass.
 	</div>

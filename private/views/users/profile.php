@@ -133,7 +133,7 @@
 <input type="file" hidden accept="image/*"/>
 
 <div class="card" title="wont be until later but it was a sore sight to see so i might aswell remove it to prevent anymore eyeballs from being singed.">
-	<h2>notice</h2>
+	<h2>.notice</h2>
 	<div id="container" style="text-align: center">
 		page about to be reworked because it was ass.
 	</div>

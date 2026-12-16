@@ -27,7 +27,7 @@
 	<div style="width:350px; text-align: center" >
 		<h3>.settings</h3>
 		<form class="box" style="padding: 10px;">
-			<table class="box input" width="200" style="text-align: left; margin: 0 auto;">
+			<table class="box" width="200" style="text-align: left; margin: 0 auto;">
 				<tr title="Night time! (created by Sukaira)">
 					<td>Night Background</td>
 					<td style="text-align: center">
@@ -49,7 +49,7 @@
 			</table>
 			<hr>
 			<div style="margin-top: 5px;">
-				<input class="button" type="submit" value="update">
+				<input type="submit" value="update">
 			</div>
 			<input type="hidden" name="ANORRL$Update$Settings$Toggles">
 		</form>
@@ -58,9 +58,9 @@
 	<div style="width: 350px; text-align: center">
 		<h3>.profile_css</h3>
 		<form class="box">
-			<textarea style="max-width: 300px; height: 150px; resize: vertical; overflow: scroll visible; width: 300px; overflow-wrap: normal; white-space: pre;" class="box input" name="ANORRL$Update$Profile$CSS" placeholder="remember: this will apply to the whole site and on your profile for other users."><?= $settings->css; ?></textarea>
+			<textarea style="max-width: 300px; height: 150px; resize: vertical; overflow: scroll visible; width: 300px; overflow-wrap: normal; white-space: pre;" name="ANORRL$Update$Profile$CSS" placeholder="remember: this will apply to the whole site and on your profile for other users."><?= $settings->css; ?></textarea>
 			<hr>
-			<input class="button" type="submit" value="style!">
+			<input type="submit" value="style!">
 		</form>
 	</div>
 </div>
@@ -68,15 +68,15 @@
 	<div style="width: 350px; text-align: center">
 		<h3>.change_your_name</h3>
 		<form class="box"  style="padding: 10px;">
-			<input class="box input" name="ANORRL$Update$Settings$Username" style="text-align: center;width: 182px;" minlength="3" maxlength="20" value="<?= $user->name ?>">
-			<input class="button" type="submit" value="change">
+			<input name="ANORRL$Update$Settings$Username" style="text-align: center;width: 182px;" minlength="3" maxlength="20" value="<?= $user->name ?>">
+			<input type="submit" value="change">
 		</form>
 	</div>
 	<div style="width: 350px; text-align: center">
 		<h3>.change_your_password</h3>
 		<form class="box"  style="padding: 10px;">
-			<input class="box input" type="password" name="ANORRL$Update$Settings$Password" style="text-align: center;width: 182px;" minlength="7">
-			<input class="button" type="submit" value="change">
+			<input type="password" name="ANORRL$Update$Settings$Password" style="text-align: center;width: 182px;" minlength="7">
+			<input type="submit" value="change">
 		</form>
 	</div>
 </div>
@@ -99,7 +99,7 @@
 		</div>
 		<?php endif ?>
 		<form class="box" style="padding: 10px;margin-top: 5px;">
-			<input name="ANORRL$Update$Profile$BGM" style="text-align: center" class="box input" value="<?= $bgm ? $bgm->id : "" ?>">
+			<input name="ANORRL$Update$Profile$BGM" style="text-align: center" value="<?= $bgm ? $bgm->id : "" ?>">
 			<input class="button" type="submit" value="update">
 		</form>
 	</div>
@@ -122,7 +122,7 @@
 		</div>
 		<?php endif ?>
 		<form class="box" style="padding: 10px;margin-top: 5px;">
-			<input name="ANORRL$Update$Profile$PLIcon" style="text-align: center" class="box input" value="<?= $plicon ? $plicon->id : "" ?>">
+			<input name="ANORRL$Update$Profile$PLIcon" style="text-align: center" value="<?= $plicon ? $plicon->id : "" ?>">
 			<input class="button" type="submit" value="update">
 		</form>
 	</div>

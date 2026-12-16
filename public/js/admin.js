@@ -197,7 +197,7 @@ $(function(){
 
 			pager.append(backbtn);
 			// lazy
-			pager.append($('<span>&nbsp;</span><input class="box input" type="text" maxlength="3" value="1"> of <span id="page-counter">0</span><span>&nbsp;</span>'));
+			pager.append($('<span>&nbsp;</span><input type="text" maxlength="3" value="1"> of <span id="page-counter">0</span><span>&nbsp;</span>'));
 
 			var nextbtn = $("<a></a>");
 			nextbtn.attr("href", "#");

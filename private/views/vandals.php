@@ -27,7 +27,7 @@
 	<div id="pager">
 		<hr>
 		<a href="javascript:ANORRL.Vandals.PrevPage()" id="back-pager">&lt;&lt; back</a>
-		<input class="box input" type="text" maxlength="3" value="1"> of <span id="page-counter">1</span>
+		<input type="text" maxlength="3" value="1"> of <span id="page-counter">1</span>
 		<a href="javascript:ANORRL.Vandals.NextPage()" id="next-pager">next &gt;&gt;</a>
 	</div>
 </div>
