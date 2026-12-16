@@ -33,9 +33,7 @@
 
 			$this->ignore_anorrl = $ignore_anorrl;
 
-			$this->addStylesheet("/css/base.css");
-			if(ClientDetector::IsStudio())
-				$this->addStylesheet("/css/webkit.css");
+			$this->addStylesheet("/css/new_base.css");
 			$this->addScript("/js/core/jquery.js");
 			$this->addScript("/js/core/jquery-modal.js");
 			$this->addScript("/js/messagebox.js");
@@ -56,9 +54,6 @@
 					$this->event = "christmas";
 				
 			}
-
-			if(ARLAUTH && $this->internal_name != "anorrl_profile")
-				$this->addStylesheet(SESSION->user->getTypedURL("css?t=".time()), false);
 		}
 
 		function setTitle(string $title) {
@@ -148,25 +143,25 @@
 			include get_path_sitefile("private/templates/{$template}.php");
 		}
 
-		function loadHeader() {
-			$this->loadTemplate("layouts/header");
-		}
-
-		function loadFooter() {
-			$this->loadTemplate("layouts/footer");
-		}
-
-		// THIS FUCKING SUCKS THIS FUCKING SUCKS
-		function loadHeaderV2(User|null $user = null) {
-			$this->addStylesheet("/css/new_base.css");
+		function loadHeader(User|null $user = null) {
 			$this->profile_user = $user;
 			$this->loadTemplate("layouts/header_v2");
 		}
 
-		function loadFooterV2() {
+		function loadFooter() {
 			$this->loadTemplate("layouts/footer_v2");
 		}
 
+		function loadBasicHeader() {
+			$this->loadTemplate("layouts/basicheader");
+		}
+
+		function loadBasicFooter() {
+			echo <<<EOT
+				</body>
+			</html>
+			EOT;
+		}
 
 		function setIcon(string $icon) {
 			$this->icon = $icon;

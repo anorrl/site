@@ -1,5 +1,5 @@
 <?php
-	use anorrl\PageOld;
+	use anorrl\Page;
 	use anorrl\Universe;
 	use anorrl\utilities\FileSplasher;
 	use anorrl\utilities\ClientDetector;
@@ -8,7 +8,7 @@
 	$user = SESSION->user;
 
 	$isclient = ClientDetector::IsAClient();
-	if(!$isclient && false)
+	if(!$isclient)
 		die("Hey something isn't right here... You sure you're using the studio?");
 
 	$universe = null;
@@ -62,8 +62,8 @@
 
 	$splash = new FileSplasher("didyouknow")->getRandomSplash();
 
-	$page = new PageOld($universe ? $universe->starting_place->name : "ANORRL Studio", "ide/projects");
-	$page->addStylesheet("/css/new/my/places.css");
+	$page = new Page($universe ? $universe->starting_place->name : "ANORRL Studio", "ide/projects");
+	$page->addStylesheet("/css/projects.css");
 	$page->loadBasicHeader();
 ?>
 <script src="qrc:/qtwebchannel/qwebchannel.js"></script>

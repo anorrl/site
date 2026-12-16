@@ -1,5 +1,5 @@
 <?php
-	use anorrl\PageOld;
+	use anorrl\Page;
 	use anorrl\User;
 	use anorrl\Database;
 
@@ -12,96 +12,13 @@
 
 	$number_of_friends = count($fetch);
 
-	$page = new PageOld("Your Friends", "my/friends");
-	$page->addStylesheet("/css/new/my/friends.css?v=1");
-	$page->addScript("/js/friends.js?t=1776011774");
-
+	$page = new Page("Your Friends", "my/friends");
 	$page->loadHeader();
 ?>
-
-<h2>Your Friends</h2>
-<div id="FriendsContainer">
-	<?php if($number_of_friends != 0): ?>
-	<table>
-	<?php 
-		$count = 0;
-		foreach($fetch as $row) {
-			if($count == 0) {
-				echo "<tr>";
-			}
-
-			$controlPanel = "";
-
-			$friendo = User::FromID($row->reciever == $user->id ? $row->sender : $row->reciever);
-			
-			if($friendo == null) {
-				// There's a person that's non existent somehow!
-				continue;
-			}
-
-			$fid = $friendo->id;
-
-			if($row->status == 1) {
-				$controlPanel = <<<EOT
-				<hr>
-				<div id="ControlPanel" style="font-size: 11px">
-					<a href="javascript:ANORRL.Friends.Remove($fid)">Remove</a>
-				</div>
-				EOT;
-			} else {
-				if($row->reciever == $user->id) {
-					$controlPanel = <<<EOT
-					<hr>
-					<div id="ControlPanel" style="font-weight: bold;font-size: 13px">
-						<a href="javascript:ANORRL.Friends.Accept($fid)">Accept</a>
-						<span>|</span>
-						<a href="javascript:ANORRL.Friends.Reject($fid)">Reject</a>
-					</div>
-					EOT;
-				} else {
-					$controlPanel = <<<EOT
-					<hr>
-					<div id="ControlPanel" style="font-weight: bold;font-size: 13px">
-						<a href="javascript:ANORRL.Friends.Cancel($fid)">Cancel</a>
-					</div>
-					EOT;
-				}
-				
-			}
-
-			$status = $friendo->isOnline() ? "online" : "offline";
-			
-			echo <<<EOT
-			<td>
-				<div class="Friend">
-					<a href="{$friendo->getURL()}" title="{$friendo->name}" target="_blank">
-						<img src="{$friendo->getThumbsUrl(100)}">
-						<span><img src="/public/images/icons/status/$status.png"> {$friendo->name}</span>
-					</a>
-					$controlPanel
-				</div>
-					
-			</td>
-			EOT;
-
-			$count++;
-
-			if($count == $number_of_friends && $count%6 < 6) {
-				for($i = 0; $i < 6-($count%6); $i++) {
-					echo "<td style=\"width:142px;\"></td>";
-				}
-			}
-
-			if($count%6 == 0) {
-				echo "</tr>";
-			}
-		}
-	?>
-	</table>
-	<?php else: ?>
-		<center>
-			<p style="font-size: 16px">Seems like you have no friends! :[</p>
-		</center>
-	<?php endif ?>
+<div class="card">
+	<h2>notice</h2>
+	<div id="container" style="text-align: center">
+		page about to be reworked because it was ass.
+	</div>
 </div>
 <?php $page->loadFooter(); ?>

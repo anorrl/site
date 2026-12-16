@@ -33,6 +33,7 @@
 			}
 			
 			$this->replacePlaceholder("domain", \CONFIG->domain);
+			$this->replacePlaceholder("gamedomain", "assetgame.".\CONFIG->baseurl);
 			$this->replacePlaceholder("scheme", \CONFIG->prefer_https ? "https" : "http");
 
 			$signed_script = "\r\n".$this->script;

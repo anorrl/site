@@ -1,25 +1,10 @@
 <?php
-	use anorrl\PageOld;
+	use anorrl\Page;
 
-	$page = new PageOld("Your Character", "my/character");
-	
-	$page->addScript("/js/core/jquery-modal.js");
-	$page->addScript("/js/character.js?t=1776711792");
-
-	$page->addStylesheet("/css/new/stuff.css?v=2");
-	$page->addStylesheet("/css/new/my/character.css?v=1");
-	$page->addStylesheet("/css/new/forms.css");
-	$page->addStylesheet("/css/new/thumbnail.css");
-
+	$page = new Page(".your_avatar", "my/avatar");
 	$page->loadHeader();
 ?>
-<script src="/public/js/3D/ThumbnailView.js"></script>
-<script src="/public/js/3D/ThreeDeeThumbnails.js?v=3"></script>
-<script src="/public/js/3D/three.min.js"></script>
-<script src="/public/js/3D/MTLLoader.js?v=1"></script>
-<script src="/public/js/3D/OBJMTLLoader.js?v=1"></script>
-<script src="/public/js/3D/tween.js"></script>
-<script src="/public/js/3D/PolygonOrbitControls.js"></script>
+<!--
 <div id="Colours">
 
 </div>
@@ -119,5 +104,11 @@
 		</div>
 	</div>
 </div>
-<br style="display:block; clear:both;">
+<br style="display:block; clear:both;">-->
+<div class="card">
+	<h2>notice</h2>
+	<div id="container" style="text-align: center">
+		page about to be reworked because it was ass.
+	</div>
+</div>
 <?php $page->loadFooter(); ?>

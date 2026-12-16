@@ -2,9 +2,8 @@
 	use anorrl\Page;
 
 	$page = new Page("404");
-	$page->clearStylesheets();
 	$page->addStylesheet("/css/error.css");
-	$page->loadHeaderV2();
+	$page->loadHeader();
 ?>
 <div class="card" id="error-container">
 	<div id="container">
@@ -25,4 +24,4 @@
 		</div>
 	</div>
 </div>
-<?php $page->loadFooterV2() ?>
+<?php $page->loadFooter() ?>

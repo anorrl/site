@@ -714,7 +714,7 @@
 			);
 		}
 
-		function loadEmbed(Page|PageOld $page) {
+		function loadEmbed(Page $page) {
 			$item = $this->type == AssetType::PLACE ? "a place" : "an item";
 			$embed_title = htmlspecialchars("\"{$this->name}\" {$item} by {$this->creator->name}", ENT_QUOTES);
 			$desc = substr($this->description, 0, 128);

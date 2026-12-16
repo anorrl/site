@@ -31,15 +31,13 @@
 	}
 
 	$page = new Page(".home", "my/home");
-	$page->clearStylesheets();
-
 	$page->addStylesheet("/css/home.css");
 	$page->addScript("/js/home.js");
 
-	$page->loadHeaderV2();
+	$page->loadHeader();
 ?>
 <table style="width: 100%">
-	<td style="vertical-align: top;">
+	<td style="vertical-align: top;" width="50%">
 		<div class="card" style="width: fit-content; font-size: 14px; margin: 15px 5px;">
 			<h2>.home</h2>
 			<div id="container">
@@ -47,7 +45,7 @@
 			</div>
 		</div>
 
-		<div class="card" >
+		<div class="card">
 			<h2>.status</h2>
 			<div id="container">
 				<div style="font-size:15px;">what's on your mind?</div>
@@ -90,114 +88,11 @@
 	</td>
 	<td style="vertical-align: top;">
 		<div class="card">
-			<h2>.recently_played</h2>
-			<div id="container">
-
-
-				<?php if(count($recentlyplayed) > 1): ?>
-				<?php
-					$game1 = $recentlyplayed[0];
-					$game2 = $recentlyplayed[1];
-				?>
-				<table class="game" style="width: 100%; text-align: left;" title="<?= $game1->name ?>">
-					<td width="190">
-						<a href="<?= $game1->getUrl() ?>"><img data-src="<?= $game1->getThumbsUrl() ?>" width="180" height="102"></a>
-					</td>
-					<td>
-						<a id="name" href="<?= $game1->getUrl() ?>"><?= $game1->name ?></a>
-						<div id="creator"><a href="<?= $game1->creator->getUrl() ?>"><?= $game1->creator->name?></a></div>
-						<div id="played"><?= Utilities::GetTimeAgo($game1->getLastVisited($user)) ?></div>
-						
-						<button class="play-btn"></button>
-					</td>
-				</table>
-				<table class="game" style="width: 100%; text-align: right;" title="<?= $game2->name ?>">
-					<td>
-						<a id="name" href="<?= $game2->getUrl() ?>"><?= $game2->name ?></a>
-						<div id="creator"><a href="<?= $game2->creator->getUrl() ?>"><?= $game2->creator->name?></a></div>
-						<div id="played"><?= Utilities::GetTimeAgo($game2->getLastVisited($user)) ?></div>
-						
-						<button class="play-btn"></button>
-					</td>
-					<td width="190">
-						<a href="<?= $game2->getUrl() ?>"><img data-src="<?= $game2->getThumbsUrl() ?>" width="180" height="102"></a>
-					</td>
-				</table>
-				<?php else: ?>
-				<div style="font-size: 14px;text-align: center;margin: 10px;margin-top: 30px;font-family: 'Fira Mono';">
-					go play sum games kid!
-				</div>
-				<?php endif ?>
+			<h2>notice</h2>
+			<div id="container" style="text-align: center">
+				section about to be reworked because it was ass.
 			</div>
 		</div>
-		<div class="card">
-			<h2>.friends <a href="/my/friends">[manage]</a></h2>
-		<div id="container">
-			<?php if($has_friends): ?>
-			<div style="margin: 0px -5px;">
-				<?php foreach($friends as $friend): 
-					$status = $friend->getOnlineActivity(); ?>
-					<table class="friend">
-						<td id="user">
-							<a href="<?= $friend->getUrl() ?>">
-								<img data-src="<?= $friend->getThumbsUrl() ?>" width="50">
-							</a>
-						</td>
-						<td id="content" style="vertical-align: top;">
-							<div id="name"><a href="<?= $friend->getUrl() ?>"><?= $friend->name ?></a></div>
-							<?php if($friend->isOnline()): ?>
-							<div id="activity" online><?= str_contains($status, "[") ? $status : "[ $status ]" ?></div>
-							<?php else: ?>
-							<div id="activity" offline>[ Offline ]</div>
-							<?php endif ?>
-							<div id="status"><?= $friend->getLatestStatus()->content ?? '' ?></div>
-						</td>
-					</table>
-				<?php endforeach ?>
-			</div>
-			<?php else: ?>
-			<div style="font-size: 14px;text-align: center;margin: 35px 0px;/*! margin-top: 30px; */font-family: 'Fira Mono';">you have no friends :(</div>
-			<?php endif ?>
-			
-			<?php if($too_many_friends): ?>
-				<hr>
-				<div id="view-all"><a href="/my/friends">view all (<?= $friends_count ?>)</a></div>
-			<?php endif ?>
-		</div>
-		</div>
-		<!-- TODO: LATER 
-		<div class="card">
-			<h2>.recommended_games</h2>
-			<div id="container">
-				<table style="width: 100%; text-align: left;">
-					<td width="190">
-						<img src="/public/images/thumbnails/unavailable.png" width="180" height="102">
-					</td>
-					<td>
-						<a href="" style="font-size: 20px;">game name</a>
-						<div style="margin: 5px 0px">creator</div>
-						<button class="play-btn"></button>
-					</td>
-				</table>
-				<table style="width: 100%; text-align: right;">
-					
-					<td>
-						<a href="" style="font-size: 20px;">game name</a>
-						<div style="margin: 5px 0px">creator</div>
-						<button class="play-btn"></button>
-					</td>
-					<td width="190">
-						<img src="/public/images/thumbnails/unavailable.png" width="180" height="102">
-					</td>
-				</table>
-			</div>
-		</div>
-		<div class="card">
-			<h2>.new_items</h2>
-			<div id="container">
-				
-			</div>
-		</div>-->
 	</td>
 </table>
 <table class="feed-item" template style="display: none">
@@ -215,6 +110,6 @@
 </table>
 
 <?php
-	$page->loadFooterV2();
+	$page->loadFooter();
 	unset($_SESSION['ANORRL$Home$StatusResult']);
 ?>

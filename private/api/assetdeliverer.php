@@ -113,14 +113,6 @@
 				$contents = str_replace("rbxasset", "arlasset", $contents);
 			}
 
-			// until the new source is sorted this will be here
-			// todo: update source to use <anorrl format
-			if(str_contains($contents, "<anorrl")) {
-				$contents = str_replace("<anorrl", "<roblox", $contents);
-				$contents = str_replace("anorrl>", "roblox>", $contents);
-				$contents = str_replace("arlasset", "rbxasset", $contents);
-			}
-
 
 			set_content_type("application/octet-stream");
 			set_attachment($md5hash);

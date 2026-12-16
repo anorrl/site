@@ -292,6 +292,7 @@ hr {
 	right: 0px;
 	bottom: 0px;
 	background: url("/public/images/background.png?");
+	background-size: 100% auto;
 }
 
 footer {

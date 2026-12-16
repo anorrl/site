@@ -3,10 +3,9 @@
 	use anorrl\utilities\FileSplasher;
 
 	$page = new Page(".vandals", "vandals");
-	$page->clearStylesheets();
 	$page->addScript("/js/vandals.js");
 	$page->addStylesheet("/css/vandals.css");
-	$page->loadHeaderV2();
+	$page->loadHeader();
 ?>
 <div class="card">
 <h2 class="page-title"><?= new FileSplasher("titles/vandals")->getRandomSplash() ?></h2>
@@ -33,4 +32,4 @@
 	</div>
 </div>
 </div>
-<?php $page->loadFooterV2(); ?>
+<?php $page->loadFooter(); ?>

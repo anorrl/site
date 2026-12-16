@@ -30,7 +30,7 @@
 	route('GET|POST', '/my/home', '/private/views/my/home.php');
 	route('GET|POST', '/my/account', '/private/views/my/account.php');
 	route('GET|POST', '/my/avatar', '/private/views/my/avatar.php');
-	route('GET|POST', '/my/stuff', '/private/views/my/stuff.php');
+	route('GET|POST', '/my/inventory', '/private/views/my/inventory.php');
 	route('GET|POST', '/my/friends', '/private/views/my/friends.php');
 
 	route('GET',      '/info/credits', '/private/views/info/credits.php');

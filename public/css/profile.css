@@ -1,7 +1,3 @@
-div[data-tab] {
-	display: none;
-}
-
 #profile-container {
 	position:relative;
 	/*width: 950px;*/
@@ -123,33 +119,6 @@ div[data-tab] {
 	opacity: 1;
 }
 
-#report-banner {
-	font-size: 11px;
-	text-align: center;
-	padding: 8px 16px; 
-	width: fit-content;
-	margin: 0 auto;
-	letter-spacing: 2px;
-	font-weight: bolder;
-	font-style: italic;
-	color: #ddd;
-	margin-top:5px;
-}
-
-.page-title {
-	margin-top: 15px;
-	font-size: 13px
-}
-
-#character-container {
-	padding: 5px;
-}
-
-#character-container > div {
-	flex: 1;
-	padding: 10px;
-}
-
 [modal] {
 	margin-top: 27px !important;
 	padding: 10px;
@@ -160,114 +129,6 @@ div[data-tab] {
 [modal] a[rel] {
 	text-transform: none;
 	text-decoration: none;
-}
-
-#profile-bio {
-	padding: 15px 30px;
-	font-size: 13px; 
-	font-family: 'Fira Mono';
-	max-height: 300px;
-	overflow: auto;
-	overflow-wrap: break-word;
-}
-
-#profile-bio img {
-	max-width: 312px;
-	max-height: 312px;
-	/*float: right;*/
-	object-fit: contain;
-}
-
-#profile-bio table {
-	width: 100%;
-}
-
-#profile-viewsrc-btn {
-	user-select: none;
-	cursor: pointer;
-}
-
-.accoutrement-item {
-	text-align: center;
-	height: 100px;
-	width: 100px;
-	margin: 0 auto;
-}
-
-.accoutrement-item:hover {
-	border: 2px solid #bc9600;
-	margin: -2px auto;
-	background: #853abc;
-	background-image: url("/public/images/gradients/purple_input.png");
-	background-size: 100% 100%;
-}
-
-.accoutrement-item img {
-	object-fit: cover;
-}
-
-#character-items {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 5px;
-	height: 300px;
-	overflow: auto;
-	
-}
-
-#no-character-items {
-	text-align: center;
-	font-size: 16px;
-	font-family: 'Fira Mono'
-}
-
-.badge, .friend, .game, .item {
-	text-align: center;
-	width: fit-content;
-	font-size: 12px;
-	font-family: 'Fira Mono';
-	font-weight: bold;
-	padding: 5px;
-}
-
-.badge:hover, .friend:hover, .game:hover, .item:hover {
-	border: 2px solid #bc9600;
-	margin: -2px;
-	background: #853abc;
-	background-image: url("/public/images/gradients/purple_input.png");
-	background-size: 100% 100%;
-}
-
-.badge img, .friend img, .game img, .item img {
-	object-fit: cover;
-	width:115px;
-	height:115px;
-}
-
-.friend img {
-	width:99px;
-	height:99px;
-}
-
-.item img {
-	width:125px;
-	height:125px;
-}
-
-.game #name, .item #name {
-	width: 115px;
-	white-space: pre;
-	overflow:hidden;
-	text-overflow: ellipsis;
-}
-
-.item #name {
-	width: 134px;
-}
-
-ul.horizontal {
-	height: 150px;
-	overflow: hidden;
 }
 
 #buttons {
@@ -283,53 +144,4 @@ ul.horizontal {
 
 .cropper-container {
 	max-height: 90vh;
-}
-
-#statistics {
-	font-size: 12px;
-	font-family: 'Fira Mono';
-	padding: 15px 10px;
-	text-align: center;
-}
-
-#statistics table {
-	width: 100%;
-}
-
-#statistics div {
-	margin: 0 auto;
-}
-
-.stat-title {
-	background: black;
-	padding: 5px 10px;
-	width:fit-content;
-	margin-bottom: 5px !important;
-	font-weight: bold;
-}
-
-#profile-edit-btn {
-	background: none;
-	border: none;
-	padding: 0px;
-	cursor: pointer;
-}
-
-#profile-edit-btn img {
-	display: inline-block;
-	margin-bottom: -3px;
-	transition: transform 0.25s;
-}
-
-#profile-edit-btn:hover img {
-	transform: rotate(5deg) scale(1.05);
-}
-
-.missing-bio {
-	text-align: center;
-	color: var(--special-pink);
-	display: block;
-	font-size: 12px;
-	line-height: 20px;
-	margin: 20px;
 }

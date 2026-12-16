@@ -78,7 +78,7 @@
 					<a <?php if($this->internal_name == "admin"): ?>selected<?php endif ?> href="/admin/" style="background: url('/public/images/buttons/settings.png')">admin</a>
 					<?php endif ?>
 					<a <?php if($this->internal_name == "user_profile"): ?>selected<?php endif ?> href="<?= SESSION->user->getURL() ?>" style="background: url('/public/images/buttons/profile.png')">profile</a>
-					<a <?php if($this->internal_name == "my/character"): ?>selected<?php endif ?> href="/my/avatar" style="background: url('/public/images/buttons/avatar.png')">avatar</a>
+					<a <?php if($this->internal_name == "my/avatar"):    ?>selected<?php endif ?> href="/my/avatar" style="background: url('/public/images/buttons/avatar.png')">avatar</a>
 					<a <?php if($this->internal_name == "my/friends"):   ?>selected<?php endif ?> href="/my/friends" style="background: url('/public/images/buttons/friends.png')">friends</a>
 					<a <?php if($this->internal_name == "my/groups"):    ?>selected<?php endif ?> href="/my/groups" style="background: url('/public/images/buttons/groups.png')">groups</a>
 					<a <?php if($this->internal_name == "my/profile"):   ?>selected<?php endif ?> href="/my/account" style="background: url('/public/images/buttons/settings.png')">settings</a>
