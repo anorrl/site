@@ -20,7 +20,7 @@
 				$$key = $value;
 			}
 
-			    if(str_ends_with($file, ".json")) { set_content_type(ARLTYPEJSON);  }
+			    if(str_ends_with($file, ".json")) { set_content_type(ARLTYPEJSON); disable_cache();  }
 			elseif(str_ends_with($file,  ".txt")) { set_content_type(ARLTYPEPLAIN); }
 			
 			if(str_ends_with($file, ".json") || str_ends_with($file, ".js")) {
@@ -42,35 +42,13 @@
 	}
 
 	function route_redirect($method, $path, $file, $auth_reroute = true) {
-		global $router, $override_dir;
-		$router->map($method, $path, function() use ($file, $auth_reroute, $override_dir) {
+		global $router;
+		$router->map($method, $path, function() use ($file, $auth_reroute) {
 			if($auth_reroute && str_starts_with($file, "/private/views/") && !SESSION) {
 				redirect("/");
 			}
 
 			redirect($file);
-		});
-	}
-
-	// todo: add auth checks
-	// todo: remove this
-	function route_api($method, $path) {
-		global $router, $override_dir;
-
-		$file = "/private/api/$path.php";
-
-		$router->map($method, "/api/$path", function(...$params) use ($path, $file, $override_dir) {
-			foreach ($params as $key => $value) {
-				$$key = $value;
-			}
-			if(!file_exists($override_dir.$file)) {
-				header($_SERVER["SERVER_PROTOCOL"] . ' 404 Not Found');
-				if(ARL_ROUTER_TYPE == "base")
-					require $override_dir.'/private/views/errors/404.php';
-				exit();
-			}
-
-			require $override_dir.$file;
 		});
 	}
 
@@ -107,6 +85,7 @@
 		header($_SERVER["SERVER_PROTOCOL"] . ' 404 Not Found');
 		if(ARL_ROUTER_TYPE == "base")
 			require $override_dir.'/private/views/errors/404.php';
+		
 		exit();
 	}
 ?>

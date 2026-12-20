@@ -861,14 +861,14 @@
 		}
 
 		function getCharacterFetchURL(): string {
-			$domain = \CONFIG->domain;
+			$domain = "assetgame.".\CONFIG->baseurl;
 			$scheme = \CONFIG->prefer_https ? "https" : "http";
 
 			return "$scheme://$domain/Asset/CharacterFetch.ashx?userId={$this->id}";
 		}
 
 		function getCharacterAppearance(): string {
-			$domain = \CONFIG->domain;
+			$domain = "assetgame.".\CONFIG->baseurl;
 			$getwearing = $this->getWearing();
 
 			$userId = $this->id;
@@ -887,7 +887,7 @@
 		}
 
 		function getCharacterAppearanceVerbose(): string {
-			$domain = \CONFIG->domain;
+			$domain = "assetgame.".\CONFIG->baseurl;
 			$bodycoloursxml = $this->getBodyColoursXML();
 			$getwearing = $this->getWearingArray(true);
 

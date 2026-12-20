@@ -1,25 +1,23 @@
 <?php
 	// Apis!
-	route_api("GET",      "background");
-	route_api("GET",      "catalog");
-	route_api("GET",      "games");
-	route_api("GET",      "logout");
-	route_api("POST",     "purchase");
+	route("GET",      "/api/background",      "/private/api/background.php", false);
+	route("GET",      "/api/catalog",         "/private/api/catalog.php", false);
+	route("GET",      "/api/games",           "/private/api/games.php", false);
+	route("GET",      "/api/logout",          "/private/api/logout.php", false);
+	route("POST",     "/api/purchase",        "/private/api/purchase.php");
+	route("POST",     "/api/ticketer",        "/private/api/ticketer.php");
 
-	route_api("POST",     "ticketer");
-	route_api("GET|POST", "user");
-	route_api("GET",      "vandals");
-	route_api("GET",      "gameservers/get");
-	route_api("POST",     "messagebox");
-	
-	route_api("GET",      "my/feeds");
-	route_api("GET",      "my/stuff");
-	route_api("GET|POST", "my/character");
-	route_api("POST",     "my/home");
-	route_api("GET",      "my/creations");
-	route_api("POST",     "my/account");
-	
-	route("GET", "/asset/",           "/private/api/assetdeliverer.php", false);
+	route("GET|POST", "/api/user",            "/private/api/user.php", false);
+	route("GET",      "/api/vandals",         "/private/api/vandals.php", false);
+	route("GET",      "/api/gameservers/get", "/private/api/gameservers/get.php", false);
+	route("POST",     "/api/messagebox",      "/private/api/messagebox.php", false);
+
+	route("GET",      "/api/my/feeds",        "/private/api/my/feeds.php");
+	route("GET",      "/api/my/stuff",        "/private/api/my/stuff.php");
+	route("GET|POST", "/api/my/character",    "/private/api/my/character.php");
+	route("GET",      "/api/my/home",         "/private/api/my/home.php");
+	route("GET",      "/api/my/creations",    "/private/api/my/creations.php");
+	route("POST",     "/api/my/account",      "/private/api/my/account.php");
 	
 	route("GET", "/thumbnail/avatar/[*:hash]/mtl",           "/private/api/thumbnail/avatar/getters/mtl.php", false);
 	route("GET", "/thumbnail/avatar/[*:hash]/obj",           "/private/api/thumbnail/avatar/getters/obj.php", false);
@@ -92,4 +90,7 @@
 
 	route("POST", "/api/admin/application/[*:id]/accept", "/private/api/admin/application/accept.php", true, true);
 	route("POST", "/api/admin/application/[*:id]/reject", "/private/api/admin/application/reject.php", true, true);
+	
+	// todo: fix this in studio
+	route("GET", "/Login/RequestAuth.ashx", "/private/api/auth/requestauth.php");
 ?>

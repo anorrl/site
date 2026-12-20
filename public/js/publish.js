@@ -43,4 +43,10 @@ $(function() {
 			ANORRL.Publish.HandleAction($(this).data("assetid"), $("body").data("type"));
 		});
 	})
+
+	$("#PublishPlaces .Place").each(function() {
+		$(this).click(function() {
+			ANORRL.Publish.HandleAction($(this).attr("data-placeid"));
+		});
+	})
 })
