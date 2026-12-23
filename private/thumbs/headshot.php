@@ -14,6 +14,8 @@
 	}
 
 	$thumbsurl = $user->getThumbsUrl();
+	if(!str_starts_with($thumbsurl, "http"))
+		$thumbsurl = (CONFIG->prefer_https ? "https:" : "http:").$thumbsurl;
 
 	die(json_encode([
 		"Final" => true,

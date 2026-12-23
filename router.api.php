@@ -60,17 +60,6 @@
 	route("POST", "/universes/[i:id]/shutdown", "/private/api/universes/shutdown.php");
 	route("POST", "/place/[i:id]/shutdown",     "/private/api/gameservers/shutdown.php");
 
-	route("POST", "/server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
-	route("POST", "/server/[*:jobID]/close",                "/private/api/gameservers/close.php");
-	route("POST", "/server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
-	route("POST", "/server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
-
-	// todo: fix this shit
-	route("POST", "//server/[*:jobID]/renew",           "/private/api/gameservers/renewlease.php");
-	route("POST", "//server/[*:jobID]/close",                "/private/api/gameservers/close.php");
-	route("POST", "//server/[*:jobID]/remove/[i:player]",    "/private/api/gameservers/player/remove.php");
-	route("POST", "//server/[*:jobID]/validate/[i:player]",  "/private/api/gameservers/player/validate.php");
-
 	route("POST", "/develop/[i:id]/configure/settings",   "/private/api/develop/configure/settings.php");
 	route("POST", "/develop/[i:id]/configure/place",      "/private/api/develop/configure/place.php");
 	route("POST", "/develop/[i:id]/configure/pricing",    "/private/api/develop/configure/pricing.php");
@@ -93,4 +82,17 @@
 	
 	// todo: fix this in studio
 	route("GET", "/Login/RequestAuth.ashx", "/private/api/auth/requestauth.php");
+	route('GET',      '/Game/Tools/ThumbnailAsset.ashx', '/private/thumbs/rawasset.php');
+	route('GET',      '/Thumbs/Avatar.ashx', '/private/thumbs/player.php');
+	route('GET',      '/thumbs/avatar.ashx', '/private/thumbs/player.php');
+	route('GET',      '/Thumbs/RawAsset.ashx', '/private/thumbs/rawasset.php');
+	route('GET',      '/Thumbs/Asset.ashx', '/private/thumbs/rawasset.php');
+	route('GET',      '/thumbnail/avatar-headshot', '/private/thumbs/headshot.php');
+	
+	route('GET|POST', '/Sets/SetHandler.ashx', '/private/api/sets/setshandler.php');
+	
+	route('GET|POST', '/ide/toolbox/items', '/private/api/toolbox/items.php');
+	route('GET|POST', '/IDE/Toolbox/Search', '/private/api/toolbox/search.php');
+	route('GET|POST', '/IDE/Toolbox/GetTotalNumberOfResults', '/private/api/toolbox/gettotalnumber.php');
+
 ?>
