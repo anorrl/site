@@ -24,12 +24,12 @@
 		}
 
 		public static function GetLatestVersionOf(Asset|int $asset): AssetVersion|null {
-			if($asset instanceof Asset) {
-				return self::GetVersionOf($asset, $asset->current_version);
-			} else {
+			
+			if(!($asset instanceof Asset)) {
 				$asset = Asset::FromID($asset);
-				return self::GetVersionOf($asset, $asset->current_version);
 			}
+
+			return self::GetVersionOf($asset, $asset->current_version);
 		}
 
 		public static function GetVersionOf(Asset|int $asset, int $version): AssetVersion|null {

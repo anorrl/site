@@ -46,7 +46,9 @@
 	route('GET',      '/develop/create_old',  '/private/views/develop/create_old.php');
 
 	route('GET|POST', '/develop/create/model', '/private/views/develop/create/model.php');
+	route('GET|POST', '/develop/create/hat', '/private/views/develop/create/hat.php');
 	route('GET|POST', '/develop/create/new/model', '/private/views/develop/create/new/model.php');
+	route('GET|POST', '/develop/create/new/hat', '/private/views/develop/create/new/hat.php');
 
 	route('GET|POST', '/develop/create/game', '/private/views/develop/create/game.php');
 	route('GET|POST', '/develop/create/decal', '/private/views/develop/create/decal.php');
@@ -78,6 +80,10 @@
 	route('GET',      '/admin/[*:type]',  '/private/views/admin/index.php', true, true);
 	route('GET',      '/admin/',  '/private/views/admin/index.php', true, true);
 	route('GET',      '/admin',  '/private/views/admin/index.php', true, true);
+
+	route('GET',      '/public/js/studio-publish.js',  '/private/js/studio-publish.js', true);
+
+
 	
 	route_redirect('GET', '/users/', '/my/home');
 	route_redirect('GET', '/my/',    '/my/home');

@@ -17,6 +17,7 @@
 
 	define("ARLTYPEPLAIN", "text/plain");
 	define("ARLTYPECSS", "text/css");
+	define("ARLTYPEJS", "text/javascript");
 
 	define("ARLTYPEPNG", "image/png");
 	define("ARLTYPEWEBP", "image/webp");

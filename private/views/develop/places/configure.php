@@ -149,9 +149,9 @@
 			<h3 id="filters-heading">.configure</h3>
 			<hr>
 			<ul class="special">
-				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic_settings</span></li>
+				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic</span></li>
 				<li data-category="thumbnail" class="button"><span>.thumbnail</span></li>
-				<li data-category="place" class="button"><span>.advanced_settings</span></li>
+				<li data-category="place" class="button"><span>.advanced</span></li>
 				<?php if($place->isStartingPlace()): ?>
 					<li data-category="universe" title="configure the WHOLE game (external)" data-uid="<?= $place->universe ?>" class="button"><span>-> .universe_settings</span></li>
 				<?php endif ?>
@@ -163,27 +163,27 @@
 		</div>
 		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
-	<div style="flex: 1; min-width:720px;width:720px;max-width:720px;">
+	<div style="flex: 1; min-width:690px;width:690px;max-width:690px;">
 		<form data-action="/develop/<?= $place->id ?>/configure/place" data-redirect="page">
 		<div data-tabname="basic" >
 			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.basic_settings</h3>
+				<h3 id="filter-name">.basic</h3>
 				<hr>
 				<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
 					<div class="fields">
 						<span>name</span>
-						<input class="box input" name="ANORRL$EditPlace$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:635px" value="<?= $place->name ?>">
+						<input name="ANORRL$EditPlace$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:610px" value="<?= $place->name ?>">
 					</div>
 					<div class="fields">
 						<span>description</span>
-						<textarea class="box input" name="ANORRL$EditPlace$Description" placeholder="whats gonna be in here?" style="width:635px; max-width: 635px; height:60px"><?= $place->description ?></textarea>
+						<textarea name="ANORRL$EditPlace$Description" placeholder="whats gonna be in here?" style="width:610px; max-width: 610px; height:60px"><?= $place->description ?></textarea>
 					</div>
 					<?php if($place->type == AssetType::PLACE): ?>
 					<table style="width:100%;text-align: center;">
 						<td>
 							<div class="fields">
 								<span>genre</span>
-								<select class="box input" name="ANORRL$EditPlace$Genre">
+								<select name="ANORRL$EditPlace$Genre">
 									<?php foreach(Genre::values() as $genre): ?>
 									
 									<option value="<?= $genre->ordinal() ?>" <?php if($place->genre == $genre): ?>selected<?php endif ?>><?= $genre->label() ?></option>
@@ -194,13 +194,13 @@
 						<td>
 							<div class="fields" title="minimum 1 person! maximum 100 people!">
 								<span>server_size</span>
-								<input type="number" class="box input" name="ANORRL$EditPlace$ServerSize" style="width:100px" value="<?= $place->server_size ?>" min="1" max="100">
+								<input type="number" name="ANORRL$EditPlace$ServerSize" style="width:100px" value="<?= $place->server_size ?>" min="1" max="100">
 							</div>
 						</td>
 						<td>
 							<div class="fields">
 								<span>access</span>
-								<select class="box input" name="ANORRL$EditPlace$Access">
+								<select name="ANORRL$EditPlace$Access">
 									<?php foreach(Access::values() as $access): ?>
 									<option value="<?= $access->ordinal() ?>" <?php if($place->access == $access): ?>selected<?php endif ?>><?= $access->label() ?></option>
 									<?php endforeach ?>
@@ -227,7 +227,7 @@
 		</div>
 		<div data-tabname="place">
 			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.advanced_settings</h3>
+				<h3 id="filter-name">.advanced</h3>
 				<hr>
 
 				<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
@@ -235,7 +235,7 @@
 						<tbody><tr><td>
 							<div class="fields" style="padding: 5px;">
 								<span style="margin-top:0px;">chat_type</span>
-								<select class="box input" name="ANORRL$EditPlace$ChatOption">
+								<select name="ANORRL$EditPlace$ChatOption">
 									<?php foreach(ChatOption::values() as $chattype): ?>
 									<option value="<?= $chattype->ordinal() ?>"  <?php if($place->chat_option == $chattype): ?>selected<?php endif ?>><?= $chattype->label() ?></option>
 									<?php endforeach ?>
@@ -245,7 +245,7 @@
 						<td>
 							<div class="fields" style="padding: 5px;">
 								<span style="margin-top:0px;">allowed_gears</span>
-								<select class="box input" name="ANORRL$EditPlace$GearType">
+								<select name="ANORRL$EditPlace$GearType">
 									<?php foreach(GearType::values() as $gear): ?>
 									<option value="<?= $gear->ordinal() ?>" <?php if($place->gears_allowed == $gear): ?>selected<?php endif ?>><?= $gear->label() ?></option>
 									<?php endforeach ?>
@@ -301,7 +301,7 @@
 					</form>
 					<hr style="margin: 15px -15px;">
 					<a href="javascript:ANORRL.Versions.PrevPage()" id="back-pager">&lt;&lt; back</a>
-					<input class="box input" type="text" maxlength="3" value="1"> of <span id="page-counter">1</span>
+					<input type="text" maxlength="3" value="1"> of <span id="page-counter">1</span>
 					<a href="javascript:ANORRL.Versions.NextPage()" id="next-pager">next &gt;&gt;</a>
 				</div>
 				

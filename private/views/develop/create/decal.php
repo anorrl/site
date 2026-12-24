@@ -151,29 +151,29 @@
 			<h3 id="filters-heading">.configure</h3>
 			<hr>
 			<ul class="special">
-				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic_settings</span></li>
+				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic</span></li>
 			</ul>
 		</div>
 		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
-	<form style="flex: 1; min-width:720px;width:720px;max-width:720px;" method="POST" enctype="multipart/form-data">
+	<form style="flex: 1; min-width:690px;width:690px;max-width:690px;" method="POST" enctype="multipart/form-data">
 		<div data-tabname="basic" >
 			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.basic_settings</h3>
+				<h3 id="filter-name">.basic</h3>
 				<hr>
 				<div class="box" style="display: flex; margin: 5px; padding: 10px; border-color: var(--button-border-color);">
 					<div style="flex: 1">
 						<div class="fields">
 							<span>name</span>
-							<input class="box input" name="ANORRL$PublishDecal$Name" type="text" placeholder="whats a cool name for this decal?" minlength="2" maxlength="110" style="width:525px" value="" data-autoname="yes">
+							<input name="ANORRL$PublishDecal$Name" type="text" placeholder="whats a cool name for this decal?" minlength="2" maxlength="110" style="width:490px" value="" data-autoname="yes">
 						</div>
 						<div class="fields">
 							<span>description</span>
-							<textarea class="box input" name="ANORRL$PublishDecal$Description" placeholder="describe... what does it portray?" style="width:525px; max-width: 525px; height:60px"></textarea>
+							<textarea name="ANORRL$PublishDecal$Description" placeholder="describe... what does it portray?" style="width:490px; max-width: 490px; height:60px"></textarea>
 						</div>
 						<div class="fields">
 							<div>price</div>
-							<input type="number" class="box input" name="ANORRL$PublishDecal$Price" min="0" max="99999" value="0">
+							<input type="number" name="ANORRL$PublishDecal$Price" min="0" max="99999" value="0">
 						</div>
 					</div>
 					<div>

@@ -149,7 +149,7 @@
 			<h3 id="filters-heading">.configure</h3>
 			<hr>
 			<ul class="special">
-				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic_settings</span></li>
+				<li data-category="basic" class="button" selected><span><img src="/public/images/icons/selection.png"> .basic</span></li>
 				<?php if($asset->type == AssetType::AUDIO):?>
 					<li data-category="metadata" class="button"><span>.metadata</span></li>
 				<?php endif ?>
@@ -162,10 +162,10 @@
 		</div>
 		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
-	<div style="flex: 1; min-width:720px;width:720px;max-width:720px;">
+	<div style="flex: 1; min-width:690px;width:690px;max-width:690px;">
 		<div data-tabname="basic" >
 			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.basic_settings</h3>
+				<h3 id="filter-name">.basic</h3>
 				<hr>
 				<form data-action="/develop/<?= $asset->id ?>/configure/settings">
 					<div class="box" style="display: flex; margin: 5px; padding: 10px; border-color: var(--button-border-color);">
@@ -230,7 +230,7 @@
 					<div style="text-align: center">
 						<img data-src="<?= $asset->getThumbsUrl() ?>" width="300" height="300" style="object-fit: scale-down;" cover-art>
 						<br>
-						<input class="box input" type="text" name="ANORRL$EditAudio$Metadata$AlbumID" list="decalsList" placeholder="Decal/Image ID here!" thumbs/>
+						<input type="text" name="ANORRL$EditAudio$Metadata$AlbumID" list="decalsList" placeholder="Decal/Image ID here!" thumbs/>
 						<datalist id="decalsList">
 							<?php foreach(SESSION->user->getOwnedAssets(AssetType::IMAGE, '', true) as $image): ?>
 								<option value="<?= $image->id ?>"><?= $image->name ?> (<?= $image->id ?>)</option>
@@ -274,7 +274,7 @@
 					</form>
 					<hr style="margin: 15px -15px;">
 					<a href="javascript:ANORRL.Versions.PrevPage()" id="back-pager">&lt;&lt; back</a>
-					<input class="box input" type="text" maxlength="3" value="1"> of <span id="page-counter">1</span>
+					<input type="text" maxlength="3" value="1"> of <span id="page-counter">1</span>
 					<a href="javascript:ANORRL.Versions.NextPage()" id="next-pager">next &gt;&gt;</a>
 				</div>
 				

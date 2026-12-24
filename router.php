@@ -21,11 +21,14 @@
 			}
 
 			    if(str_ends_with($file, ".json")) { set_content_type(ARLTYPEJSON); disable_cache();  }
+			elseif(str_ends_with($file,  ".js") ) { set_content_type(ARLTYPEJS); }
 			elseif(str_ends_with($file,  ".txt")) { set_content_type(ARLTYPEPLAIN); }
 			
 			if(str_ends_with($file, ".json") || str_ends_with($file, ".js")) {
 				$file = file_get_contents($override_dir.$file);
 				$file = str_replace("{domain}", CONFIG->domain, $file);
+				$file = str_replace("{gamedomain}", "assetgame.".CONFIG->baseurl, $file);
+				$file = str_replace("{scheme}",CONFIG->prefer_https ? "https" : "http", $file);
 
 				exit($file);
 			} else {

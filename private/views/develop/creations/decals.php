@@ -13,6 +13,8 @@
 		height: 160px;
 		object-fit: cover;
 		border: 1px solid var(--border-color);
+		display: inline-block;
+		image-rendering: crisp-edges;
 	}
 
 	.item:hover {
@@ -161,7 +163,7 @@
 	<div class="box" style="padding: 15px;">
 		<table style="width: 100%">
 			<td>
-				<h2>.decals <input class="box input" id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
+				<h2>.decals <input id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
 			</td>
 			<td style="text-align: right;">
 				<input type="submit" class="button" value="upload a decal" createbtn>

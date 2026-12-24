@@ -28,12 +28,27 @@
 			
 			$stmt_query = "%$query%";
 			$stmt_type = $type->ordinal();
+
+			$sql_types = "`type` = :type";
+			if($type == AssetType::BODYPARTS) {
+				$type_head = AssetType::HEAD->ordinal();
+				$type_torso = AssetType::TORSO->ordinal();
+				$type_leftarm = AssetType::LEFTARM->ordinal();
+				$type_rightarm = AssetType::RIGHTARM->ordinal();
+				$type_leftleg = AssetType::LEFTLEG->ordinal();
+				$type_rightleg = AssetType::RIGHTLEG->ordinal();
+
+				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg OR `type` = :type)";
+			}
+			else if($type == AssetType::HAT || $type == AssetType::MODEL) {
+				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 10 OR `type` = 8 OR `type` = :type)";
+			}
 			
 			$rows = [];
 
 			if($page == -1 || $count == -1) {
 				$rows = $db->run(
-					"SELECT `id`,`type` FROM `assets` WHERE `name` LIKE :search AND `type` = :type $query_filter",
+					"SELECT `id`,`type` FROM `assets` WHERE `name` LIKE :search AND $sql_types $query_filter",
 					[
 						":search" => $stmt_query,
 						":type" => $stmt_type
@@ -41,7 +56,7 @@
 				)->fetchAll(\PDO::FETCH_OBJ);
 			} else {
 				$rows = $db->run(
-					"SELECT `id`,`type` FROM `assets` WHERE `name` LIKE :search AND `type` = :type $query_filter LIMIT :page, :size",
+					"SELECT `id`,`type` FROM `assets` WHERE `name` LIKE :search AND $sql_types $query_filter LIMIT :page, :size",
 					[
 						":search" => $stmt_query,
 						":type" => $stmt_type,
@@ -74,8 +89,6 @@
 				$filter = CatalogFilter::RecentlyUploaded;
 			}
 
-			$is_bodyparts = $type == AssetType::BODYPARTS;
-
 			/*if(!\SESSION) 
 				return [];
 
@@ -88,7 +101,7 @@
 
 			$sql_types = "`type` = :type";
 
-			if($is_bodyparts) {
+			if($type == AssetType::BODYPARTS) {
 				$type_head = AssetType::HEAD->ordinal();
 				$type_torso = AssetType::TORSO->ordinal();
 				$type_leftarm = AssetType::LEFTARM->ordinal();
@@ -97,6 +110,9 @@
 				$type_rightleg = AssetType::RIGHTLEG->ordinal();
 
 				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg OR `type` = :type)";
+			}
+			else if($type == AssetType::HAT || $type == AssetType::MODEL) {
+				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 10 OR `type` = 8 OR `type` = :type)";
 			}
 
 			$base_sql_query = "SELECT `id` FROM `assets` WHERE `name` LIKE :query AND $sql_types $query_filter";
@@ -151,8 +167,6 @@
 				$filter = CatalogFilter::RecentlyUploaded;
 			}
 
-			$is_bodyparts = $type == AssetType::BODYPARTS;
-
 			/*if(!\SESSION)
 				return 0;*/
 			
@@ -161,7 +175,7 @@
 
 			$sql_types = "`type` = :type";
 
-			if($is_bodyparts) {
+			if($type == AssetType::BODYPARTS) {
 				$type_head = AssetType::HEAD->ordinal();
 				$type_torso = AssetType::TORSO->ordinal();
 				$type_leftarm = AssetType::LEFTARM->ordinal();
@@ -170,6 +184,9 @@
 				$type_rightleg = AssetType::RIGHTLEG->ordinal();
 
 				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg OR `type` = :type)";
+			}
+			else if($type == AssetType::HAT || $type == AssetType::MODEL) {
+				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 10 OR `type` = 8 OR `type` = :type)";
 			}
 
 			$base_sql_query = "SELECT COUNT(`id`) FROM `assets` WHERE `name` LIKE :query AND $sql_types $query_filter";

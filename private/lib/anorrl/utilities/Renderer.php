@@ -26,7 +26,7 @@
 				"avatar",
 				[
 					$is3D ? "OBJ" : "PNG",
-					"https://www.anorrl.com/Asset/CharacterFetch.ashx?assetId=$id",
+					"https://assetgame.anorrl.com/Asset/CharacterFetch.ashx?assetId=$id",
 					false,
 					420,
 					420
@@ -35,27 +35,31 @@
 		}
 
 		public static function RenderUser(int $id, bool $headshot = false, bool $is3D = false) {
+			$url= "https://assetgame.".\CONFIG->baseurl."/";
 			return User::Exists($id) ? self::DoRender(
 				"avatar",
 				[
 					$is3D ? "OBJ" : "PNG",
-					"https://www.anorrl.com/Asset/CharacterFetch.ashx?userId=$id",
+					$url,
+					"{$url}Asset/CharacterFetch.ashx?userId=$id",
 					$headshot,
 					420, 420
 				]
 			) : null;
 		}
 
-		// url, ext, h, v, scriptIcon, toolIcon = ...
+		// url, asseturl, ext, h, v, scriptIcon, toolIcon = ...
 		public static function RenderModel(int $id = 0, bool $is3D = false) {
+			$url= "https://assetgame.".\CONFIG->baseurl."/";
 			return self::DoRender(
 				"model", [
-					"https://".\CONFIG->domain."/asset/?id={$id}&insert",
+					$url,
+					"{$url}asset/?id={$id}&insert",
 					$is3D ? "OBJ" : "PNG",
 					420, 420,
-					// todo: add script/todo icon
-					"arlasset://17",
-					"arlasset://17",
+					// todo: add tool icon
+					"arlassetid://142",
+					"arlassetid://142",
 				]
 			);
 		}

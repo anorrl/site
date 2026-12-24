@@ -124,10 +124,7 @@
 			if(!file_exists($assetsdir)) {
 				$render = self::GetRender($id, $type, false);
 				if($render != null) {
-					$data = base64_decode($render);
-					$render_image = imagecreatefromstring($data);
-					imagesavealpha($render_image, true);
-					imagepng($render_image, $assetsdir);
+					file_put_contents($assetsdir, $render);
 				}
 			}
 		}

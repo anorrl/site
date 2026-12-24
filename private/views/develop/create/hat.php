@@ -1,0 +1,1 @@
+<?php $type = "hat"; require "studio_template.php"; ?>

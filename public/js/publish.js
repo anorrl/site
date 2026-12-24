@@ -7,21 +7,34 @@ ANORRL.Publish = {
 		if(actionparams != "createnew" && actionparams != 0) {
 			// perform publish.
 			window.setTimeout(function() {
-				$("#Container").remove();
+				$("#container").remove();
 				$("#PublishContent").css("display", "block");
 				$("body").css("background", "buttonface");
 			}, 1000);
 
-			var domain = $("body").attr("domain");
+			var domain = $("body").data("domain");
+			var url = 'https://'+domain+'/Data/Upload.ashx?assetid='+actionparams;
 			
 			window.setTimeout(function() {
 				try {
-					window.external.SaveUrl('https://'+domain+'/Data/Upload.ashx?assetid='+actionparams);
+					if(typa == "place")
+						window.external.SaveUrl(url);
+					else {
+						var content = window.external.WriteSelection();
+						content.Upload(url);
+					}
+					alert(url);
 					document.getElementById("Uploading").style.display='none';
 					document.getElementById("Confirmation").style.display='block';
 				} catch (ex) {
 					try {
-						window.external.SaveUrl('https://'+domain+'/Data/Upload.ashx?assetid='+actionparams);
+						if(typa == "place")
+							window.external.SaveUrl(url);
+						else {
+							var content = window.external.WriteSelection();
+							content.Upload(url);
+						}
+						alert(url);
 						document.getElementById("Uploading").style.display='none';
 						document.getElementById("Confirmation").style.display='block';
 					} catch (ex2) {
@@ -41,12 +54,6 @@ $(function() {
 	$(".asset").each(function() {
 		$(this).click(function() {
 			ANORRL.Publish.HandleAction($(this).data("assetid"), $("body").data("type"));
-		});
-	})
-
-	$("#PublishPlaces .Place").each(function() {
-		$(this).click(function() {
-			ANORRL.Publish.HandleAction($(this).attr("data-placeid"));
 		});
 	})
 })

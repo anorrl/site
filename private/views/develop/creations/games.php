@@ -124,7 +124,7 @@
 				</tr>
 			</table>
 		</td>
-		<td width="100"  style="vertical-align: middle;">
+		<td width="130"  style="vertical-align: middle;">
 			<div>Total Visitors: <span id="visits">0</span></div>
 			<div>Last 7 Days: <span id="weekly_visits">0</span></div>
 		</td>

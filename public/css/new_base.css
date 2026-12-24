@@ -180,7 +180,7 @@ a:hover {
 	text-decoration: underline;
 }
 
-input, textarea {
+input, textarea, select {
 	padding: 5px;
 	padding: 5px;
 	border: 2px solid #bc9600;
@@ -190,7 +190,7 @@ input, textarea {
 	color: white;
 }
 
-input[type='submit'], button, .button {
+input[type='submit'], button, .button, input::file-selector-button  {
 	border: 2px solid #bc9600;
 	font-size: 14px;
 	padding: 5px 15px;
@@ -202,6 +202,7 @@ input[type='submit'], button, .button {
 	color: white;
 	cursor: pointer;
 	user-select: none;
+	text-transform: lowercase;
 }
 
 input[type='submit']:hover, button, .button input::file-selector-button:hover {
@@ -214,6 +215,11 @@ button:active, .button:active, .button.active, .button[selected], input[type='su
 	background-image: url("/public/images/gradients/yellow_active.png");
 	background-size: 100% 100%;
 	filter: brightness(1.15);
+}
+
+.button:hover, input::file-selector-button:hover {
+	filter: brightness(1.15);
+	color: white;
 }
 
 textarea, h1, h2, h3, h4, h5 {
@@ -427,4 +433,135 @@ ul.horizontal li {
 	text-align: center;
 	margin: 30px auto;
 	display: none;
+}
+
+#filters-heading, #filter-name {
+	margin-top: 6px;
+	margin-bottom: 4px;
+	letter-spacing: 6px;
+	font-size: 15px;
+	margin-left: 10px;
+}
+
+#filter-name {
+	letter-spacing: 8px;
+	font-size: 18px;
+	margin-left: 6px;
+}
+
+[alert] {
+	animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+	50% {
+		border-color: red;
+	}
+}
+
+.cog img {
+	margin-bottom: -3px;
+	transition: transform 0.4s;
+}
+
+.cog[active] img {
+	transform: rotate(90deg)
+}
+
+.cog[active] {
+	background: linear-gradient(0deg,#9c37df 0%, #512270 100%);
+}
+
+.cog-dropdown {
+	position: relative;
+}
+
+.cog-dropdown ul {
+	display:none;
+	position: absolute;
+	list-style: none;
+	text-align: left;
+	width: 130px;
+	min-width:fit-content;
+	background: magenta;
+	margin: 0px;
+	padding: 0px;
+	z-index: 10;
+	border: 2px solid var(--border-color);
+	left: 49px;
+	top: 0px;
+}
+
+.cog-dropdown li {
+	padding: 5px;
+	user-select: none;
+	background: linear-gradient(0deg,#1a0c23 0%, #492265 100%);
+	border-top: 1px solid var(--border-color);
+	cursor: pointer;
+}
+
+.cog-dropdown li span.title {
+	display: inline;
+} 
+
+.cog-dropdown li span {
+	display: none;
+}
+
+.cog-dropdown li:hover span {
+	display: inline;
+}
+
+.cog-dropdown li:first-child {
+	border-top: none;
+}
+
+
+.cog-dropdown li:active {
+	background: linear-gradient(180deg,#1a0c23 0%, #492265 100%);
+}
+
+.cog-dropdown li:hover {
+	filter: brightness(1.5)
+}
+
+ul.special {
+	list-style-type: none;
+	margin: 0px;
+	padding: 5px;
+}
+
+ul.special li[data-filter], 
+ul.special li[data-category] {
+	margin: 5px;
+	text-align: center;
+	font-size: 13px;
+}
+ul.special li[data-filter][selected], 
+ul.special li[data-category][selected] {
+	font-weight: bold;
+	font-size: 14px;
+	text-decoration: underline;
+	filter:brightness(1.5);
+	background: linear-gradient(0deg,#9c37df 0%, #512270 100%);
+	letter-spacing: 2px;
+}
+
+ul.special li[data-filter]:hover,
+ul.special li[data-category]:hover {
+	text-decoration: underline;
+}
+
+ul.special li[data-filter] span,
+ul.special li[data-category] span {
+	width: 160px;
+	text-align: left;
+	display: block;
+	margin: 0 auto;
+}
+
+ul.special li[data-filter] span img, 
+ul.special li[data-category] span img {
+	position: absolute;
+	left: 7px;
 }

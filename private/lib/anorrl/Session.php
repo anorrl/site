@@ -204,7 +204,7 @@
 			}
 
 			if($user)
-				$user->registerAction("Website"); // todo: get page and shit
+				$user->registerAction(); // todo: get page and shit
 			
 			return $user;
 		}

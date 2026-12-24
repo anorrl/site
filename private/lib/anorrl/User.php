@@ -445,7 +445,10 @@
 				$type_leftleg = AssetType::LEFTLEG->ordinal();
 				$type_rightleg = AssetType::RIGHTLEG->ordinal();
 
-				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg)";
+				$sql_types = "AND (`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg)";
+			}
+			else if($type == AssetType::HAT) {
+				$sql_types = "AND (`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 8)";
 			}
 
 			$sql_select = "SELECT assets.id FROM `transactions`, `assets`";
@@ -468,7 +471,7 @@
 				$params[":count"] = $count;
 			}
 
-			if($type != AssetType::GAME && $type != AssetType::PLACE && $type != AssetType::BODYPARTS && $type)
+			if($type != AssetType::GAME && $type != AssetType::PLACE && $type != AssetType::BODYPARTS && $type && $type != AssetType::HAT)
 				$params[":type"] = $type->ordinal();			
 
 			$rows = $db->run(
@@ -1507,7 +1510,7 @@
 		 * @param mixed $action What action took place?
 		 * @return void
 		 */
-		function registerAction(string $action = "Website"): void {
+		function registerAction(string $action = "website"): void {
 			$db = Database::singleton();
 			// Check if row exists
 			

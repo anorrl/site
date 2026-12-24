@@ -54,6 +54,7 @@
 
 	function exit_http(int $http_response_code, string $message = "") {
 		http_response_code($http_response_code);
+		error_log($message);
 		die($message);
 	}
 

@@ -453,7 +453,7 @@
 
 		function render(bool $is3D = false) {
 			$id = $this->id;
-			$type = $this->type;
+			$type = AssetTypeUtils::HandleType($this->type);
 
 			// use AssetUploader resolver?
 			if($type == AssetType::SHIRT || $type == AssetType::PANTS) {
@@ -618,6 +618,10 @@
 			return "/thumbs/?id=" . $this->id . $size_params . ($nocompress ? "&nocompress" : "");*/
 
 			$version = $this->getLatestVersionDetails();
+			if(!$version) {
+			//	echo "{$this->id} BRUH";
+				return "/public/images/thumbnails/unavailable.png"; 
+			}
 			$md5 = $version->md5sig;
 			$thumbsmd5 = $version->md5thumb;
 

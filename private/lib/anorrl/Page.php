@@ -113,7 +113,9 @@
 		}
 
 		function addResource(string $type, string $path, bool $public = true) {
-			$add_path = ($public ? "/public":"").$path;
+			$is_private = !file_exists(get_path_sitefile(($public ? "/public":"").$path)) && file_exists(get_path_sitefile(($public ? "/private":"").$path));
+			$add_path = ($public ? ($is_private ? "/private" : "/public"):"").$path;
+
 			if(str_starts_with($add_path, "/") && !file_exists(get_path_sitefile($add_path)) && $public) {
 				error_log("Page of {$this->title} failed to load {$add_path}");
 				return;
@@ -123,6 +125,9 @@
 			// any new changes can immediately be pushed out without having to risk getting the same resource everytime
 			if(str_starts_with($add_path, "/") && (str_ends_with($add_path, ".css") || str_ends_with($add_path, ".js")))
 				$add_path .= "?hash=".md5(file_get_contents(get_path_sitefile($add_path)));
+
+			if($is_private)
+				$add_path = str_replace("/private/", "/public/", $add_path);
 
 			if($type == "script") {
 				$this->scripts[] = $add_path;

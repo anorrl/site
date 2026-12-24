@@ -161,7 +161,7 @@
 	<div class="box" style="padding: 15px;">
 		<table style="width: 100%">
 			<td>
-				<h2>.audio <input class="box input" id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
+				<h2>.audio <input id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
 			</td>
 			<td style="text-align: right;">
 				<input type="submit" class="button" value="upload audio" createbtn>

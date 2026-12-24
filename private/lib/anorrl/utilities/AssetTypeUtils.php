@@ -102,8 +102,8 @@
 			};
 		}
 
-		public static function HandleType(AssetType $type): AssetType {
-			return match($type) {
+		public static function HandleType(AssetType $type, bool $parse_model = false): AssetType {
+			$handled =  match($type) {
 				AssetType::HAIRACCESSORY 	 => AssetType::HAT,
 				AssetType::FACEACCESSORY	 => AssetType::HAT,
 				AssetType::NECKACCESSORY 	 => AssetType::HAT,
@@ -113,6 +113,11 @@
 				AssetType::WAISTACCESSORY 	 => AssetType::HAT,
 				default => $type // just return self
 			};
+
+			return $parse_model ? match($handled) {
+				AssetType::HAT => AssetType::MODEL,
+				default => $type // just return self
+			} : $handled;
 		}
 
 		public static function IsWrappable(AssetType $type): bool {

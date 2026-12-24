@@ -127,32 +127,32 @@
 			<h3 id="filters-heading">.configure</h3>
 			<hr>
 			<ul class="special">
-				<li data-category="basic"     class="button" selected><span><img src="/public/images/icons/selection.png"> .basic_settings</span></li>
+				<li data-category="basic"     class="button" selected><span><img src="/public/images/icons/selection.png"> .basic</span></li>
 				<li data-category="thumbnail" class="button" selected><span><img src="/public/images/icons/selection.png"> .thumbnail</span></li>
-				<li data-category="advanced"  class="button" selected><span><img src="/public/images/icons/selection.png"> .advanced_settings</span></li>
+				<li data-category="advanced"  class="button" selected><span><img src="/public/images/icons/selection.png"> .advanced</span></li>
 			</ul>
 		</div>
 		<?php $page->loadTemplate("layouts/configure/tv"); ?>
 	</div>
-	<form style="flex: 1; min-width:720px;width:720px;max-width:720px;" method="POST" enctype="multipart/form-data">
+	<form style="flex: 1; min-width:690px;width:690px;max-width:690px;" method="POST" enctype="multipart/form-data">
 		<div data-tabname="basic" >
 			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.basic_settings</h3>
+				<h3 id="filter-name">.basic</h3>
 				<hr>
 				<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
 					<div class="fields">
 						<span>name</span>
-						<input class="box input" name="ANORRL$PublishGame$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:635px" value="<?= $username ?> Game Number: <?= $game_count ?>">
+						<input name="ANORRL$PublishGame$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:610px" value="<?= $username ?> Game Number: <?= $game_count ?>">
 					</div>
 					<div class="fields">
 						<span>description</span>
-						<textarea class="box input" name="ANORRL$PublishGame$Description" placeholder="whats gonna be in here?" style="width:635px; max-width: 635px; height:60px"></textarea>
+						<textarea name="ANORRL$PublishGame$Description" placeholder="whats gonna be in here?" style="width:610px; max-width: 610px; height:60px"></textarea>
 					</div>
 					<table style="width:100%;text-align: center;">
 						<td>
 							<div class="fields">
 								<span>genre</span>
-								<select class="box input" name="ANORRL$PublishGame$Genre">
+								<select name="ANORRL$PublishGame$Genre">
 									<?php foreach(Genre::values() as $genre): ?>
 									<option value="<?= $genre->ordinal() ?>"><?= $genre->label() ?></option>
 									<?php endforeach ?>
@@ -162,13 +162,13 @@
 						<td>
 							<div class="fields" title="minimum 1 person! maximum 100 people!">
 								<span>server_size</span>
-								<input type="number" class="box input" name="ANORRL$PublishGame$ServerSize" style="width:100px" value="10" min="1" max="100">
+								<input type="number" name="ANORRL$PublishGame$ServerSize" style="width:100px" value="10" min="1" max="100">
 							</div>
 						</td>
 						<td>
 							<div class="fields">
 								<span>access</span>
-								<select class="box input" name="ANORRL$PublishGame$Access">
+								<select name="ANORRL$PublishGame$Access">
 									<?php foreach(Access::values() as $access): ?>
 									<option value="<?= $access->ordinal() ?>"><?= $access->label() ?></option>
 									<?php endforeach ?>
@@ -192,14 +192,14 @@
 		</div>
 		<div data-tabname="advanced" >
 			<div class="box" style="padding: 15px;">
-				<h3 id="filter-name">.advanced_settings</h3>
+				<h3 id="filter-name">.advanced</h3>
 				<hr>
 				<div class="box" style="margin: 5px; padding: 10px; border-color: var(--button-border-color);">
 					<table style="margin: 0 auto">
 						<td>
 							<div class="fields" style="padding: 5px;">
 								<span style="margin-top:0px;">chat_type</span>
-								<select class="box input" name="ANORRL$PublishGame$ChatOption">
+								<select name="ANORRL$PublishGame$ChatOption">
 									<?php foreach(ChatOption::values() as $chattype): ?>
 									<option value="<?= $chattype->ordinal() ?>"><?= $chattype->label() ?></option>
 									<?php endforeach ?>
@@ -209,7 +209,7 @@
 						<td>
 							<div class="fields" style="padding: 5px;">
 								<span style="margin-top:0px;">allowed_gears</span>
-								<select class="box input" name="ANORRL$PublishGame$GearType">
+								<select name="ANORRL$PublishGame$GearType">
 									<?php foreach(GearType::values() as $gear): ?>
 									<option value="<?= $gear->ordinal() ?>" <?php if($gear == GearType::NONE): ?>selected<?php endif ?>><?= $gear->label() ?></option>
 									<?php endforeach ?>
