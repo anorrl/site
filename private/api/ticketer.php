@@ -4,8 +4,6 @@
 	use anorrl\User;
 
 	$user = SESSION->user;
-	$domain = CONFIG->domain;
-	$scheme = CONFIG->prefer_https ? "https" : "http";
 
 	set_content_type(ARLTYPEJSON);
 // anorrl-studio:1+launchmode:studio+gameinfo: base64_encode(SESSION->user->security_key);
@@ -23,7 +21,10 @@
 	}
 
 	function construct_scripturl(string $path, array $parameters = []) {
-		global $domain, $scheme;
+		global $scheme;
+
+		$domain = "assetgame.".CONFIG->baseurl;
+		$scheme = CONFIG->prefer_https ? "https" : "http";
 
 		$query = "";
 		foreach($parameters as $key => $value) {
