@@ -2,8 +2,8 @@
 	use anorrl\utilities\ClientDetector;
 	use anorrl\Page;
 
-	//if(!ClientDetector::IsStudio())
-	//	exit_http(501);
+	if(!ClientDetector::IsStudio())
+		exit_http(501);
 
 	$page = new Page("create a model");
 	$page->addScript("/js/studio-publish.js");

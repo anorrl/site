@@ -13,8 +13,8 @@
 	};
 
 
-	//if(!ClientDetector::IsStudio())
-	//	exit_http(401);
+	if(!ClientDetector::IsStudio())
+		exit_http(401);
 
 	$page = new Page("create a $type");
 	$page->addScript("/js/publish.js");
