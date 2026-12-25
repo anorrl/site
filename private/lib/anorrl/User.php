@@ -1170,8 +1170,8 @@
 			$assetid = $asset;
 			if($asset instanceof Asset) {
 				// maybe im not so sure
-				if($this->id == $asset->creator->id)
-					return true;
+				//if($this->id == $asset->creator->id)
+				//	return true;
 				$assetid = $asset->id;
 			}
 
@@ -1226,11 +1226,11 @@
 					if($place->public) {
 						if($server_details->teamcreate) {
 							return <<<EOT
-							[ In Team Create: <a href="{$place->getURL()}">$place_name</a> ]
+							[ in team create: <a href="{$place->getURL()}">$place_name</a> ]
 							EOT;
 						} else {
 							return <<<EOT
-							[ In Game: <a href="{$place->getURL()}">$place_name</a> ]
+							[ in game: <a href="{$place->getURL()}">$place_name</a> ]
 							EOT;
 						}
 					}
@@ -1253,9 +1253,9 @@
 				$row = $db->run("SELECT `action`, `action_time` FROM `activity` WHERE `userid` = :id", [":id" => $this->id])->fetchObject();
 
 				if($row) {
-					return "Was last seen: {$row->action}, ".Utilities::getTimeAgo(\DateTime::createFromFormat("Y-m-d H:i:s", $row->action_time));
+					return "was last seen: {$row->action}, ".Utilities::getTimeAgo(\DateTime::createFromFormat("Y-m-d H:i:s", $row->action_time));
 				} else {
-					return "Was never online I guess :[";
+					return "was never online I guess :[";
 				}
 			}
 		}
