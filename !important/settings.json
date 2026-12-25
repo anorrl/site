@@ -6,10 +6,8 @@
 		"name": "anorrldb"
 	},
 	"asset": {
-		"key": "uuid or something",
-		"webhook": "discord webhook for catalog drops",
 		"canforward": true,
-		"roblosec": "roblox security token",
+		"roblosec": "roblox security token cookie",
 		"badge_cropping": false
 	},
 	"arbiter": {
@@ -19,12 +17,12 @@
 		},
 		"token": "sha256 for ANSRAL",
 		"key": "access key for acc",
+		"apikey": "key for GetAllowed apis for acc",
 		"disabled": false
 	},
 	"prefer_https": true,
-	"api": false,
 	"domain": "arl.lambda.cam",
 	"baseurl": "lambda.cam",
-	"blog": "https://blog.lambda.cam/"
+	"deployer_key": "for deploying clients via anorrl",
+	"applications_enabled": true
 }
-
