@@ -6,7 +6,6 @@
 	route("GET",      "/api/logout",          "/private/api/logout.php", false);
 	route("POST",     "/api/purchase",        "/private/api/purchase.php");
 	route("POST",     "/api/ticketer",        "/private/api/ticketer.php");
-
 	route("GET|POST", "/api/user",            "/private/api/user.php", false);
 	route("GET",      "/api/vandals",         "/private/api/vandals.php", false);
 	route("GET",      "/api/gameservers/get", "/private/api/gameservers/get.php", false);
@@ -29,24 +28,24 @@
 	route("GET", "/thumbnail/asset/generate",                "/private/api/thumbnail/asset/generate.php",     false);
 	route("GET", "/thumbnail/get",                           "/private/api/thumbnail/get.php",                false);
 
-	route("POST", "/asset/[i:id]/setversion/[i:vid]",   "/private/api/asset/setversion.php");
-	route("POST", "/asset/[i:id]/render",    "/private/api/asset/render.php");
-	route("POST", "/asset/[i:id]/delete",    "/private/api/asset/delete.php");
-	route("POST", "/asset/[i:id]/refund",    "/private/api/asset/refund.php");
-	route("POST", "/asset/[i:id]/comment",   "/private/api/asset/comment.php");
-	route("POST", "/asset/[i:id]/favourite", "/private/api/asset/favourite.php");
-	route("GET",  "/asset/[i:id]/versions",  "/private/api/asset/versions.php");
-
 	route("GET", "/asset/[i:id]/comments",  "/private/api/asset/getcomments.php", false);
 	route("GET", "/asset/[i:id]/ratings",   "/private/api/asset/getratings.php",  false);
 	route("GET", "/users/[i:id]/comments",  "/private/api/users/getcomments.php", false);
 	route("GET", "/users/[i:id]/css",       "/private/api/users/css.php",         false);
 
+	route("POST", "/asset/[i:id]/setversion/[i:vid]",   "/private/api/asset/setversion.php");
+	route("POST", "/asset/[i:id]/render",   			"/private/api/asset/render.php");
+	route("POST", "/asset/[i:id]/delete",    			"/private/api/asset/delete.php");
+	route("POST", "/asset/[i:id]/refund",    			"/private/api/asset/refund.php");
+	route("POST", "/asset/[i:id]/comment",   			"/private/api/asset/comment.php");
+	route("POST", "/asset/[i:id]/favourite", 			"/private/api/asset/favourite.php");
+	route("GET",  "/asset/[i:id]/versions",  			"/private/api/asset/versions.php");
+
+	route("POST", "/asset/[i:id]/rate",   	  		"/private/api/asset/rate.php");
+	route("POST", "/asset/[i:id]/resetthumbs",   	"/private/api/asset/resetthumbs.php");
+
 	route("GET|POST", "/users/[i:id]/friend",       "/private/api/users/friend.php");
 	route("GET|POST", "/users/[i:id]/follow",       "/private/api/users/follow.php");
-
-	route("POST", "/asset/[i:id]/rate",   	   "/private/api/asset/rate.php");
-	route("POST", "/asset/[i:id]/resetthumbs",   "/private/api/asset/resetthumbs.php");
 
 	route("POST", "/users/[i:id]/comment",   "/private/api/users/comment.php");
 	route("POST", "/users/update/pfp",       "/private/api/users/update/pfp.php");
@@ -55,10 +54,10 @@
 	route("POST", "/users/remove/banner",    "/private/api/users/remove/banner.php");
 	route("POST", "/users/update/bio",       "/private/api/users/update/bio.php");
 	
-	route("POST", "/asset/[i:id]/toggle-sale", "/private/api/asset/toggle-sale.php");
+	route("POST", "/asset/[i:id]/toggle-sale",	 "/private/api/asset/toggle-sale.php");
 	route("POST", "/universes/[i:id]/setactive", "/private/api/universes/setactive.php");
-	route("POST", "/universes/[i:id]/shutdown", "/private/api/universes/shutdown.php");
-	route("POST", "/place/[i:id]/shutdown",     "/private/api/gameservers/shutdown.php");
+	route("POST", "/universes/[i:id]/shutdown",  "/private/api/universes/shutdown.php");
+	route("POST", "/place/[i:id]/shutdown",		 "/private/api/gameservers/shutdown.php");
 
 	route("POST", "/develop/[i:id]/configure/settings",   "/private/api/develop/configure/settings.php");
 	route("POST", "/develop/[i:id]/configure/place",      "/private/api/develop/configure/place.php");
@@ -66,33 +65,31 @@
 	route("POST", "/develop/[i:id]/configure/publish",    "/private/api/develop/configure/publish.php");
 	route("POST", "/develop/[i:id]/configure/audio",      "/private/api/develop/configure/audio.php");#
 
-	route("POST", "/develop/publish/game",      "/private/api/develop/publish/game.php");
-	route("POST", "/develop/publish/decal",      "/private/api/develop/publish/decal.php");
-	route("POST", "/develop/publish/audio",      "/private/api/develop/publish/audio.php");
-	route("POST", "/develop/publish/mesh",      "/private/api/develop/publish/mesh.php");
+	route("POST", "/develop/publish/game", 	"/private/api/develop/publish/game.php");
+	route("POST", "/develop/publish/decal", "/private/api/develop/publish/decal.php");
+	route("POST", "/develop/publish/audio", "/private/api/develop/publish/audio.php");
+	route("POST", "/develop/publish/mesh", 	"/private/api/develop/publish/mesh.php");
 
-	route("GET", "/develop/asset/[i:id]/get-thumbs",      "/private/api/develop/get-thumbs.php");
+	route("GET", "/develop/asset/[i:id]/get-thumbs",        "/private/api/develop/get-thumbs.php");
 	
-	route("POST", "/api/deploy/upload",      "/private/api/deployer/upload.php");
-
-	route("GET", "/api/admin/applications/",      "/private/api/admin/applications.php", true, true);
-
-	route("POST", "/api/admin/application/[*:id]/accept", "/private/api/admin/application/accept.php", true, true);
-	route("POST", "/api/admin/application/[*:id]/reject", "/private/api/admin/application/reject.php", true, true);
+	route("POST", "/api/deploy/upload",      				"/private/api/deployer/upload.php");
+	route("GET",  "/api/admin/applications/",				"/private/api/admin/applications.php", 		 true, true);
+	route("POST", "/api/admin/application/[*:id]/accept",	"/private/api/admin/application/accept.php", true, true);
+	route("POST", "/api/admin/application/[*:id]/reject",	"/private/api/admin/application/reject.php", true, true);
 	
-	// todo: fix this in studio
-	route("GET", "/Login/RequestAuth.ashx", "/private/api/auth/requestauth.php");
-	route('GET',      '/Game/Tools/ThumbnailAsset.ashx', '/private/thumbs/rawasset.php');
-	route('GET',      '/Thumbs/Avatar.ashx', '/private/thumbs/player.php');
-	route('GET',      '/thumbs/avatar.ashx', '/private/thumbs/player.php');
-	route('GET',      '/Thumbs/RawAsset.ashx', '/private/thumbs/rawasset.php');
-	route('GET',      '/Thumbs/Asset.ashx', '/private/thumbs/rawasset.php');
-	route('GET',      '/thumbnail/avatar-headshot', '/private/thumbs/headshot.php');
+	route("GET", "/Login/RequestAuth.ashx", 		"/private/api/auth/requestauth.php");
+	route("GET", "/Login/Negotiate.ashx", 			"/private/api/auth/negotiate.php");
+	route("GET", "/Thumbs/Avatar.ashx", 			"/private/thumbs/player.php");
+	route("GET", "/thumbs/avatar.ashx", 			"/private/thumbs/player.php");
+	route("GET", "/Thumbs/RawAsset.ashx", 			"/private/thumbs/rawasset.php");
+	route("GET", "/Thumbs/Asset.ashx", 				"/private/thumbs/rawasset.php");
+	route("GET", "/Game/Tools/ThumbnailAsset.ashx", "/private/thumbs/rawasset.php");
+	route("GET", "/thumbnail/avatar-headshot", 		"/private/thumbs/headshot.php");
 	
-	route('GET|POST', '/Sets/SetHandler.ashx', '/private/api/sets/setshandler.php');
+	route("GET|POST", "/Sets/SetHandler.ashx", "/private/api/sets/setshandler.php");
 	
-	route('GET|POST', '/ide/toolbox/items', '/private/api/toolbox/items.php');
-	route('GET|POST', '/IDE/Toolbox/Search', '/private/api/toolbox/search.php');
-	route('GET|POST', '/IDE/Toolbox/GetTotalNumberOfResults', '/private/api/toolbox/gettotalnumber.php');
+	route("GET|POST", "/ide/toolbox/items",						"/private/api/toolbox/items.php");
+	route("GET|POST", "/IDE/Toolbox/Search", 					"/private/api/toolbox/search.php");
+	route("GET|POST", "/IDE/Toolbox/GetTotalNumberOfResults",	"/private/api/toolbox/gettotalnumber.php");
 
 ?>
