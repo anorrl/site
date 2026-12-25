@@ -20,6 +20,39 @@
 			return $full ? $row->full_hash ?? null : $row->hash ?? null;
 		}
 
+		private static function getLatestVersions(): array {
+			$rows = Database::singleton()->run(
+				"SELECT UNIQUE `version` FROM `deployhistory` WHERE `version` LIKE '%, 0' AND `complete` = 1 ORDER BY `date` DESC"
+			)->fetchAll(\PDO::FETCH_OBJ);
+
+			$result = [];
+			foreach($rows as $row) {
+				$result[] = $row->version;
+			}
+
+			return $result;
+		}
+
+		public static function getSecurityVersions(): array {
+			$versions = [];
+			$platforms = [
+				"pcplayer",
+				"macplayer",
+				"linuxplayer",
+				"iosapp"
+			];
+
+			foreach(self::getLatestVersions() as $v) {
+				$fv = str_replace(", ", ".", $v);
+				$version = substr($fv, 0, strlen($fv)-2);
+				foreach($platforms as $p) {
+					$versions[] = $version.$p;
+				}
+			}
+
+			return $versions;
+		}
+
 		public static function getLatestPlayerHash(bool $full = false) {
 			return self::getLatestHash(DeployerType::PLAYER, $full);
 		}
