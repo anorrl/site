@@ -129,44 +129,6 @@
 			}
 		}
 
-		private static function PushWebhook(Asset $asset) {
-			if(strlen(trim(\CONFIG->asset->webhook)) == 0 || !str_starts_with(\CONFIG->asset->webhook, "https://discord.com/api/webhooks/")) {
-				return;
-			}
-			$webhook_url = trim(\CONFIG->asset->webhook);
-			$domain = \CONFIG->domain;
-			
-			$msg = [
-				"username" => "Catalog Hotline",
-				"content" => "New Catalog Item Dropped!",
-				"embeds" => [
-					[
-						"title" => $asset->name,
-						"description" => "Uploaded by: {$asset->creator->name}",
-						"url" => "https://{$domain}{$asset->getURL()}",
-						"author" => [
-							"name" => "ANORRL",
-							"url" => "https://$domain/",
-							"icon_url" => "https://$domain/public/images/icons/client.png"
-						],
-						"thumbnail" => [
-							"url" => "https://{$domain}{$asset->getThumbsUrl()}"
-						],
-					]
-				]
-			];
-
-			$headers = ['Content-Type: application/json'];
-
-			$ch = curl_init($webhook_url);
-			curl_setopt( $ch,CURLOPT_POST, true );
-			curl_setopt( $ch,CURLOPT_HTTPHEADER, $headers );
-			curl_setopt( $ch,CURLOPT_RETURNTRANSFER, true );
-			curl_setopt( $ch,CURLOPT_SSL_VERIFYPEER, false );
-			curl_setopt( $ch,CURLOPT_POSTFIELDS, json_encode( $msg ) );
-			curl_exec($ch);
-		}
-
 		private static function CommitAsset(
 			string|null $data,
 			AssetType $type,
@@ -232,11 +194,6 @@
 
 			if($asset->type != AssetType::BADGE)
 				TransactionUtils::CommitTransaction($user, $asset);
-
-			if($public && $on_sale && !$hidden) {
-				
-				self::PushWebhook($asset);
-			}
 			
 			return ["success" => true, "id" => $id];
 		}
