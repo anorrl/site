@@ -3,11 +3,11 @@
 	use anorrl\Application;
 	use anorrl\Session;
 
-	//if(ARLAUTH)
-		//redirect("/my/home");
+	if(ARLAUTH)
+		redirect("/my/home");
 
-	//if(Application::HasApplicationPending())
-	//	redirect("/applications");
+	if(Application::HasApplicationPending())
+		redirect("/applications");
 
 	$page = new Page("Welcome to ANORRL!", null, false);
 
