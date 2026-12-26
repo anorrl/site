@@ -1,8 +1,4 @@
 <?php
 	use anorrl\Session;
-
-    if(isset($_GET['suggest'])) {
-		$key = base64_decode($_GET['suggest']);
-		Session::setCookies($key);
-    }
+	Session::setCookies(base64_decode($_GET['suggest'] ?? base64_encode("what the deuce?")));
 ?>

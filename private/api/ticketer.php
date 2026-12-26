@@ -28,6 +28,9 @@
 
 		$query = "";
 		foreach($parameters as $key => $value) {
+			if($key == "ticket" && (!isset(CONFIG->arbiter->hackyticket) || isset(CONFIG->arbiter->hackyticket) && !CONFIG->arbiter->hackyticket))
+				continue;
+			
 			$val = strval($value);
 			$query .= "{$key}={$val}&";
 		}
@@ -101,6 +104,7 @@
 			$scripturl = construct_scripturl("PlaceLauncher.ashx",[
 				"request" => "RequestGame",
 				"placeId" => $post_id,
+				"ticket"  => $clientticket
 			]);
 			break;
 		case PostType::SERVER:
@@ -115,6 +119,7 @@
 			$scripturl = construct_scripturl("PlaceLauncher.ashx",[
 				"request" => "RequestGame",
 				"serverId" => $server->id,
+				"ticket"  => $clientticket
 			]);
 			$post_id = $server->place->id;
 			break;
