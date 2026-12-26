@@ -6,6 +6,7 @@
 	class AssetTypeUtils {
 
 		public static function IsRBX(AssetType $type) {
+			$type = self::HandleType($type);
 			return match($type) {
 				AssetType::GEAR => true,
 				AssetType::HAT => true,
@@ -18,6 +19,7 @@
 		}
 
 		public static function IsRenderable(AssetType $type) {
+			$type = self::HandleType($type);
 			return match($type) {
 				/** Accessories */
 				AssetType::GEAR => true,
@@ -82,6 +84,7 @@
 		}
 
 		public static function IsUpdateable(AssetType $type) {
+			$type = self::HandleType($type);
 			return match($type) {
 				AssetType::PLACE => true,
 				AssetType::MESH => true,
