@@ -31,17 +31,19 @@ use anorrl\utilities\ClientDetector;
 ?>
 <div id="profile-container" style="background-image: url('<?= $user->getThumbsUrlBanner() ?>');">
 	<table style="padding: 15px 30px;width: 100%;">
-		<td id="profile-picture">
-			<?php if($owner && !ClientDetector::IsStudio()): ?>
-			<div id="controls">
-				<button class="button" data-method="upload-pfp">change</button>
-				<button class="button" data-method="remove-pfp">delete</button>
+		<td width="160">
+			<div id="profile-picture">
+				<?php if($owner && !ClientDetector::IsStudio()): ?>
+				<div id="controls">
+					<button class="button" data-method="upload-pfp">change</button>
+					<button class="button" data-method="remove-pfp">delete</button>
+				</div>
+				<?php endif ?>
+				<a title="<?= $owner ? "your" : "{$user->name}'s" ?> profile pic!" href="open-modal" target="__blank"><img data-src="<?= $user->getThumbsUrl(161)?>"></a>
+				<?php if($list_icon): ?>
+				<img src="<?= $list_icon->getThumbsUrl() ?>" id="icon" title="<?= $owner ? "your" : "{$user->name}'s" ?> playerlist icon">
+				<?php endif ?>
 			</div>
-			<?php endif ?>
-			<a title="<?= $owner ? "your" : "{$user->name}'s" ?> profile pic!" href="open-modal" target="__blank"><img data-src="<?= $user->getThumbsUrl(161)?>"></a>
-			<?php if($list_icon): ?>
-			<img src="<?= $list_icon->getThumbsUrl() ?>" id="icon" title="<?= $owner ? "your" : "{$user->name}'s" ?> playerlist icon">
-			<?php endif ?>
 		</td>
 
 		<td id="profile-stats"> 
