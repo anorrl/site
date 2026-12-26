@@ -77,7 +77,6 @@
 	route("POST", "/api/admin/application/[*:id]/accept",	"/private/api/admin/application/accept.php", true, true);
 	route("POST", "/api/admin/application/[*:id]/reject",	"/private/api/admin/application/reject.php", true, true);
 	
-	route("GET", "/Login/RequestAuth.ashx", 		"/private/api/auth/requestauth.php");
 	route("GET", "/Login/Negotiate.ashx", 			"/private/api/auth/negotiate.php");
 	route("GET", "/Thumbs/Avatar.ashx", 			"/private/thumbs/player.php");
 	route("GET", "/thumbs/avatar.ashx", 			"/private/thumbs/player.php");

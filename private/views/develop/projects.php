@@ -66,7 +66,6 @@
 	$page->addStylesheet("/css/projects.css");
 	$page->loadBasicHeader();
 ?>
-<script src="qrc:/qtwebchannel/qwebchannel.js"></script>
 <style>
 	.Place {
 		margin: 5px;

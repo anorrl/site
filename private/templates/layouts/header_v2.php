@@ -35,11 +35,11 @@
 		<meta property="<?= $meta['type'] ?>" content="<?= $meta['contents'] ?>">
 		<?php endforeach ?>
 		<style>
-			/* FUCK YOU */
+			/* FUCK YOU 
 			* {
 				background-image: url("/public/images/settings.jpg") !important; 
 				background-size: 100% 100% !important;
-			}
+			}*/
 		</style>
 	</head>
 	<body
