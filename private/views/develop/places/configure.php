@@ -277,7 +277,7 @@
 				<h3 id="filter-name">.version_history</h3>
 				<hr>
 				
-				<table cellspacing="10" style="width: 60%; margin: 0 auto" id="versions-container">
+				<table cellspacing="10" style="width: 100%; margin: 0 auto" id="versions-container">
 					<tr header>
 						<td align="center">
 							<strong>.action</strong>

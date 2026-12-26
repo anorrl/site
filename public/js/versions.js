@@ -70,7 +70,7 @@ ANORRL.Versions = {
 					var template = $("<tr></tr>");
 					var version_elem = $('<td align="center"><a href>[ download ]</a>&nbsp;<a href="#version">[ make_current ]</a></td>');
 					if(version["current"])
-						version_elem = $('<td align="center"><a href="/asset/?id='+ANORRL.Versions.CurrentAssetID+'&version='+version["sub_id"]+'">[ download ]</a>&nbsp;<b style="display: inline-block;width: 87px;">>> current! <<</b></td>');
+						version_elem = $('<td align="center"><a href="/asset/?id='+ANORRL.Versions.CurrentAssetID+'&version='+version["sub_id"]+'">[ download ]</a>&nbsp;<b style="display: inline-block;width: 115px;">>> current! <<</b></td>');
 					else {
 						var select_link = $(version_elem.find("a")[1]);
 						var download_link = $(version_elem.find("a")[0]);
