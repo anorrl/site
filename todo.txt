@@ -1,9 +1,0 @@
-- finish configuration stuff (universes)
-- add the ability to create games
-- add more categories to creations
-- add the ability to view others inventories
-- finish the rest of the /my/ pages
-- add moderation panels
-- maybe do whatever is in the trello
-
-DO DA STREAM RIGHT!
