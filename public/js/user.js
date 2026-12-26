@@ -128,8 +128,8 @@ $(function(){
 					if(type == "banner") {
 						$("#profile-container").css("background-image", "url("+image+")");
 					} else {
-						$("#profile-picture img").attr("src", image);
-						$(".header-pfp-image").attr("src", image);
+						$("#profile-picture a img").attr("src", image);
+						$("#panel img#profile").attr("src", image);
 					}
 				}
 				else {
