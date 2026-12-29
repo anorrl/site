@@ -264,7 +264,7 @@
 			return Database::singleton()->run(
 				"SELECT `id` FROM `asset_versions` WHERE `assetid` = :id ORDER BY `id`",
 				[ ":id" => $this->id ]
-			)->fetchObject()->id;
+			)->fetchObject()->id ?? 1; // TODO: delete broken asset
 		}
 
 		function getMD5HashCurrent(): string {
