@@ -295,6 +295,13 @@ hr {
 	
 }
 
+#account-panel #profile-username {
+	display: inline-block;
+	max-width: 120px;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
 .page #icons {
 	position: absolute;
 	top: 0px;

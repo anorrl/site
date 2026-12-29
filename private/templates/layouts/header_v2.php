@@ -55,7 +55,9 @@
 						<td width="74">
 							<img id="profile" src="<?= ARLAUTH ? SESSION->user->getThumbsUrl() : "/public/images/auth/no_pfp.jpg" ?>">
 						</td>
-						<td style="text-shadow: 0px 0px 5px black;font-size: 14px;"><?= ARLAUTH ? SESSION->user->name : "No account" ?></td>
+						<td style="text-shadow: 0px 0px 5px black;font-size: 14px;">
+							<span id="profile-username" title="<?= ARLAUTH ? SESSION->user->name : "No account" ?>"><?= ARLAUTH ? SESSION->user->name : "No account" ?></span>
+						</td>
 					</table>
 					<?php if(ARLAUTH): ?>
 					<hr style="border: 1px solid black;">
