@@ -60,8 +60,8 @@
 	</div>
 </div>
 <div class="box" style="padding: 10px;">
-	<h3 id="filter-name">.random</h3>
-	<h4 id="genre-name" style="margin-top: -6px;text-align: right;">.genre</h4>
+	<h3 id="filter-name"><span style="border-bottom:1px solid var(--border-color)"></span></h3>
+	<h4 id="genre-name" style="margin-top: -0px;">.genre</h4>
 	<hr>
 	<div id="statuses">
 		<div class="status" id="loading-status">

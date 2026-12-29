@@ -66,7 +66,7 @@ ANORRL.Games = {
 
 
         var current_filter = $("#filter-select option[value="+filter+"]");
-		$("#filter-name").html(current_filter.html());
+		$("#filter-name span").html(current_filter.html());
 
         var current_genre = $("#genre-select option[value="+genre+"]");
 		$("#genre-name").html(current_genre.html());
