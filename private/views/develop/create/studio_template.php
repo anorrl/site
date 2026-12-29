@@ -9,7 +9,8 @@
 
 	$asset_type = match($type) {
 		"model" => AssetType::MODEL,
-		"hat" => AssetType::HAT
+		"hat" => AssetType::HAT,
+		"anim" => AssetType::ANIMATION
 	};
 
 
@@ -17,9 +18,8 @@
 		exit_http(401);
 
 	$page = new Page("create a $type");
-	$page->addScript("/js/publish.js");
+	$page->addScript("/js/studio-publish.js");
 	$page->addValue("type", $type);
-	$page->addValue("domain", "assetgame.".CONFIG->baseurl);
 	$page->loadBasicHeader();
 ?>
 <style>
@@ -79,7 +79,7 @@
 				<img src="/public/images/thumbnails/placeholder.png" alt="Create New">
 				<p>(create new)</p>
 			</div>
-			<?php foreach(SESSION->user->getOwnedAssets($asset_type) as $asset): ?>
+			<?php foreach(SESSION->user->getOwnedAssets($asset_type, '', true, true, [], false, true) as $asset): ?>
 				<div class="asset" data-assetid="<?= $asset->id ?>">
 					<img src="<?= $asset->getThumbsUrl() ?>" alt="<?= $asset->name ?>">
 					<p><?= $asset->name ?></p>

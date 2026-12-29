@@ -8,8 +8,7 @@
 		$user = SESSION->user;
 
 	$page = new Page(".publish_place");
-	$page->addScript("/js/publish.js");
-	$page->addValue("domain", "assetgame.".CONFIG->baseurl);
+	$page->addScript("/js/studio-publish.js");
 	$page->addValue("type", "place");
 	$page->loadBasicHeader();
 ?>

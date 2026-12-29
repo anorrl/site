@@ -1,0 +1,1 @@
+<?php $type = "anim"; require "studio_template.php"; ?>
