@@ -54,7 +54,7 @@
 <div class="box" style="padding: 15px; text-align: center; margin-top: 5px;">
 	<h3 style="margin: 5px 0px;">.internal_note</h3>
 	<hr>
-	<textarea class="box input" id="internal-note" placeholder="why accept/reject this?"></textarea>
+	<textarea id="internal-note" placeholder="why accept/reject this?"></textarea>
 </div>
 <div class="box" style="padding: 15px; text-align: center; margin-top: 5px;">
 	<button class="button" id="accept-btn">accept</button>

@@ -99,7 +99,7 @@
 		$("input[value='pick image']").change(function() {
 			var reader = new FileReader();
 			reader.onload = function (e) {
-				$("#game-thumbnail").attr('src', e.target.result);
+				$("#image-thumbnail").attr('src', e.target.result);
 			};
 			reader.readAsDataURL(this.files[0]);
 		})
@@ -218,7 +218,7 @@
 				<hr>
 				<div class="box" data-redirect="page" data-action="/develop/<?= $place->id ?>/configure/place" style="padding: 15px;border-color: var(--button-border-color);text-align: center;">
 					<h3 style="margin-bottom: 5px;margin-top: 8px;">.pick_a_thumbnail!</h3>
-					<img src="<?= $place->getThumbsUrl() ?>" id="game-thumbnail" style="width: 530px;height: 302px;margin: auto; border: 1px solid var(--border-color);">
+					<img src="<?= $place->getThumbsUrl() ?>" id="image-thumbnail" style="width: 530px;height: 302px;margin: auto; border: 1px solid var(--border-color);">
 					
 					<input type="file" name="ANORRL$EditPlace$ThumbnailFile" value="pick image" accept="image/*">
 					<a href="javascript:ANORRL.Configure.RemoveThumbnail()">remove</a>
