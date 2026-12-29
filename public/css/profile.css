@@ -134,14 +134,214 @@
 #buttons {
 	margin-top: 5px;
 	text-align: center;
+	width: 950px;
+	table-layout: fixed;
+}
+
+#buttons td {
+	padding: 0px 5px;
 }
 
 #buttons .button {
 	text-decoration: none;
-	width: 45%;
 	display: inline-block;
+	width: 100%;
+	padding-left: 0px;
+	padding-right: 0px;
 }
 
 .cropper-container {
 	max-height: 90vh;
+}
+
+div[data-tab] {
+	display: none;
+}
+
+#report-banner {
+	font-size: 11px;
+	text-align: center;
+	padding: 8px 16px; 
+	width: fit-content;
+	margin: 0 auto;
+	letter-spacing: 2px;
+	font-weight: bolder;
+	font-style: italic;
+	color: #ddd;
+	margin-top:5px;
+}
+
+#profile-edit-btn {
+	background: none;
+	border: none;
+	padding: 0px;
+	cursor: pointer;
+}
+
+#profile-edit-btn img {
+	display: inline-block;
+	margin-bottom: -3px;
+	transition: transform 0.25s;
+}
+
+#profile-edit-btn:hover img {
+	transform: rotate(5deg) scale(1.05);
+}
+
+#profile-bio {
+	padding: 15px 30px;
+	font-size: 13px; 
+	font-family: 'Fira Mono';
+	max-height: 300px;
+	overflow: auto;
+	overflow-wrap: break-word;
+}
+
+#profile-bio img {
+	max-width: 312px;
+	max-height: 312px;
+	/*float: right;*/
+	object-fit: contain;
+}
+
+#profile-bio table {
+	width: 100%;
+}
+
+#profile-viewsrc-btn {
+	user-select: none;
+	cursor: pointer;
+}
+
+#edit, #src {
+	display: none;
+}
+
+#edit textarea {
+	width: 860px;
+	height:140px;
+	max-width:860px;
+	resize: vertical;
+	margin-bottom: 5px;
+}
+
+#src textarea {
+	width: 865px;
+	max-height:200px;
+	display: block;
+	height: 120px;
+	resize:vertical;
+}
+
+#src h4 {
+	margin-bottom: 5px;
+	margin-top: 5px;
+	margin-left: 5px;
+}
+
+
+.badge, .friend, .game, .item {
+	text-align: center;
+	width: fit-content;
+	font-size: 12px;
+	font-family: 'Fira Mono';
+	font-weight: bold;
+	padding: 5px;
+}
+
+.badge:hover, .friend:hover, .game:hover, .item:hover {
+	border: 2px solid #bc9600;
+	margin: -2px;
+	background: #853abc;
+	background-image: url("/public/images/gradients/purple_input.png");
+	background-size: 100% 100%;
+}
+
+.badge img, .friend img, .game img, .item img {
+	object-fit: cover;
+	width:115px;
+	height:115px;
+}
+
+.friend img {
+	width:99px;
+	height:99px;
+}
+
+.item img {
+	width:125px;
+	height:125px;
+}
+
+.game #name, .item #name {
+	width: 115px;
+	white-space: pre;
+	overflow:hidden;
+	text-overflow: ellipsis;
+}
+
+.item #name {
+	width: 134px;
+}
+
+ul.horizontal {
+	height: 150px;
+	overflow: hidden;
+}
+
+table td {
+	vertical-align: top;
+}
+
+table.card {
+	width: 940px; 
+	border-spacing: 0px;
+}
+
+#character-container {
+	padding: 5px;
+}
+
+#character-container > div {
+	flex: 1;
+	padding: 10px;
+}
+
+#profile-viewsrc-btn {
+	user-select: none;
+	cursor: pointer;
+}
+
+.accoutrement-item {
+	text-align: center;
+	height: 100px;
+	width: 100px;
+	margin: 0 auto;
+}
+
+.accoutrement-item:hover {
+	border: 2px solid #bc9600;
+	padding-top: -2px;
+	background: #853abc;
+	background-image: url("/public/images/gradients/purple_input.png");
+	background-size: 100% 100%;
+}
+
+.accoutrement-item img {
+	object-fit: cover;
+}
+
+#character-items {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 5px;
+	height: 303px;
+	overflow: auto;
+	
+}
+
+#no-character-items {
+	text-align: center;
+	font-size: 16px;
+	font-family: 'Fira Mono'
 }
