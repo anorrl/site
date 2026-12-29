@@ -357,7 +357,7 @@
 		 * @return array
 		 */
 		function getUserBadges(int $count = 7): array {
-			return $this->getOwnedAssets(AssetType::BADGE, '', false, false, [], 1, $count);
+			return $this->getOwnedAssets(AssetType::BADGE, '', false, false, [], false, false, 1, $count);
 		}
 
 		function getUserBadgesTotalCount(): int {
@@ -378,6 +378,8 @@
 		 * 
 		 * Should be easier to do shit now...
 		 * 
+		 * TODO: rewrite this
+		 * 
 		 * @param AssetType $type
 		 * @param string $query
 		 * @param bool $creator_only
@@ -386,7 +388,7 @@
 		 * @param int $count
 		 * @return void
 		 */
-		function getOwnedAssets(AssetType|null $type, string $query = "", bool $creator_only = false, bool $show_all = true, array $excludedids = [], bool $aliases_incl = false, int $page = -1, int $count = -1): array {
+		function getOwnedAssets(AssetType|null $type, string $query = "", bool $creator_only = false, bool $show_all = true, array $excludedids = [], bool $aliases_incl = false, bool $compact_type = false, int $page = -1, int $count = -1): array {
 		
 			$sql_query = trim($query);
 			if(strlen($sql_query) > 0) {
@@ -426,7 +428,7 @@
 				}
 			}
 
-			if(!$aliases_incl && $type != AssetType::GAME && $type != AssetType::PLACE)
+			if(!$aliases_incl && $type != AssetType::GAME && $type != AssetType::PLACE && $type != AssetType::BADGE)
 				$sql_extra .= " AND `assets`.`universe` IS NULL";
 
 			$sql_types = "AND `assets`.`type` = :type";
@@ -449,6 +451,9 @@
 			}
 			else if($type == AssetType::HAT) {
 				$sql_types = "AND (`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 8)";
+			}
+			else if($type == AssetType::ANIMATION && $compact_type) {
+				$sql_types = "AND (`type` = 61 OR `type` = :type)";
 			}
 
 			$sql_select = "SELECT assets.id FROM `transactions`, `assets`";
@@ -473,7 +478,7 @@
 
 			if($type != AssetType::GAME && $type != AssetType::PLACE && $type != AssetType::BODYPARTS && $type && $type != AssetType::HAT)
 				$params[":type"] = $type->ordinal();			
-
+			
 			$rows = $db->run(
 				$sql,
 				$params
@@ -1476,8 +1481,17 @@
 			return "//cdn.".\CONFIG->baseurl."/banners/{$hash}";
 		}
 
+		function hasAvatarRender(bool $is3d = false) {
+			return file_exists(get_user_render_path($this->currentoutfitmd5, ARLRENDER));
+		}
+
 		function getThumbsUrlAvatar(int $size_x = -1, int $size_y = -1): string {
-			if(!file_exists(get_user_render_path($this->currentoutfitmd5, ARLRENDER)))
+			if(!$this->hasAvatarRender()) {
+				$this->render();
+			}
+			
+
+			if(!$this->hasAvatarRender())
 				return "/public/images/thumbnails/unavailable.jpg";
 
 			return "//cdn.".\CONFIG->baseurl."/renders/{$this->currentoutfitmd5}/image.png";
@@ -1812,6 +1826,20 @@
 				"UPDATE `users` SET `password`= :pass WHERE `id` = :id",
 				[
 					":pass" => $hashedpass,
+					":id" => $this->id
+				]
+			);
+
+			return ["success" => true];
+		}
+
+		function updatePronouns(string $pronouns) {
+			$processed_new_pronouns = trim($pronouns);
+
+			Database::singleton()->run(
+				"UPDATE `users` SET `pronouns`= :pass WHERE `id` = :id",
+				[
+					":pass" => $processed_new_pronouns,
 					":id" => $this->id
 				]
 			);
