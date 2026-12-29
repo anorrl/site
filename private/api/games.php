@@ -39,7 +39,7 @@
 		$catalog_filter = CatalogFilter::index($filter);
 		$game_genre = Genre::index($genre);
 
-		$retrievedassets = AssetUtils::GetFilteredGames($catalog_filter, $game_genre, $query, $page, 9);
+		$retrievedassets = AssetUtils::GetFilteredGames($catalog_filter, $game_genre, $query, $page, 12);
 
 		$assets = [];
 
@@ -57,13 +57,13 @@
 						"favouritescount" => $asset->favourites_count,
 						"activeplayers" => $asset->current_playing_count,
 						"visits" => $asset->visit_count,
-						"thumbnail" => $asset->getThumbsUrl(189, 106)
+						"thumbnail" => $asset->getThumbsUrl()
 					];
 				}
 			}
 		}
 		
-		$pre_total_pages = AssetUtils::GetFilteredGamesCount($catalog_filter, $game_genre, $query)/9;
+		$pre_total_pages = AssetUtils::GetFilteredGamesCount($catalog_filter, $game_genre, $query)/12;
 
 		if($pre_total_pages < 0.5) {
 			$pre_total_pages += 0.5;
@@ -97,7 +97,7 @@
 					"id" => $place->id,
 					"name" => $place->name,
 					"description" => $place->description,
-					"thumbnail" => $place->getThumbsUrl(300, 169)
+					"thumbnail" => $place->getThumbsUrl()
 				]
 			]));
 		}
