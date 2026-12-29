@@ -231,7 +231,7 @@ textarea, h1, h2, h3, h4, h5 {
 }
 
 hr {
-	color: black;
+	color: var(--line-border-color);
 }
 
 .post-error {
