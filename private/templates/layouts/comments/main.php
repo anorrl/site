@@ -1,14 +1,16 @@
-
-<h4 class="page-title">.commentary</h4>
 <?php if(ARLAUTH): ?>
-<div class="box" style="padding: 10px 20px" id="comment-post-container">
-	<h3 class="page-slogan">.post_something_cool!</h3>
-	<textarea maxlength="256" minlength="4" style="width: 892px;" placeholder="hurr durr i love this!!!"></textarea>
-	<div class="comment-error">you did something bad: <span></span></div>
-	<button class="button" style="margin-top: 5px" submit>submit</button>
-	<button class="button" style="margin-top: 5px;float: right;" refresh>refresh</button>
+<div class="card">
+	<h4>.commentary</h4>
+	<div container style="padding: 10px 20px" id="comment-post-container">
+		<h3 class="page-slogan">.post_something_cool!</h3>
+		<textarea maxlength="256" minlength="4" style="width: 892px;" placeholder="hurr durr i love this!!!"></textarea>
+		<div class="comment-error">you did something bad: <span></span></div>
+		<button class="button" style="margin-top: 5px" submit>submit</button>
+		<button class="button" style="margin-top: 5px;float: right;" refresh>refresh</button>
+	</div>
 </div>
 <?php else: ?>
+<h4 class="page-title">.commentary</h4>
 <hr>
 <?php endif ?>
 <div style="padding: 5px">
