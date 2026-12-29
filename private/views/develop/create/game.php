@@ -15,111 +15,12 @@
 
 	$username = str_ends_with($user->name, "s") ? "{$user->name}'" : "{$user->name}'s";
 	$game_count = $user->getOwnedAssetsCount(AssetType::GAME, "", true, true) + 1;
+	$page->addStylesheet("/css/publish.css");
+	$page->addScript("/js/publish.js");
+	$page->addValue("type", "game");
 	$page->loadHeader();
 ?>
-<script>
-	function loadTab(type) {
-		window.location.hash = type;
-		var element = $("li[data-category=\""+type+"\"]")
 
-		if(element.length == 0) {
-			loadTab("basic");
-			return;
-		}
-
-		$("li[data-category]").each(function() {
-			$(this).removeAttr("selected");
-			$(this).find("img").remove();
-		});
-		
-		element.attr("selected", "");
-		element.find("span").prepend('<img src="/public/images/icons/selection.png">');
-		$("[data-tabname]").css("display", "none")
-		$("[data-tabname=\""+type+"\"]").css("display", "block");
-	}
-	$(function() {
-		if(window.location.hash == "")
-			loadTab("basic")
-		else
-			loadTab(window.location.hash.substring(1));
-
-		$("li[data-category]").on("click", function() {
-			var type = $(this).data("category");
-
-			$("li[data-category]").each(function() {
-				$(this).removeAttr("selected");
-				$(this).find("img").remove();
-			});
-		
-			window.location.hash = type;
-			$(this).attr("selected", "");
-			$(this).find("span").prepend('<img src="/public/images/icons/selection.png">');
-
-			$("[data-tabname]").css("display", "none")
-			$("[data-tabname=\""+type+"\"]").css("display", "block");
-			
-		})
-
-		$("form").submit(function(e) {
-			e.preventDefault();
-
-			$.ajax("/develop/publish/game", {
-				method: 'POST',
-				data: $(this).serializeFiles(),
-				processData: false,
-				contentType: false,
-				success(data) {
-					if(!data['success'])
-						ANORRL.MessageBox.Show(2, data['reason']);
-					else {
-						if(data["reason"]) {
-							ANORRL.MessageBox.Show(1, data['reason']);
-						} else {
-							ANORRL.MessageBox.Show(0, "Successfully created a game!", function () {
-								window.location.href = data['url'];
-							})
-						}
-					}
-				},
-				error() {
-					ANORRL.MessageBox.Show(2, "Something went wrong with the publishing!");
-				},
-			});
-		});
-
-		$("input[type='file']").change(function() {
-			var reader = new FileReader();
-			reader.onload = function (e) {
-				$("#game-thumbnail").attr('src', e.target.result);
-			};
-			reader.readAsDataURL(this.files[0]);
-		})
-
-		$("input[value='cancel']").click(function(e) {
-			e.preventDefault();
-
-			window.location.href = "/develop/creations/games";
-		})
-	})
-</script>
-<style>
-	.fields > span {
-		display: block;
-		margin-top: 5px;
-		font-size: 11px;
-		font-weight: bold;
-		letter-spacing: 2px;
-		font-style: italic;
-	}
-
-	[data-tabname] {
-		*min-height:275px;
-	}
-
-	table td {
-		vertical-align: middle;
-	}
-</style>
 <h2 class="page-title">.create_a_game</h2>
 <div style="display: flex; align-items: flex-start; gap: 10px;">
 	<div style="flex: 0.35; width:250px;min-width: 250px;max-width: 250px;">
@@ -185,7 +86,7 @@
 				<hr>
 				<div class="box" style="padding: 15px;border-color: var(--button-border-color);text-align: center;">
 					<h3 style="margin-bottom: 5px;margin-top: 8px;">.pick_a_thumbnail!</h3>
-					<img src="/public/images/thumbnails/unavailable.png" id="game-thumbnail" style="width: 530px;height: 302px;margin: auto; border: 1px solid var(--border-color);">
+					<img src="/public/images/thumbnails/unavailable.png" id="image-thumbnail" style="width: 530px;height: 302px;margin: auto; border: 1px solid var(--border-color);">
 					<input type="file" name="ANORRL$PublishGame$Thumbnail" value="pick image" accept="image/*">
 				</div>
 			</div>

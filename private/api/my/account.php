@@ -40,7 +40,10 @@
 		$settings->setProfileMusicEnabled($profile_music_enabled);
         die_json(["success" => true]);
 	}
-    else if(isset($_POST['ANORRL$Update$Settings$Username'])) {
+    else if(isset($_POST['ANORRL$Update$Settings$Pronouns'])) {
+		die_json($user->updatePronouns($_POST['ANORRL$Update$Settings$Pronouns']));
+    }
+	else if(isset($_POST['ANORRL$Update$Settings$Username'])) {
         die_json($user->updateUsername($_POST['ANORRL$Update$Settings$Username']));
     }
     else if(isset($_POST['ANORRL$Update$Settings$Password'])) {

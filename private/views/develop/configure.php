@@ -172,11 +172,11 @@
 						<div style="flex: 1">
 							<div class="fields">
 								<span>name</span>
-								<input name="ANORRL$EditItem$Name" type="text" placeholder="whats a cool name for this game?" minlength="2" maxlength="110" style="width:525px" value="<?= $asset->name ?>">
+								<input name="ANORRL$EditItem$Name" type="text" placeholder="whats a cool name for this item?" minlength="2" maxlength="110" style="width:485px" value="<?= $asset->name ?>">
 							</div>
 							<div class="fields">
 								<span>description</span>
-								<textarea name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:525px; max-width: 525px; height:60px"><?= $asset->description ?></textarea>
+								<textarea name="ANORRL$EditItem$Description" placeholder="whats gonna be in here?" style="width:485px; max-width: 485px; height:60px"><?= $asset->description ?></textarea>
 							</div>
 							<div class="fields">
 								<div>price</div>

@@ -1,122 +1,20 @@
 <?php
 	use anorrl\Page;
-	use anorrl\enums\Access;
 	use anorrl\enums\AssetType;
-	use anorrl\enums\ChatOption;
-	use anorrl\enums\GearType;
-	use anorrl\enums\Genre;
-
 	$page = new Page("Upload audio");
-
-	$user = SESSION->user;
+	$page->addStylesheet("/css/publish.css");
+	$page->addScript("/js/publish.js");
+	$page->addValue("type", "audio");
 	$page->loadHeader();
 ?>
 <script>
-	function loadTab(type) {
-		window.location.hash = type;
-		var element = $("li[data-category=\""+type+"\"]")
-
-		if(element.length == 0) {
-			loadTab("basic");
-			return;
-		}
-
-		$("li[data-category]").each(function() {
-			$(this).removeAttr("selected");
-			$(this).find("img").remove();
-		});
-		
-		element.attr("selected", "");
-		element.find("span").prepend('<img src="/public/images/icons/selection.png">');
-		$("[data-tabname]").css("display", "none")
-		$("[data-tabname=\""+type+"\"]").css("display", "block");
-	}
 	$(function() {
-		if(window.location.hash == "")
-			loadTab("basic")
-		else
-			loadTab(window.location.hash.substring(1));
-
-		$("li[data-category]").on("click", function() {
-			var type = $(this).data("category");
-
-			$("li[data-category]").each(function() {
-				$(this).removeAttr("selected");
-				$(this).find("img").remove();
-			});
-		
-			window.location.hash = type;
-			$(this).attr("selected", "");
-			$(this).find("span").prepend('<img src="/public/images/icons/selection.png">');
-
-			$("[data-tabname]").css("display", "none")
-			$("[data-tabname=\""+type+"\"]").css("display", "block");
-			
-		})
-
-		$("form").submit(function(e) {
-			e.preventDefault();
-
-			$.ajax("/develop/publish/audio", {
-				method: 'POST',
-				data: $(this).serializeFiles(),
-				processData: false,
-				contentType: false,
-				success(data) {
-					if(!data['success'])
-						ANORRL.MessageBox.Show(2, data['reason']);
-					else {
-						if(data["reason"]) {
-							ANORRL.MessageBox.Show(1, data['reason']);
-						} else {
-							ANORRL.MessageBox.Show(0, "Successfully uploaded audio!", function () {
-								window.location.href = data['url'];
-							})
-						}
-					}
-				},
-				error() {
-					ANORRL.MessageBox.Show(2, "Something went wrong with the publishing!");
-				},
-			});
-		});
-
-		$("input[type='file'][audio]").change(function() {
-			var name_input = $("input[data-autoname]");
-			if(name_input.data("autoname") == "yes")
-				name_input.val(this.files[0].name.replace(/\.[^/.]+$/, ""));
-			
-
-		})
-
-		$("input[type='file'][thumbs]").change(function() {
-			var reader = new FileReader();
-			reader.onload = function (e) {
-				$("#audio-thumbnail").attr('src', e.target.result);
-			};
-			reader.readAsDataURL(this.files[0]);
-		})
-
-		$("input[value='cancel']").click(function(e) {
-			e.preventDefault();
-
-			window.location.href = "/develop/creations/audio";
-		})
-
-		$("input[data-autoname]").change(function() {
-			if($(this).val().length > 0)
-				$(this).data("autoname", "no")
-			else
-				$(this).data("autoname", "yes")
-		})
-
 		$("input[thumbs]").on("change", function() {
 			var value = $(this).val();
 			if(!isNumeric(value)) {
 				$("#thumbnail-area").hide();
 				return;
 			}
-				
 
 			var id = Number(value);
 			if(id <= 0) {
@@ -139,42 +37,6 @@
 
 	})
 </script>
-<style>
-	.fields > span {
-		display: block;
-		margin-top: 5px;
-		font-size: 11px;
-		font-weight: bold;
-		letter-spacing: 2px;
-		font-style: italic;
-	}
-
-	[data-tabname] {
-		*min-height:275px;
-	}
-
-	table td {
-		vertical-align: middle;
-	}
-
-	#image-preview {
-		margin: 5px;
-		padding: 15px;
-		border-color: var(--button-border-color);
-		text-align: center;
-	}
-
-	#image-preview * {
-		display: block;
-		margin: 5px auto;
-	}
-
-	#image-preview #audio-thumbnail {
-		width:  320px;
-		height: 320px;
-		border: 1px solid var(--border-color);
-	}
-</style>
 <datalist id="decalsList">
 	<?php foreach(SESSION->user->getOwnedAssets(AssetType::IMAGE, '', true) as $image): ?>
 		<option value="<?= $image->id ?>"><?= $image->name ?> (<?= $image->id ?>)</option>

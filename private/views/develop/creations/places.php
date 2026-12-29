@@ -117,7 +117,7 @@
 </table>
 <div id="panel">
 	<div class="box" style="padding: 15px;">
-		<h2>.places <input class="box input" id="search-box" style="padding: 0px 5px;" placeholder="search whatever dude..."></h2>
+		<?php generate_header("places", false); ?>
 		<hr>
 		<?php generate_statuses() ?>
 		<div data-loadtype="9"></div>

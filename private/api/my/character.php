@@ -202,7 +202,7 @@
 					redirect("/api/my/character?r=getwardrobe&c=$type&p=1");
 				}
 
-				$assets = $user->getOwnedAssets(AssetType::index($type), "", false, true, $wearing_array, $page, 8);
+				$assets = $user->getOwnedAssets(AssetType::index($type), "", false, true, $wearing_array, false, false, $page, 8);
 
 				$assets_raw = [];
 
@@ -238,7 +238,7 @@
 			if($page < 1) $page = 1;
 			
 			$wearing_array = $user->getWearingArray();
-			$all_assets = $user->getOwnedAssets($category, $query, false, true, $wearing_array, $page, 8);
+			$all_assets = $user->getOwnedAssets($category, $query, false, true, $wearing_array, false, false, $page, 8);
 
 			$pre_total_pages = $user->getOwnedAssetsCount($category, $query, false, true, $wearing_array)/8;
 

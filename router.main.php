@@ -47,13 +47,19 @@
 
 	route('GET|POST', '/develop/create/model', '/private/views/develop/create/model.php');
 	route('GET|POST', '/develop/create/hat', '/private/views/develop/create/hat.php');
+	route('GET|POST', '/develop/create/anim', '/private/views/develop/create/anim.php');
 	route('GET|POST', '/develop/create/new/model', '/private/views/develop/create/new/model.php');
 	route('GET|POST', '/develop/create/new/hat', '/private/views/develop/create/new/hat.php');
+	route('GET|POST', '/develop/create/new/anim', '/private/views/develop/create/new/anim.php');
 
 	route('GET|POST', '/develop/create/game', '/private/views/develop/create/game.php');
 	route('GET|POST', '/develop/create/decal', '/private/views/develop/create/decal.php');
+	route('GET|POST', '/develop/create/face', '/private/views/develop/create/face.php');
 	route('GET|POST', '/develop/create/audio', '/private/views/develop/create/audio.php');
 	route('GET|POST', '/develop/create/mesh', '/private/views/develop/create/mesh.php');
+	route('GET|POST', '/develop/create/shirt', '/private/views/develop/create/shirt.php');
+	route('GET|POST', '/develop/create/pants', '/private/views/develop/create/pants.php');
+	route('GET|POST', '/develop/create/t-shirt', '/private/views/develop/create/t-shirt.php');
 	route_redirect('GET', '/develop/create/', '/develop/creations');
 	route_redirect('GET', '/develop/create', '/develop/creations');
 	

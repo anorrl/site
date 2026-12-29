@@ -14,7 +14,7 @@
 	route("GET",      "/api/my/feeds",        "/private/api/my/feeds.php");
 	route("GET",      "/api/my/stuff",        "/private/api/my/stuff.php");
 	route("GET|POST", "/api/my/character",    "/private/api/my/character.php");
-	route("GET",      "/api/my/home",         "/private/api/my/home.php");
+	route("GET|POST", "/api/my/home",         "/private/api/my/home.php");
 	route("GET",      "/api/my/creations",    "/private/api/my/creations.php");
 	route("POST",     "/api/my/account",      "/private/api/my/account.php");
 	
@@ -69,6 +69,10 @@
 	route("POST", "/develop/publish/decal", "/private/api/develop/publish/decal.php");
 	route("POST", "/develop/publish/audio", "/private/api/develop/publish/audio.php");
 	route("POST", "/develop/publish/mesh", 	"/private/api/develop/publish/mesh.php");
+	route("POST", "/develop/publish/face", 	"/private/api/develop/publish/face.php");
+	route("POST", "/develop/publish/shirt", "/private/api/develop/publish/shirt.php");
+	route("POST", "/develop/publish/pants", "/private/api/develop/publish/pants.php");
+	route("POST", "/develop/publish/t-shirt", "/private/api/develop/publish/t-shirt.php");
 
 	route("GET", "/develop/asset/[i:id]/get-thumbs",        "/private/api/develop/get-thumbs.php");
 	

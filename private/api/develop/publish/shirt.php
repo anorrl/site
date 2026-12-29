@@ -1,0 +1,1 @@
+<?php use anorrl\enums\AssetType; $type = AssetType::SHIRT; require "item.php" ?>

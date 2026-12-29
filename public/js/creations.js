@@ -222,6 +222,10 @@ $(function(){
 			}
 		});
 
+		$("#search-btn").click(function(e) {
+			ANORRL.Creations.Submit();
+		});
+
 		ANORRL.Creations.GrabAssets($("div[data-loadtype]").data("loadtype"));
 	} else {
 		ANORRL.MessageBox.Show(2, "no feckin container to load m8")
