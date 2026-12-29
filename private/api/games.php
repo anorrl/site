@@ -6,11 +6,13 @@
 	use anorrl\utilities\AssetUtils;
 	use anorrl\enums\AssetType;
 	use anorrl\enums\CatalogFilter;
+	use anorrl\enums\Genre;
 
 	Place::UpdateAllPlaces();
 
 	if(!isset($_GET['placeid'])) {
 		$filter = CatalogFilter::MostPopular->ordinal();
+		$genre = Genre::ALL->ordinal();
 		$page = 1;
 		$query = "";
 		
@@ -26,13 +28,18 @@
 			$query = $_GET['q'];
 		}
 
+		if(isset($_GET['g'])) {
+			$genre = $_GET['g'];
+		}
+
 		if($page < 1) {
 			redirect("/api/games?q=$query&p=1");
 		}
 
 		$catalog_filter = CatalogFilter::index($filter);
+		$game_genre = Genre::index($genre);
 
-		$retrievedassets = AssetUtils::GetFiltered($catalog_filter, AssetType::PLACE, $query, $page, 9);
+		$retrievedassets = AssetUtils::GetFilteredGames($catalog_filter, $game_genre, $query, $page, 9);
 
 		$assets = [];
 
@@ -56,7 +63,7 @@
 			}
 		}
 		
-		$pre_total_pages = AssetUtils::GetFilteredCount($catalog_filter, AssetType::PLACE, $query)/9;
+		$pre_total_pages = AssetUtils::GetFilteredGamesCount($catalog_filter, $game_genre, $query)/9;
 
 		if($pre_total_pages < 0.5) {
 			$pre_total_pages += 0.5;
@@ -68,7 +75,7 @@
 			$total_pages++;
 		}
 		else {
-			if(AssetUtils::GetFilteredCount($catalog_filter, AssetType::PLACE, $query, $total_pages, 12) == 0) {
+			if(AssetUtils::GetFilteredGamesCount($catalog_filter, $game_genre, $query, $total_pages, 12) == 0) {
 				$total_pages--;
 			}
 		}

@@ -445,7 +445,7 @@ ul.horizontal li {
 	display: none;
 }
 
-#filters-heading, #filter-name {
+#filters-heading, #filter-name, #genre-name {
 	margin-top: 6px;
 	margin-bottom: 4px;
 	letter-spacing: 6px;
@@ -457,6 +457,12 @@ ul.horizontal li {
 	letter-spacing: 8px;
 	font-size: 18px;
 	margin-left: 6px;
+}
+
+#genre-name {
+	letter-spacing: 6px;
+	margin-left: 6px;
+	font-style: italic;
 }
 
 [alert] {

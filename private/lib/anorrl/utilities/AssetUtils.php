@@ -3,6 +3,7 @@
 
 	use anorrl\Asset;
 	use anorrl\Database;
+	use anorrl\enums\Genre;
 	use anorrl\Place;
 	use anorrl\Universe;
 	use anorrl\enums\AssetType;
@@ -83,9 +84,10 @@
 		}
 		
 		public static function GetFiltered(CatalogFilter $filter, AssetType $type, string $query, int $page = -1, int $count = -1) {
+			if($type == AssetType::PLACE || $type == AssetType::GAME)
+				return [];
 
-			if($type != AssetType::PLACE && 
-				($filter == CatalogFilter::MostPopular || $filter == CatalogFilter::MostVisited || $filter == CatalogFilter::Random)) {
+			if(($filter == CatalogFilter::MostPopular || $filter == CatalogFilter::MostVisited || $filter == CatalogFilter::Random)) {
 				$filter = CatalogFilter::RecentlyUploaded;
 			}
 
@@ -149,11 +151,7 @@
 			$result_array = [];
 
 			foreach($rows as $row) {
-				if($type == AssetType::PLACE) {
-					$asset = Place::FromID($row->id);
-				} else {
-					$asset = Asset::FromID($row->id);
-				}
+				$asset = Asset::FromID($row->id);
 				//if($user->admin || !$asset->notcatalogueable && $asset->public) {}
 				$result_array[] = $asset;
 			}
@@ -161,9 +159,11 @@
 		}
 
 		public static function GetFilteredCount(CatalogFilter $filter, AssetType $type, string $query, int $page = -1, int $count = -1) {
+			if($type == AssetType::PLACE || $type == AssetType::GAME)
+				return 0;
 
-			if($type != AssetType::PLACE && 
-				($filter == CatalogFilter::MostPopular || $filter == CatalogFilter::MostVisited || $filter == CatalogFilter::Random)) {
+
+			if(($filter == CatalogFilter::MostPopular || $filter == CatalogFilter::MostVisited || $filter == CatalogFilter::Random)) {
 				$filter = CatalogFilter::RecentlyUploaded;
 			}
 
@@ -222,11 +222,76 @@
 				return -1;
 			}
 			
-			if($type == AssetType::PLACE) {
-				return $row['COUNT(`places`.`id`)'];
-			}
-			
 			return $row['COUNT(`id`)'];
+		}
+
+		public static function GetFilteredGames(CatalogFilter $filter, Genre $genre, string $query, int $page = -1, int $count = -1) {
+			$params = [
+				":query" => "%$query%",
+			];
+			
+			$query_filter = "AND `public` = 1 AND `nevershow` = 0 AND `universes`.`active` = 1";
+			if($genre != Genre::ALL) {
+				$query_filter .= " AND `places`.`genre` = :genre";
+				$params[":genre"] =  $genre;
+			}
+
+			$base_sql_query = "SELECT places.id FROM `universes`, `places`, `assets` WHERE assets.id = places.id AND universes.starting_place = assets.id AND `name` LIKE :query AND `type` = 9 $query_filter ";
+			
+			$sql_filter = $filter->getSQL();
+
+			$paging = "";
+
+			if($page > 0 || $count > 0) {
+				$params[":page"] = ($page-1)*$count;
+				$params[":count"] = $count;
+				$paging = "LIMIT :page, :count";
+			}
+
+			$rows = Database::singleton()->run(
+				"$base_sql_query $sql_filter $paging",
+				$params
+			)->fetchAll(\PDO::FETCH_OBJ);
+
+			$result_array = [];
+
+			foreach($rows as $row)
+				$result_array[] = Place::FromID($row->id);
+			
+			return $result_array;
+		}
+
+		public static function GetFilteredGamesCount(CatalogFilter $filter, Genre $genre, string $query, int $page = -1, int $count = -1) {
+			$params = [
+				":query" => "%$query%",
+			];
+			
+			$query_filter = "AND `public` = 1 AND `nevershow` = 0 AND `universes`.`active` = 1";
+			if($genre != Genre::ALL) {
+				$query_filter .= " AND `places`.`genre` = :genre";
+				$params[":genre"] = $genre;
+			}
+
+			$base_sql_query = "SELECT COUNT(`places`.`id`) FROM `universes`, `places`, `assets` WHERE assets.id = places.id AND universes.starting_place = assets.id AND `name` LIKE :query $query_filter ";
+			
+			$sql_filter = $filter->getSQL();
+			$paging = "";
+
+			if($page > 0 || $count > 0) {
+				$params[":page"] = ($page-1)*$count;
+				$params[":count"] = $count;
+				$paging = "LIMIT :page, :count";
+			}
+
+			$row = Database::singleton()->run(
+				"$base_sql_query $sql_filter $paging",
+				$params
+			)->fetch(\PDO::FETCH_ASSOC);
+
+			if(!$row)
+				return -1;
+			
+			return $row['COUNT(`places`.`id`)'];
 		}
 	}
 ?>
