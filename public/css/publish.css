@@ -1,0 +1,30 @@
+.fields > span {
+	display: block;
+	margin-top: 5px;
+	font-size: 11px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	font-style: italic;
+}
+
+table td {
+	vertical-align: middle;
+}
+
+#image-preview {
+	margin: 5px;
+	padding: 15px;
+	border-color: var(--button-border-color);
+	text-align: center;
+}
+
+#image-preview * {
+	display: block;
+	margin: 5px auto;
+}
+
+#image-preview img {
+	width:  320px;
+	height: 320px;
+	border: 1px solid var(--border-color);
+}
