@@ -476,13 +476,22 @@
 			$latest_version = $this->getLatestVersionDetails();
 			if(!$latest_version)
 				return;
-
-			$latest_md5 = $latest_version->md5sig;
-
+			
+			// prevents caching on new renders...
 			if($render != null) {
-				$latest_version->setThumbnail($this);
+				if(!AssetVersion::IsThumbnailHashInUse($latest_version->md5thumb, $this->id)) {
+					$md5 = $latest_version->md5thumb;
+					$oldpath = get_asset_thumbs(!$is3D ? $md5 : "3d/{$md5}.json");
+					if(file_exists($oldpath)) {
+						unlink($oldpath);
+					}
+				}
+				
+				$latest_md5 = md5($render);
+				$latest_version->setThumbnailHash($latest_md5);
 				file_put_contents(get_asset_thumbs(!$is3D ? $latest_md5 : "3d/{$latest_md5}.json"), $render);
 			} else {
+				$latest_md5 = $latest_version->md5thumb;
 				if(!file_exists(get_asset_thumbs($latest_md5))) {
 					Database::singleton()->run(
 						"UPDATE `asset_versions` SET `md5thumb` = 'placeholder' WHERE `id` = :versionid",
@@ -619,7 +628,6 @@
 
 			$version = $this->getLatestVersionDetails();
 			if(!$version) {
-			//	echo "{$this->id} BRUH";
 				return "/public/images/thumbnails/unavailable.png"; 
 			}
 			$md5 = $version->md5sig;
@@ -639,24 +647,48 @@
 
 			if($this->type == AssetType::ANIMATION)
 				return "/public/images/thumbnails/animation.png";
-
-
-			if($this->type == AssetType::BADGE && !file_exists(get_path_file("assets/thumbs/$thumbsmd5"))) {
-				copy(get_path_file("assets/$md5"), get_path_file("assets/thumbs/$thumbsmd5"));
-			}
 			
-			if(($this->type == AssetType::FACE || $this->type == AssetType::DECAL )) {
-				$image = $this->getRelatedAssets()[0];
-				$version = $image->getLatestVersionDetails();
-				$md5 = $version->md5sig;
-				$thumbsmd5 = $version->md5thumb;
+			if($this->type == AssetType::TSHIRT) {
+				if(!file_exists(get_path_file("assets/thumbs/$md5"))) {
+					$image = $this->getRelatedAssets()[0] ?? null;
+					$version = $image->getLatestVersionDetails();
+					$md5 = $version->md5sig ?? $md5;
+
+					$resizedimage = imagecreatefromstring(file_get_contents(get_path_file("assets/$md5")));
+					if($resizedimage) {
+						// create tshirt THUMBNAIL image
+						// create base image of size 420x420 with transparent background
+						$tshirt = imagecreatetruecolor(420, 420);
+						$trans_colour = imagecolorallocatealpha($tshirt, 0, 0, 0, 127);
+						imagefill($tshirt, 0, 0, $trans_colour);
+
+						// paste tshirt (the icon thing) into image
+						$bg_tshirt = imagecreatefrompng(get_path_sitefile("public/images/thumbnails/tshirt.png"));
+						imagecopy($tshirt, $bg_tshirt, 0, 0, 0, 0, 420, 420);
+						// and paste the processed resizedimage on top of it
+						imagecopyresampled($tshirt, $resizedimage, 84, 84, 0, 0, 252, 252, 420, 420);
+
+						imagesavealpha($tshirt, true);
+
+						imagepng($tshirt, get_path_file("assets/thumbs/$thumbsmd5"));
+					}
+				}
+			}
+			else if((AssetTypeUtils::IsActualImage($this->type))){
+				$image = $this->getRelatedAssets()[0] ?? null;
+				if($image) {
+					$version = $image->getLatestVersionDetails();
+					$md5 = $version->md5sig;
+					$thumbsmd5 = $version->md5thumb;
+				}
 
 				if(!file_exists(get_path_file("assets/thumbs/$thumbsmd5"))) {
 					copy(get_path_file("assets/$md5"), get_path_file("assets/thumbs/$thumbsmd5"));
-				}
-
-				
+				}				
 			}
+
+			
+			
 
 			if(!file_exists(get_path_file("assets/thumbs/$thumbsmd5")))
 				return "/public/images/thumbnails/unavailable.png";

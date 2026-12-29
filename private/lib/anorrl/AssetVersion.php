@@ -23,6 +23,13 @@
 			return $row ? new self($row) : null;
 		}
 
+		public static function IsThumbnailHashInUse(string $md5, int $assetid = -1): bool {
+			return Database::singleton()->run(
+				"SELECT `md5thumb` FROM `asset_versions` WHERE `md5thumb` = :hash".($assetid > 0 ? " AND `assetid` != $assetid" : ""),
+				[ ":hash" => $md5 ]
+			)->rowCount() > 0;
+		}
+
 		public static function GetLatestVersionOf(Asset|int $asset): AssetVersion|null {
 			
 			if(!($asset instanceof Asset)) {
@@ -100,10 +107,14 @@
 			if($version == null)
 				return;
 
+			$this->setThumbnailHash(($asset->id == $this->asset->id ? $this : $version)->md5sig);
+		}
+
+		function setThumbnailHash(string $md5) {
 			Database::singleton()->run(
 				"UPDATE `asset_versions` SET `md5thumb` = :md5 WHERE `id` = :id",
 				[
-					":md5" => ($asset->id == $this->asset->id ? $this : $version)->md5sig,
+					":md5" => $md5,
 					":id" => $this->id
 				]
 			);

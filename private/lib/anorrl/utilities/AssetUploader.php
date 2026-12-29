@@ -612,21 +612,6 @@
 									$trans_colour = imagecolorallocatealpha($resizedimage, 0, 0, 0, 127);
 									imagefill($resizedimage, 0, 0, $trans_colour);
 									imagecopyresampled($resizedimage, $image, $dst_x, 0, 0, 0, $r_width, $r_height, $width, $height);
-									
-									
-									// create tshirt THUMBNAIL image
-									// create base image of size 420x420 with transparent background
-									$tshirt = imagecreatetruecolor(420, 420);
-									$trans_colour = imagecolorallocatealpha($tshirt, 0, 0, 0, 127);
-									imagefill($tshirt, 0, 0, $trans_colour);
-									
-									// paste tshirt (the icon thing) into image
-									$bg_tshirt = imagecreatefrompng(get_path_sitefile("public/images/thumbnails/tshirt.png"));
-									imagecopy($tshirt, $bg_tshirt, 0, 0, 0, 0, 420, 420);
-									// and paste the processed resizedimage on top of it
-									imagecopyresampled($tshirt, $resizedimage, 84, 84, 0, 0, 252, 252, 420, 420);
-									
-									imagesavealpha($resizedimage, true);
 
 									ob_start();
 									imagepng($resizedimage);

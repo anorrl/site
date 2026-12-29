@@ -69,6 +69,7 @@
 				AssetType::DECAL => true,
 				AssetType::TSHIRT => true,
 				AssetType::FACE => true,
+				AssetType::BADGE => true,
 				default => false,
 			};
 		}
