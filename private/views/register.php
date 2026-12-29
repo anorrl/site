@@ -6,13 +6,16 @@
 
 	if(ARLAUTH)
 		redirect("/my/home");
-
+	
 	if(!Application::HasApplicationPending())
 		redirect("/");
 
 	$application = Application::GetPendingApplication();
 
-	if($application->status != AssetStatus::ACCEPTED)
+	if($application->id != $id)
+		redirect("/register/{$application->id}/");
+
+	if(!$application || $application->status != AssetStatus::ACCEPTED)
 		redirect("/");
 
 	$page = new Page("Welcome to ANORRL!", null, false);
