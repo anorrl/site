@@ -5,6 +5,8 @@
 		padding: 5px;
   		margin: 5px 0px;
 		transition: transform 0.25s;
+		background-image: url("/public/images/gradients/purple_input.png");
+	background-size: 100% 100%;
 	}
 	.item #url {
 		font-family: 'Fira Mono';

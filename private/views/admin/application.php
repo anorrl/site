@@ -17,15 +17,20 @@
 ?>
 <style>
 	.box.input {
-		width: 922px;
+		width: 895px;
 		font-family: monospace;
 		*white-space: pre;
 		word-break: break-word;
 		overflow-wrap: anywhere;
+		
 	}
 
 	.info-bit {
 		margin: 10px 0px;
+	}
+
+	#internal-note {
+		width: 905px;
 	}
 </style>
 <h2 class="page-title">.application</h2>

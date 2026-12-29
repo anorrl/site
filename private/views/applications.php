@@ -38,17 +38,17 @@
 	<div class="info-bit">
 		<h3 style="margin: 5px 0px;">.info</h3>
 		<hr>
-		<div class="box input"><?= $application->about ?></div>
+		<div class="box"><?= $application->about ?></div>
 	</div>
 	<div class="info-bit">
 		<h3 style="margin: 5px 0px;">.profile_url</h3>
 		<hr>
-		<div class="box input"><?= $application->profile_url ?></div>
+		<div class="box"><?= $application->profile_url ?></div>
 	</div>
 	<div class="info-bit">
 		<h3 style="margin: 5px 0px;">.secret_words</h3>
 		<hr>
-		<div class="box input"><?= $application->secret_words ?></div>
+		<div class="box"><?= $application->secret_words ?></div>
 	</div>
 </div>
 <?php
