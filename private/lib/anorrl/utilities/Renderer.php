@@ -20,32 +20,35 @@
 			return is_object($data) ? null : $data;
 		}
 
-
-		public static function RenderClothing(int $id = 0, bool $is3D = false) {
-			return self::DoRender(
-				"avatar",
-				[
-					$is3D ? "OBJ" : "PNG",
-					"https://assetgame.anorrl.com/Asset/CharacterFetch.ashx?assetId=$id",
-					false,
-					420,
-					420
-				]
-			);
-		}
-
-		public static function RenderUser(int $id, bool $headshot = false, bool $is3D = false) {
+		private static function DoAvatarRender(int $id, bool $is3D, bool $headshot = false, bool $asset = true) {
 			$url= "https://assetgame.".\CONFIG->baseurl."/";
-			return User::Exists($id) ? self::DoRender(
+			$typa = $asset ? "assetId" : "userId";
+			$render = self::DoRender(
 				"avatar",
 				[
 					$is3D ? "OBJ" : "PNG",
 					$url,
-					"{$url}Asset/CharacterFetch.ashx?userId=$id",
+					"{$url}Asset/CharacterFetch.ashx?$typa=$id",
+					!$asset,
 					$headshot,
 					420, 420
 				]
-			) : null;
+			);
+
+			if(!$is3D && !str_starts_with(ImageUtils::checkMimeType($render), "image/")) {
+				return null;
+			}
+
+			return $render;
+		}
+
+
+		public static function RenderClothing(int $id = 0, bool $is3D = false) {
+			return self::DoAvatarRender($id, $is3D);
+		}
+
+		public static function RenderUser(int $id, bool $headshot = false, bool $is3D = false) {
+			return User::Exists($id) ? self::DoAvatarRender($id, $is3D, $headshot, false) : null;
 		}
 
 		// url, asseturl, ext, h, v, scriptIcon, toolIcon = ...
