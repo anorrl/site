@@ -74,7 +74,7 @@
 	route("POST", "/develop/publish/pants", "/private/api/develop/publish/pants.php");
 	route("POST", "/develop/publish/t-shirt", "/private/api/develop/publish/t-shirt.php");
 
-	route("GET", "/develop/asset/[i:id]/get-thumbs",        "/private/api/develop/get-thumbs.php");
+	route("GET",  "/develop/asset/[i:id]/get-thumbs",       "/private/api/develop/get-thumbs.php");
 	
 	route("POST", "/api/deploy/upload",      				"/private/api/deployer/upload.php");
 	route("GET",  "/api/admin/applications/",				"/private/api/admin/applications.php", 		 true, true);
