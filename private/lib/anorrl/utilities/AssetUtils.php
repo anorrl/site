@@ -41,8 +41,8 @@
 
 				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg OR `type` = :type)";
 			}
-			else if($type == AssetType::HAT || $type == AssetType::MODEL) {
-				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 10 OR `type` = 8 OR `type` = :type)";
+			else if($type == AssetType::HAT) {
+				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = :type)";
 			}
 			
 			$rows = [];
@@ -113,8 +113,8 @@
 
 				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg OR `type` = :type)";
 			}
-			else if($type == AssetType::HAT || $type == AssetType::MODEL) {
-				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 10 OR `type` = 8 OR `type` = :type)";
+			else if($type == AssetType::HAT) {
+				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = :type)";
 			}
 
 			$base_sql_query = "SELECT `id` FROM `assets` WHERE `name` LIKE :query AND $sql_types $query_filter";
@@ -185,8 +185,8 @@
 
 				$sql_types = "(`type` = $type_head OR `type` = $type_torso OR `type` = $type_leftarm OR `type` = $type_rightarm OR `type` = $type_leftleg OR `type` = $type_rightleg OR `type` = :type)";
 			}
-			else if($type == AssetType::HAT || $type == AssetType::MODEL) {
-				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = 10 OR `type` = 8 OR `type` = :type)";
+			else if($type == AssetType::HAT) {
+				$sql_types = "(`type` = 41 OR `type` = 42 OR `type` = 43 OR `type` = 44 OR `type` = 45 OR `type` = 46 OR `type` = 47 OR `type` = :type)";
 			}
 
 			$base_sql_query = "SELECT COUNT(`id`) FROM `assets` WHERE `name` LIKE :query AND $sql_types $query_filter";
