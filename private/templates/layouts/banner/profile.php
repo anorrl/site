@@ -30,7 +30,7 @@ use anorrl\utilities\ClientDetector;
 	}
 ?>
 <div id="profile-container" style="background-image: url('<?= $user->getThumbsUrlBanner() ?>');">
-	<table style="padding: 15px 30px;width: 100%;">
+	<table style="padding: 24px 30px;width: 100%;">
 		<td width="160">
 			<div id="profile-picture">
 				<?php if($owner && !ClientDetector::IsStudio()): ?>
