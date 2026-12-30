@@ -69,6 +69,9 @@
 			if(!$job)
 				return null;
 
+			if(!isset($job->placeId))
+				return null;
+
 			$place = Place::FromID(intval($job->placeId));
 
 			if(!$place || ($place && ($place->creator instanceof User && $place->creator->isBanned())))
