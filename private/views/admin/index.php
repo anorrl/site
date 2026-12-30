@@ -109,7 +109,7 @@
 	<div class="box" style="flex: 0.35">
 		<h3 id="filters-heading">.admin</h3>
 		<hr>
-		<ul class="special">
+		<ul class="special" style="width: 180px;padding: 0px">
 			<?php generate($type, [
 				"applications",
 				"reports",
