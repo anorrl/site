@@ -13,7 +13,7 @@
 		$nocompress = isset($_GET['nocompress']);
 
 		$asset = Asset::FromID($id);
-		$contents = $asset ? $asset->getThumbnail() : file_get_contents(get_path_sitefile("public/images/unavailable.jpg"));
+		$contents = $asset ? $asset->getThumbnail() : file_get_contents(get_path_sitefile("public/images/thumbnails/unavailable.jpg"));
 
 		ob_clean();
 
