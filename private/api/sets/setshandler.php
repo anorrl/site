@@ -24,6 +24,9 @@
 		else if($type == "getmyaudio") {
 			die(include "get-my-audio.php");
 		}
+		else if($type == "getmymeshes") {
+			die(include "get-my-meshes.php");
+		}
 	}
 
 	die(json_encode(["TotalNumAssetsInSet" => 0]));
