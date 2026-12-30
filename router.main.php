@@ -78,6 +78,7 @@
 	route('GET',      '/mobile/games/', '/private/views/mobile/games.php');
 
 	route('GET',      '/applications', '/private/views/applications.php', false);
+	route('GET|POST', '/application',  '/private/views/application.php',  false);
 	route('GET|POST', '/login', '/private/views/login.php', false);
 	route('GET|POST', '/register/[*:id]/', '/private/views/register.php', false);
 
