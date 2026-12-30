@@ -86,7 +86,10 @@
 		if(action == 1) {
 			window.location.href = "/develop/universes/"+universe+"/configure";
 		}
-		else if(action == 2) {
+		if(action == 2) {
+			window.location.href = "/develop/"+assetid+"/configure";
+		}
+		else if(action == 3) {
 			$.post("/universes/"+universe+"/setactive", function(data) {
 				if(!data['success'])
 					ANORRL.MessageBox.Show(2, data['reason']);
@@ -94,7 +97,7 @@
 				ANORRL.Creations.Refresh();
 			})
 		}
-		else if(action == 5) {
+		else if(action == 6) {
 			$.post("/universes/"+universe+"/shutdown", function(data) {
 				if(!data['success'])
 					ANORRL.MessageBox.Show(2, data['reason']);
@@ -102,7 +105,7 @@
 					ANORRL.MessageBox.Show(0, "Successfully sent signal to shutdown all servers!");
 			})
 		}
-		else if(action == 6) {
+		else if(action == 7) {
 			ANORRL.MessageBox.Show(2, "not legible for sex...");
 		}
 	}
@@ -142,11 +145,12 @@
 				<button class="button cog" style="padding: 5px 10px" class=""><img src="/public/images/icons/cog.png" ></button>
 				<ul>
 					<li data-actionid="1"><span>&gt;</span> configure</li>
-					<li data-actionid="2"><span>&gt;</span> toggle active</li>
-					<li data-actionid="3"><span>&gt;</span> advertise</li>
-					<li data-actionid="4"><span>&gt;</span> create badge</li>
-					<li data-actionid="5"><span>&gt;</span> shutdown all servers</li>
-					<li data-actionid="6"><span>&gt;</span> sex update</li>
+					<li data-actionid="2"><span>&gt;</span> configure starter place</li>
+					<li data-actionid="3"><span>&gt;</span> toggle active</li>
+					<li data-actionid="4"><span>&gt;</span> advertise</li>
+					<li data-actionid="5"><span>&gt;</span> create badge</li>
+					<li data-actionid="6"><span>&gt;</span> shutdown all servers</li>
+					<li data-actionid="7"><span>&gt;</span> sex update</li>
 				</ul>
 			</div>
 		</td>
