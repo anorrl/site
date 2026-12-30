@@ -1,4 +1,6 @@
-ANORRL = {};
+if(typeof(ANORRL) == "undefined") {
+	ANORRL = {}
+}
 
 const regex = /[^A-Za-z0-9 ]/g;
 
