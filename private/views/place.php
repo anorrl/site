@@ -274,7 +274,7 @@
 	<div style="flex: 1; margin: auto;">
 		<div class="image-container">
 			<a href="open-modal" style="cursor: pointer">
-				<img src="<?= $place_thumbnail ?>">
+				<img data-src="<?= $place_thumbnail ?>">
 			</a>
 		</div>
 	</div>
@@ -538,7 +538,7 @@
 						<td width="150">
 							<div class="img-container">
 								<a href="<?= $badge->getURL() ?>">
-									<img src="<?= $badge->getThumbsUrl() ?>" width="150">
+									<img data-src="<?= $badge->getThumbsUrl() ?>" width="150">
 								</a>
 
 								<?php if(ARLAUTH && SESSION->user->owns($badge)): ?>
