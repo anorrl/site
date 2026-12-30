@@ -462,7 +462,7 @@ function makeAssetVoteable(n) {
 				e +
 				"' id='img_" +
 				o +
-				"' src='/public/images/unavailable.jpg' border='0px' style='height:62px;width:60px;' onerror='return Roblox.Controls.Image.OnError(this)'/>"),
+				"' src='/public/images/thumbnails/unavailable.jpg' border='0px' style='height:62px;width:60px;' onerror='return Roblox.Controls.Image.OnError(this)'/>"),
 			n.IsEndorsed &&
 				(t +=
 					"<img class='endorsed-icon' src='" +
