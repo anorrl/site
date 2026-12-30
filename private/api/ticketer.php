@@ -6,7 +6,6 @@
 	$user = SESSION->user;
 
 	set_content_type(ARLTYPEJSON);
-// anorrl-studio:1+launchmode:studio+gameinfo: base64_encode(SESSION->user->security_key);
 
 	function construct_studio(string $clientticket) {
 		return construct_uri($clientticket, null, null, true);
@@ -79,6 +78,16 @@
 			$post_id = intval($post_id);
 	}
 
+	$should_die = CONFIG->arbiter->disabled && !match($post_type) {
+		PostType::EDIT => true,
+		PostType::STUDIO => true,
+		default => false
+	};
+
+	if($should_die) {
+		$result['reason'] = "Servers are disabled temporarily!";
+		die_json($result);
+	}
 
 
 	$clientticket = base64_encode($user->security_key);

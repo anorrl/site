@@ -31,6 +31,9 @@
 		public function request(string $endpoint, array $data = [], bool $post = true): mixed {
 			if(str_starts_with($endpoint, "/"))
 				$endpoint = substr($endpoint, 1);
+
+			if(\CONFIG->arbiter->disabled)
+				return null;
 				
 			$ch = curl_init("http://{$this->location}:{$this->port}/{$endpoint}");
 
