@@ -94,6 +94,10 @@
 		margin: 0 auto;
 	}
 
+	body {
+		background-image: url('/public/images/backgrounds/account.png');
+	}
+
 </style>
 <?php if(isset($_SESSION['login_errors'])): ?>
 <script>
@@ -101,9 +105,6 @@
 </script>
 <?php endif ?>
 <div id="newfrontpage">
-	<img src="/public/images/logos/main.png" height="200">
-	<br>
-	<img src="/public/images/slogan.gif" width="440" style="margin-top: -55px">
 	<div style="display: flex; margin: 0 auto; gap: 10px;">
 		<div class="box" id="auth" style="margin: auto;max-width: 207px;padding: 15px;">
 			<h3>.login</h3>

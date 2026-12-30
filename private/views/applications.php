@@ -26,6 +26,10 @@
 		font-family: monospace;
 		white-space: pre;
 	}
+
+	body {
+		background-image: url('/public/images/backgrounds/pending.png');
+	}
 </style>
 
 <h2 class="page-title">.application</h2>
