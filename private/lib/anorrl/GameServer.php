@@ -137,8 +137,26 @@
 			return $sessions;
 		}
 
+		function getSessionsCount(): int {
+			if(!$this->active()) { $this->destroy(); return 0; }
+
+			return count($this->getSessions());
+		}
+
 		function isPlayerInServer(User|int $user): bool {
 			return GameSession::GetPlayerInServer(is_int($user) ? $user : $user->id, $this->id) != null;
+		}
+
+		function updatePlayerCount() {
+			$player_count = $this->getSessionsCount();
+			Database::singleton()->run(
+				"UPDATE `active_servers` SET `playercount` = :count WHERE `id` = :id",
+				[
+					":count" => $player_count,
+					":id" => $this->id,
+				]
+			);
+			$this->player_count = $player_count;
 		}
 
 		function addPlayer(User $user) {
@@ -156,6 +174,8 @@
 
 			$user->visit($this->place);
 
+			$this->updatePlayerCount();
+
 			Place::UpdatePlaceStats($this->place->id);
 		}
 
@@ -172,6 +192,8 @@
 
 			if($session)
 				$session->kick($reason ?? '');
+
+			$this->updatePlayerCount();
 
 			Place::UpdatePlaceStats($this->place->id);
 		}
