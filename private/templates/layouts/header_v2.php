@@ -97,8 +97,8 @@
 					<div style="padding: 6px;">Seems like you don't have an account.</div>
 					<div style="padding: 6px;padding-top: 0px;">Would you like to:</div>
 					<a <?php if($this->internal_name == "login"): ?>selected<?php endif ?> href="/login" style="background: url('/public/images/buttons/login.png')">login</a>
-					<div style="padding: 6px;\\\\\\">Or</div>
-					<a <?php if($this->internal_name == "regoster"): ?>selected<?php endif ?> href="/" style="background: url('/public/images/buttons/signup.png')">signup</a>
+					<div style="padding: 6px;">Or</div>
+					<a <?php if($this->internal_name == "application"): ?>selected<?php endif ?> href="/application" style="background: url('/public/images/buttons/signup.png')">signup</a>
 
 				</div>
 				<?php endif ?>
