@@ -214,7 +214,7 @@ input[type='submit']:hover, button, .button input::file-selector-button:hover {
 	color: white;
 }
 
-button:active, .button:active, .button.active, .button[selected], input[type='submit']:active, input[type='submit'].active, input[type='submit'][selected], input::file-selector-button:active {
+button:active, .button:active, .button.active, button[selected], .button[selected], input[type='submit']:active, input[type='submit'].active, input[type='submit'][selected], input::file-selector-button:active {
 	background: #512270;
 	background-image: url("/public/images/gradients/yellow_active.png");
 	background-size: 100% 100%;
